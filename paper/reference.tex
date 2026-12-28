@@ -1,0 +1,264 @@
+\section{Approximate layers and the error forced by tangential regularity}
+\label{sec:reference}
+We next compare arbitrary members of \eqref{eq:class} with explicit
+functions. These functions solve the boundary condition exactly.
+Their residuals must be small even after division by arbitrarily
+high powers of $h$, since we will use them at very small spectral
+gaps.
+
+\subsection{Matching to all orders}
+In the tube let $g_r$ be the metric on the parallel surface,
+$J$ the volume density relative to $d\sigma\,dr$ and
+$H_r=\dd_r\log J$. Then $J(y,0)=1$ and
+$\Delta=\dd_r^2+H_r\dd_r+\Delta_{g_r}$ at fixed $r$ for the last
+term. In a disjoint boundary collar let $\rho$ denote inward
+distance and $z$ the boundary foot point. Fix smooth cutoffs
+$\chi,\chi_\partial$ supported in the respective neighborhoods
+and equal to one near the corresponding surfaces.
+
+\begin{proposition}\label{prop:reference}
+For every $D$ there is a smooth Neumann family $\app=p+\vap$ on
+all sufficiently small $h>0$. Its divided residual
+$R=h^{-2}\F_h(\app)$ is $\fl$ in every fixed spatial norm, also
+after fixed $\D$ derivatives. With $s=r/h$ and
+$\gamma(z)=\sqrt{2|q(z)|}$ one has
+\begin{equation}\label{eq:composite}
+ \begin{split}
+ \app={}&m+h\chi(r)(W_0(y,s)-\kappa |s|)\\
+ &-\e\chi_\partial(\rho)
+      \frac{\dd_\nu m(z)}{\gamma(z)}e^{-\gamma(z)\rho/\e}
+       +O\left(\frac{h^3}{h+|q|}\right).
+ \end{split}
+\end{equation}
+The estimate holds after fixed $\D$ derivatives and in the tube
+after tangential derivatives. With $Z=2\vap/h$ and $b_h=1+|q|/h$,
+\begin{align}
+ c b_h-C\le Z,\qquad &|Z|+|\D Z|\le C b_h ,\label{eq:weight}\\
+ Z=2\sum_{i=0}^l h^i W_i
+     &+O\big(h^{l+1}\br{s}^{l+2}\big)
+                          \qquad (|r|\le\sqrt h).\label{eq:jets}
+\end{align}
+In \eqref{eq:jets} $l$ is arbitrary and fixed. The bound holds with
+fixed $y,s$ derivatives and $h\dd_h$ at fixed $s$.
+The $W_i$ depend only on the jets of the data at the interface.
+On compact smooth families the cutoffs can be taken independent
+of the data. The estimates are then uniform, also for a first
+variation of the mean in bounded smooth directions.
+\end{proposition}
+
+\begin{proof}
+We construct the two expansions, compare their coefficients, and
+then sum a sequence of finite approximations.
+
+\sect{Normal and outer equations}
+Substitution of $v=hW(y,s)$ in \eqref{eq:mean} gives
+\begin{equation}\label{eq:inner}
+ -W_{ss}+W^2=h^{-2}q(y,hs)^2+h\Delta p(y,hs)
+              +hH_{hs}W_s+h^2\Delta_{g_{hs}}W .
+\end{equation}
+Starting with \eqref{eq:dilate}, solve at order $h^j$ for $W_j$
+by applying Lemma~\ref{lem:normalinverse} to $A_y$. The forcing
+has order at most $j+2$ in $\br{s}$ by induction. Hence $W_j$
+has order at most $j+1$. In particular,
+\begin{equation}\label{eq:first}
+ A_y W_1=\kappa q_{rr}(y,0)s^3+\Delta p(y,0)+H_0 W_{0,s}.
+\end{equation}
+Off the interface the expansion $\sum_{i\ge0}h^{3i} w_i$ for $v$
+is determined by
+\begin{equation}\label{eq:outer}
+ w_0=|q|,\qquad 2w_0w_i=\Delta w_{i-1}
+       +\one_{\{i=1\}}\Delta p-\sum_{j=1}^{i-1}w_j w_{i-j}.
+\end{equation}
+
+On each side, with $R_0=|r|$, $S=|s|$, the function
+$R_0^{3i-1}w_i$ is smooth up to zero by \eqref{eq:outer}.
+Its Taylor coefficients $c_{ij}$ satisfy
+\begin{equation}\label{eq:common}
+    w_i\sim\sum_{j\ge0}c_{ij} R_0^{1+j-3i},\qquad
+    W_j\sim\sum_{i\ge0}c_{ij} S^{1+j-3i}.
+\end{equation}
+Indeed $h^{3i} R_0^{1+j-3i}=h^{1+j}S^{1+j-3i}$.
+For each $h$ degree and each lower bound on powers of $S$, only
+finitely many terms enter the products and derivatives in
+\eqref{eq:inner}. Thus the transformed outer coefficients solve
+the normal equations formally at infinity. The leading term of
+$W_0$ is $\kappa S$, and division by $2\kappa S$ gives uniqueness
+of each subsequent coefficient on the two tails. In particular
+$c_{i0}=0$ for $i\ge1$ by the decay of $W_0-\kappa S$.
+
+\sect{Boundary and overlap}
+Let $I\ge1$ and $v_o=\sum_{i=0}^I h^{3i} w_i$. Add in the collar
+a series $b=\sum_{j=1}^{2I+1}\e^j B_j(z,\rho/\e)$.
+In increasing powers of $\e$, set the coefficients through
+$2I+1$ of $-\e^2\Delta b+2v_o b+b^2$ equal to zero.
+At each step we invert $-\dd_t^2+\gamma^2$ on $t=\rho/\e>0$
+with decay and
+\[
+ B_1'(0)=\dd_\nu m,\qquad B_{2i+1}'(0)=\dd_\nu w_i
+           \ (1\le i\le I),\qquad B_{2i}'(0)=0 .
+\]
+Here $\dd_\nu=-\dd_\rho$. The Green kernel for zero derivative
+is $(e^{-\gamma|t-v|}+e^{-\gamma(t+v)})/(2\gamma)$.
+Adding $-B_j'(0)e^{-\gamma t}/\gamma$ supplies the derivative.
+All forcings are exponentially decaying by induction, including
+the polynomial factors from Taylor expansion.
+
+For an even cutoff $\zeta=1$ on $[-1,1]$ supported in $(-2,2)$,
+write $\zeta_h=\zeta(r/\sqrt h)$ and $L=3I$. The approximation
+\begin{equation}\label{eq:finite}
+ u^{[I]}=p+\zeta_h\sum_{j=0}^L h^{1+j} W_j
+                 +(1-\zeta_h)v_o+\chi_\partial b
+\end{equation}
+has zero Neumann derivative. We record the truncation bound
+needed when $I$ will vary. Use fixed numbers of derivatives
+$\dd_y,h\dd_r$ in the tube, $\dd_z,\e\dd_\rho$ in the collar,
+ordinary derivatives elsewhere, and $\D$ throughout.
+In any such norm,
+\begin{equation}\label{eq:truncation}
+ \F_h(u^{[I]}),\quad u^{[I+1]}-u^{[I]}
+                         =O_I\big(h^{(3I+2)/2}\big).
+\end{equation}
+To see the matching error on $\sqrt h\le R_0\le2\sqrt h$,
+subtract the rectangle $i\le I$, $j\le L$ in \eqref{eq:common}.
+The two bounds are
+\[
+ C_I\sum_{i=0}^I h^{3i} R_0^{L+2-3i},\qquad
+ C_I\sum_{j=0}^L h^{1+j} S^{1+j-3(I+1)}.
+\]
+Each is $O_I(h^{(L+2)/2})$. The derivatives used here respect
+these bounds, including those of $\zeta_h$.
+The uncancelled terms in the inner residual before division are
+$O_I((h\br{s})^{L+3})$ for $|r|\le2\sqrt h$. The corresponding
+outer bound for $R_0\ge\sqrt h$ in the tube is
+$O_I(R_0^2(h/R_0)^{3(I+1)})$. Away from the tube it is
+$O_I(\e^{2I+2})$ including the collar. The terms differentiated
+across the overlap cost at most the matching error since the
+Laplacian has coefficient $h^3$. The first new terms of each
+series in the successive truncation satisfy the same bound
+\eqref{eq:truncation}. All finite estimates persist under
+differentiation of smooth data in bounded directions on compact
+smooth families, by the recursions and the normal inverse.
+
+\sect{Summation}
+Choose a smooth $\vartheta$ equal to one near zero and vanishing
+on $[1,\infty)$. In
+\[
+ \app=u^{[1]}+\sum_{I\ge1}\vartheta(h/\epsilon_I)
+                                   (u^{[I+1]}-u^{[I]})
+\]
+choose $\epsilon_I\downarrow0$ so the $I$th summand is bounded
+by $2^{-I}h^I$ through $I$ derivatives of the indicated types.
+This is possible by \eqref{eq:truncation}. The sum is locally
+finite. Comparing with any fixed truncation, one first telescopes
+through a longer fixed truncation and bounds the remaining series
+by a geometric sum. The error relative to $u^{[I]}$ is therefore
+$O_I(h^{(3I+2)/2})$ for each fixed $I$ in each fixed norm.
+Conversion to ordinary derivatives costs at most $h^{-3/2}$
+per derivative. This proves flatness of $R$. In choosing the
+$\epsilon_I$ we can impose the same bounds for the first
+variations on a given bounded set of directions, by the finite
+estimates above. This gives the asserted uniformity.
+Two choices of summation agree to flat order by comparison
+with the same $u^{[I]}$ for arbitrarily large fixed $I$.
+Changing the overlap cutoff in \eqref{eq:finite} costs at most
+the matching error of order $h^{(3I+2)/2}$ there, and changes
+of the boundary cutoff cost an exponentially small error.
+
+For \eqref{eq:composite} the Taylor series of $|q|$ accounts for
+$c_{0j}$ in \eqref{eq:common}. The remaining terms with $j\ge1$
+are bounded by $C_j h^2\br{s}^{-1}(h\br{s})^{j-1}$ in the inner
+sum. For $R_0\ge\sqrt h$ the outer terms with $i\ge1$ are
+$O_i(h^3 R_0^{-1}(h/R_0)^{3(i-1)})$ since $c_{i0}=0$.
+Taking a sufficiently long fixed truncation absorbs the Taylor
+remainders and proves \eqref{eq:composite}, also with the stated
+derivatives. The growth estimates on the inner terms yield
+\eqref{eq:jets} by the same argument, and \eqref{eq:weight}
+follows from \eqref{eq:composite}.
+\end{proof}
+
+\subsection{Recovering the profile from a solution}
+There is no normal derivative bound in \eqref{eq:class}.
+To recover the accuracy of the expansion we use compactness at
+scale $h$ once, then estimate the error on individual normal lines.
+
+\begin{proposition}\label{prop:auto}
+Put $m_0=(1-\theta)M$. For fixed class constants and small $h$,
+every member has a unique choice of $D$ and
+\begin{equation}\label{eq:auto}
+             w=(u-\app_D)/h,\qquad \|w\|_\infty\le C h^{m_0}.
+\end{equation}
+For $B$ sufficiently large the converse holds for solutions with
+$\|w\|_\infty\le c_B h^{m_0}$, for some $c_B>0$. These assertions
+are uniform on compact smooth families subject to \eqref{eq:geometry}
+with a common tube and uniform transversality.
+\end{proposition}
+
+\begin{proof}
+Suppose that $h\downarrow0$ and $y_h\in\Sigma$ tends to $y$.
+Scaling all distances by $h$ at $(y_h,0)$ gives local bounds on
+$v/h$ by \eqref{eq:class}. By \eqref{eq:mean}, interior elliptic
+estimates and bootstrap give local $C^2$ compactness. The first
+tangential derivative in the new coordinates is $O(h^{1-\theta})$
+on each fixed ball. The limit depends only on $s$, with
+$\big|V(s)-\kappa(y)|s|\big|\le B$ for all $s$ and
+$-V''+V^2=\kappa(y)^2s^2$. By Lemma~\ref{lem:profiles} the two
+possible central values stay uniformly away from zero on opposite
+sides. Connectedness on each component fixes the sign throughout
+it. The moving-point argument gives uniform convergence to $W_0$
+on bounded $s$ intervals for that choice.
+
+The error satisfies the exact equations
+\begin{equation}\label{eq:error}
+ P w+w^2+R=0,\qquad P=-h^2\Delta+Z,\qquad \dd_\nu w=0 .
+\end{equation}
+Outside $|r|\le C_0h$ the coefficient $Z+w=(v+\vap)/h$ is
+bounded below by $c b_h\ge1$ for fixed large $C_0$, by
+\eqref{eq:composite} and \eqref{eq:class}. At a maximum of
+$|w|$ there, including the Neumann boundary, $X=\|w\|_\infty$
+is at most $\|R\|_\infty$. Hence $X=o(1)$. We claim
+\begin{equation}\label{eq:slice}
+ X\le C\left(\|R\|_\infty+
+       h^2\sup_{|r|<r_0}\big(|\nabla_y^2w|+|\nabla_y w|\big)\right).
+\end{equation}
+Otherwise divide by $X$ along a sequence on which the right side
+without $C$ is $o(X)$. On the normal line through a point of
+absolute maximum in the central strip, move the tangential terms
+to the right. On bounded $s$ intervals the right side tends to zero,
+the first derivative coefficient is $O(h)$, and the potential
+converges to $2W_0$. Interior estimates for this ordinary differential
+equation give a bounded limit of modulus one somewhere in
+$[-C_0,C_0]$, in the kernel of $A_y$. This contradicts
+Lemma~\ref{lem:normalinverse}.
+
+On each parallel surface the $M$th derivatives of $w$ are
+$O(h^{-\theta M})$. Interpolation in fixed charts bounds the
+second term in \eqref{eq:slice} by
+$C h^{2(1-\theta)} X^{1-2/M}$, with the direct bound for $M=2$.
+If $X>2C\|R\|_\infty$, division by $X^{1-2/M}$ yields
+\eqref{eq:auto}. Otherwise the claim follows by flatness.
+
+For the converse, $\app_D$ satisfies both bounds in
+\eqref{eq:class} strictly for large $B$ and small $h$ by
+\eqref{eq:composite}. If $X=o(1)$, the same positive outer
+coefficient gives for each $b>0$ in the tube
+\begin{equation}\label{eq:wdecay}
+                |w|\le C_b X\br{s}^{-b}+\fl .
+\end{equation}
+Indeed $\br{s}^{-b}$ is a supersolution of the homogeneous
+difference equation beyond a sufficiently large fixed $|s|$.
+It can be continued to a positive constant times $h^b$ by
+smoothly flattening $|r|$ in a fixed outer part of the tube.
+The positive potential dominates the derivatives there.
+Comparison for both signs, adding a flat constant for $R$,
+gives \eqref{eq:wdecay}. On $h$-balls in the tube the scaled
+derivatives of $Z$ are polynomially bounded in $\br{s}$ by
+\eqref{eq:finite}--\eqref{eq:truncation}. We can use a slightly
+larger tube for these estimates. Interior estimates in
+\eqref{eq:error}, starting with the bounded square and then
+differentiating, cost only further powers of $\br{s}$ for each
+fixed derivative. Taking $b$ sufficiently large gives
+$|\nabla_y^j w|\le C_j h^{-j}(X+\fl)$ throughout the tube.
+For $j\le M$ we have $m_0\ge (1-\theta)j$, so a sufficiently small
+$c_B$ suffices. The off-tube condition and central signs follow
+directly from \eqref{eq:composite}.
+\end{proof}

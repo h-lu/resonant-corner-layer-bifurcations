@@ -1,0 +1,84 @@
+{
+  "arithmetic": "integers and fractions",
+  "compression_entries": 560,
+  "normal": {
+    "even_levels_in_scaled_units": [
+      -5,
+      3
+    ],
+    "moment_remainder": "1/8",
+    "sign_upper_in_units_q0_squared_over_astar": "-29/24"
+  },
+  "polynomial_cases": 90,
+  "schur_matrices": 72,
+  "spectral_coordinates": {
+    "crossing_slope_pairs": 15,
+    "fold_curvatures": 90,
+    "spectral_reductions": 90
+  },
+  "sphere_cases": 56,
+  "waves": {
+    "endpoint_bounds": {
+      "-B<C<B": {
+        "folds": 4,
+        "negative": [
+          1,
+          2,
+          3,
+          2,
+          1
+        ],
+        "positive": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "C<-B": {
+        "folds": 2,
+        "negative": [
+          0,
+          0,
+          2,
+          2,
+          1
+        ],
+        "positive": [
+          1,
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      "C>B": {
+        "folds": 4,
+        "negative": [
+          2,
+          3,
+          2,
+          1,
+          1
+        ],
+        "positive": [
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "generic_bound_in_units_pi_astar_over_rho": "5/8",
+    "quadrant_area_in_units_pi_astar": "3/16",
+    "quartic_convolutions": 144,
+    "sector_counts": [
+      4,
+      2,
+      4
+    ],
+    "squared_field_norms": 396
+  }
+}

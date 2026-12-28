@@ -1,0 +1,34 @@
+\begin{figure}
+\centering
+\begin{tikzpicture}[font=\small, line cap=round, line join=round,
+             dep/.style={line width=.65pt,-{Stealth[length=5pt]}}]
+ \fill[even odd rule,slate!11] (0,0) circle (1.65) (0,0) circle (0.825);
+ \fill[even odd rule,sea!70] (0,0) circle (2.14) (0,0) circle (1.99);
+ \fill[even odd rule,sea!70] (0,0) circle (1.81) (0,0) circle (1.75);
+ \draw[line width=.75pt] (0,0) circle (2.475) (0,0) circle (0.825);
+ \draw[draw=rust,line width=1pt,densely dashed] (0,0) circle (1.65);
+ \node at (0,1.21) {$p=p^\circ$};
+ \node at (0,0) {$|x|<\frac12$};
+ \draw[dep] (-2.55,1.82) node[left] {$\Sigma$} -- (147:1.65);
+ \draw[dep] (-2.65,-1.44) node[left] {$A_{j+1}$} -- (210:1.78);
+ \draw[dep] (2.53,1.83) node[right] {$A_j$} -- (32:2.065);
+ \begin{scope}[shift={(6.45,0)}]
+  \draw[dep] (-2.5,1.01)--(2.53,1.01) node[right] {$r/H_j$};
+  \fill[sea!45] (-1.74,0.89) rectangle (1.68,1.13);
+  \draw (-1.74,.84)--(-1.74,1.18) node[above] {$a_1$};
+  \draw (1.68,.84)--(1.68,1.18) node[above] {$a_2$};
+  \node at (0,1.88) {Changes to $p$ in $A_j$};
+  \draw[dep] (-.9,.86)--(-1.19,.28);
+  \draw[dep] (.9,.86)--(1.19,.28);
+  \node[align=center] at (-1.38,-.15) {Oscillatory\\$e_j$};
+  \node[align=center] at (1.38,-.15) {Radial\\$f_j$};
+  \draw[dep] (-1.38,-.65)--(-1.38,-1.27);
+  \draw[dep] (1.38,-.65)--(1.38,-1.27);
+  \node at (-1.38,-1.61) {$m_{H_j}(0)$};
+  \node at (1.38,-1.61) {$m_{H_j}'(0)$};
+ \end{scope}
+\end{tikzpicture}
+\caption{A section through the shell and the leading effects of the
+two perturbations in $A_j=\{a_1H_j\le r\le a_2 H_j\}$.
+Widths and spacings are schematic.}\label{fig:annuli}
+\end{figure}

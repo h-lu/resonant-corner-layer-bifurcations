@@ -1,0 +1,378 @@
+\section{Interaction of two frequencies on the torus}\label{sec:torus}
+When both angular frequencies are nonzero, two waves traveling
+in opposite meridian directions can interact through the constant
+or the doubled azimuthal frequency. A gap for the original waves
+alone gives no sign for this interaction. We first separate the
+azimuthal degrees. We then estimate the interaction as the
+shape varies along a zero of $\bar\lambda_{nm}$.
+
+\subsection{Separation of different azimuthal degrees}
+Fix a compact subinterval of the parameter interval
+in \eqref{eq:modulus}. Use the
+torus model of Section~\ref{sec:waves} and $m\ge0$, keeping both
+signs of the azimuthal frequency for $m>0$.
+For $n+m$ large each ordered copy in Lemma~\ref{lem:waves}
+has a unique small zero in $h$, at
+\begin{equation}\label{eq:center}
+                H\sim \frac{\sqrt{a_*}}{\sqrt{\rho^2n^2+m^2}} .
+\end{equation}
+Indeed \eqref{eq:levels} brackets the zero and
+\eqref{eq:logder} gives strictly positive speed throughout the
+small-energy strip. For $n\ge h^{-1/3}$ at this scale define
+the center $H_{nm}=H_{nm}(\rho)$ by
+\[
+                     \bar\lambda_{nm}(H_{nm},\rho)=0 .
+\]
+The same bounds give existence, uniqueness and \eqref{eq:center}
+for this zero. The two individual levels there are opposite
+and flat by Lemma~\ref{lem:waves}. They need not be assumed
+to vanish together. The sum of the two levels is smooth, even
+at a coincidence, as the trace on a spectrally isolated
+two-dimensional meridian space. The wave estimates allow any
+fixed positive factor in the threshold $h^{-1/3}$.
+
+\begin{lemma}\label{lem:separate}
+For almost every $\rho$ and all sufficiently small $h$, at most
+one $m\ge0$ contributes a level in $[-h^8,h^8]$.
+\end{lemma}
+
+\begin{proof}
+For $J\le n+m\le2J$ we have $H\asymp J^{-1}$ uniformly.
+Let $H=H(\rho)$ be one of the zeros just described. On this
+graph write $s=k^2/a_*$ and use a dot for differentiation in
+$\log\rho$. The graph is Lipschitz in logarithmic variables
+by the form comparison and strict speed. Formula \eqref{eq:logder}
+gives $\dot{\log H}=-s+O(H^2)$. For $m'\ne m$ and a competing
+level with $|\lambda_{n'm'}(H,\rho)|\le C_1 J^{-8}$ we obtain
+\begin{equation}\label{eq:compete}
+        \dot\lambda_{n'm'}(H,\rho)
+                     =2H^2(m^2-m'^2)+O(H^2).
+\end{equation}
+Both derivative estimates hold almost everywhere on the graph
+by the difference quotient argument on a path, using
+$k^2+l^2=a_*+O(H^2)$ for both indices.
+
+If either azimuthal index exceeds $c_0/H$, the main term in
+\eqref{eq:compete} has modulus at least $cH$. Otherwise, for
+$c_0$ small both meridian indices are comparable to $H^{-1}$.
+Distinct meridian indices require $|m^2-m'^2|\ge c/H$ by
+\eqref{eq:levels}. For equal indices the exact shift
+\eqref{eq:Tm} and flat splitting preclude this proximity.
+Thus the derivative has a fixed sign and modulus at least $cH$
+in the comparison strip. A Lipschitz function with this property
+can traverse the strip only once. The interval has length
+$O(J^{-7})$ for each choice of the two levels.
+There are $O(J^2)$ choices for each, since competing indices
+are $O(J)$ by \eqref{eq:levels}. The sum of these lengths over
+dyadic $J$ is finite. If two degrees were simultaneously within
+$h^8$ of zero, the speed bounds in $\log h$ would give one of
+these passages for a sufficiently large fixed $C_1$. The result
+follows by summability.
+\end{proof}
+
+\subsection{The two coefficients and their possible poles}
+Consider the center $h=H_{nm}$, $n\ge h^{-1/3}$ and $m>0$.
+In the four-dimensional real space use
+\begin{equation}\label{eq:twowaves}
+    w_0=\psi(u e^{\mathrm i m\varphi}+v e^{-\mathrm i m\varphi})
+                          +\text{complex conjugate},\qquad u,v\in\C .
+\end{equation}
+Here $\psi$ is the meridian wave of \eqref{eq:wave}.
+At this center put $s=k^2/a_*$, as in the proof of
+Lemma~\ref{lem:separate}.
+The angular square has only degrees $0,\pm2m$. Define
+\begin{equation}\label{eq:coeff}
+ \begin{aligned}
+ K&=N_h|\psi|^2,\qquad W=N_h\psi^2,\qquad
+       P_j(F)=\ip{F}{T_{jm}^{-1}F}\quad(j=0,2),\\
+ B&=-4P_0(K)-2P_2(W),\\
+ C&=-4\big(P_0(K)+P_0(W)+P_2(K)\big).
+ \end{aligned}
+\end{equation}
+By Lemma~\ref{lem:separate}, both inverses on $L^2(dz\,d\bar x)$
+eventually have norm $\le h^{-8}$ for almost every fixed shape.
+The $\log\rho$ derivative of either inverse along the center contains
+two inverse factors. If both gaps are at least $ch^8$, the form bounds
+give $O(h^{-16})$ from $\mathcal X^*$ to $\mathcal X$.
+Here $B$ is a quartic coefficient, distinct from the class bound.
+For $|u|=|v|$, $B+C$ controls the size of the cubic field.
+Both $B+C$ and $B-C$ enter the normal Hessian at noncentral zeros
+on the endpoint slices in Lemma~\ref{lem:ends}, even for an indefinite quartic.
+
+\begin{lemma}\label{lem:interaction}
+For almost every $\rho$ and all sufficiently small such centers,
+\begin{equation}\label{eq:quartictorus}
+ \mathcal Q(w_0)=B(|u|^4+|v|^4)+2C|uv|^2
+                                  +\fl\,(|u|+|v|)^4,
+\end{equation}
+where $B=B_*+o(1)$ with $B_*>0$ from \eqref{eq:onewave}, and
+\begin{equation}\label{eq:noncancel}
+                    |B+C|,\ |B-C|\ \ge c h^8 .
+\end{equation}
+On compact subintervals of $0<s<1$ away from $1/4,3/4$,
+$B+C$ is positive for $s<1/4$ or $s>3/4$ and negative
+for $1/4<s<3/4$.
+\end{lemma}
+
+\begin{proof}
+We compute the quartic, establish the signs at a fixed distance
+from the two poles, and bound the exceptional sets near them.
+
+\sect{Inverting on the two products}
+For the source $F=K$ or $W$ in degree $jm$ put
+\begin{equation}\label{eq:tprime}
+      a_* t'=
+       \begin{cases}
+           j^2 l^2 & (K),\\
+           4k^2+j^2 l^2 & (W).
+       \end{cases}
+\end{equation}
+When $|t'-1|\ge c>0$,
+\begin{equation}\label{eq:Jresponse}
+                      P_j(F)=L_0 J(t')+o(1).
+\end{equation}
+Indeed after removal of the phase $1$ or $e^{2\mathrm i n x}$
+the leading equation has operator $A+a_*t'$, invertible with
+uniform bounds. The leading inverse amplitude is
+$N_0(A+a_*t')^{-1}\phi^2$.
+At each higher order we invert on the residual amplitude.
+All its fixed derivatives with polynomial weights are bounded
+by the powers in \eqref{eq:transportcost},
+with a loss at most $k^{-i}$ at order $i$ for $k\le1$.
+The same bounds hold at each fixed exponential rate by the
+tail comparison for $W_g$ in Lemma~\ref{lem:waves}, since
+$|t'-1|\ge c$. Thus cutoff errors are flat.
+The full inverse loss $h^{-8}$ is absorbed by truncating
+sufficiently late since $h/k=O(h^{1/3})$. This argument works
+wherever both inverse gaps exceed a fixed multiple of $h^8$,
+also with one derivative along the center. Indeed, writing
+$D=T_{jm}$, the shifted form of $D+C_0$ is equivalent to the
+squared $\mathcal X$ norm for $C_0$ large. Hence
+\[
+   \|D^{-1}\|_{\mathcal X^*\to\mathcal X}
+        \le C\sup_{\lambda\in\spec D}
+                         |(\lambda+C_0)/\lambda|\le C' h^{-8}
+\]
+by the spectral theorem. The derivative of $D$ is bounded from
+$\mathcal X$ to $\mathcal X^*$ by \eqref{eq:formbounds}.
+Thus differentiating the residual equation costs at most a
+further power of $h^{-1}$. In particular the nonresonant
+pairings have bounded derivatives near either pole, where
+$k,l$ stay away from zero.
+
+Cross pairings between $K$ and $W$ are flat by integration in
+$x$ using the expansion on the nonresonant side. In each fixed
+degree at least one side is nonresonant since for $j=0$ the
+$K$ value has $t'=0$, and for $j=2$ the $W$ value has
+$t'=4+O(h^2)$. The pairing of $W$ with $\bar W$ after
+inversion is also flat by phase integration except possibly
+for $j=0$, $4k^2$ close to $a_*$.
+
+In the exceptional pairing $n\asymp h^{-1}$. Let
+$Y=T_0^{-1}W$ and let $F_c$ be Fourier projection in $x$ onto
+$|hp|\le c$. For $0<c<c'$ sufficiently small,
+\begin{equation}\label{eq:band}
+          \|F_cY\|_{\mathcal X}\le
+        C h(1+R_h)^C\|F_{c'}Y\|_{\mathcal X}+\fl .
+\end{equation}
+The product operator $A-h^2\rho^2\dd_x^2$ has uniformly bounded
+inverse between the indicated spaces on this band since the
+ground energy remains negative there and the next energy positive.
+Also $F_cW$ is flat. For the perturbation use
+\eqref{eq:formbounds} on $F_{c'}Y$. A coupling from
+$(1-F_{c'})Y$ requires a Fourier shift of at least $(c'-c)/h$.
+The Fourier coefficients of each smooth form coefficient
+at shift $p$ are bounded by
+$C_b(1+R_h)^{C_b}\br p^{-b}$ for every $b$, by integration by
+parts. The derivatives on the arguments are those controlled in
+$\mathcal X$, with factors of $z$ in the correction bounded by
+$2R_h$. Summing over the shifts thus gives a flat operator bound
+on the separated bands. This proves \eqref{eq:band}.
+Iteration over arbitrarily many intermediate bands proves flatness
+on a fixed small band. The commutator of projection onto $p\le0$
+with $T_0$ applied to $Y$ is now flat in $\mathcal X^*$, since
+outside this band a change of sign again costs a shift of order
+$h^{-1}$. Projecting $T_0Y=W$ and applying the inverse gives
+flatness of the nonpositive frequencies of $Y$. This proves the
+remaining pairing estimate.
+
+The coefficients of $N_h w_0^2$ at $0,2m$ are, respectively,
+\[
+  2\big((|u|^2+|v|^2)K+uvW+\bar u\bar v\bar W\big),
+       \qquad u^2W+\bar v^2\bar W+2u\bar v K .
+\]
+Together with the conjugate coefficient at $-2m$, these identities
+give \eqref{eq:quartictorus} and \eqref{eq:coeff}.
+Formula \eqref{eq:Jresponse} gives $B=B_*+o(1)$.
+
+\sect{Away from the poles}
+Since $l^2/a_*=1-s+O(h^2)$, the leading expression for
+$(B+C)/L_0$ is
+\begin{equation}\label{eq:crosscoeff}
+             -8J(0)-2J(4)-4\big(J(4s)+J(4-4s)\big)
+\end{equation}
+with uniform error $o(1)$ away from $s=1/4,3/4$. In this
+expression we replace $s$ by $\min(s,1)$ if necessary,
+an $O(h^2)$ change in the arguments from \eqref{eq:tprime}.
+Write $J(t)=q_0^2/(a_*(t-1))+J_+(t)$. The spectral expansion
+on $\phi^\perp$ gives $J_+\ge0$ decreasing and convex for $t\ge0$.
+On $[0,1/4)\cup(3/4,1]$ the sum of the two pole terms is
+at most its value at $s=0$, by adding the fractions. The same
+inequality holds for the regular parts by convexity.
+Thus \eqref{eq:crosscoeff} is at least $3 B_*/L_0$.
+On $(1/4,3/4)$ one has
+$J(4s)+J(4-4s)\ge2J(2)\ge2q_0^2/a_*$ by convexity on $(1,\infty)$.
+Since $J(0)\ge-q_0^2/a_*$ and $J(4)\ge q_0^2/(3a_*)$,
+\eqref{eq:crosscoeff} is at most $-2q_0^2/(3a_*)$.
+This also bounds $B-C=2B-(B+C)$ away from zero in both ranges.
+
+
+\sect{Passages near a pole}
+A dot now denotes $d/d\log\rho$ along $h=H_{nm}(\rho)$
+with $n,m$ fixed. Thus $\dot{\log h}=-s+O(h^2)$ by
+\eqref{eq:logder} for $\bar\lambda_{nm}$. Near $s=1/4$ take
+$(D,F)=(T_0,W)$, and near $s=3/4$ take $(D,F)=(T_{2m},K)$.
+Write $D=T_{jm}$. For unit vectors $y$ in the spectral subspace
+of $D$ on $[-\eta,\eta]$, with $\eta>0$ fixed small, we have
+\begin{equation}\label{eq:poleform}
+ \begin{split}
+ \ip{y}{\dot D y}
+  &=2(1-s)h^2\rho^2\|\dd_x y\|^2-2s j^2l^2+o(1)\\
+  &=2(1-s)a_*-2j^2l^2+O(\eta)+o(1).
+ \end{split}
+\end{equation}
+In fact $\|y\|_{\mathcal X}$ is bounded and
+$\|Qy\|_{\mathcal X}=O(h+\eta)$ for $Q=1-II^*$ by testing
+against $Qy$ and using $\|Dy\|\le\eta$ in \eqref{eq:formbounds}.
+Hence $h^2\rho^2\|\dd_x y\|^2=a_*-j^2l^2+O(h+\eta)$.
+By \eqref{eq:formbounds} the differentiated errors are $o(1)$ as
+forms. Since $l^2=(1-s)a_*+O(h^2)$, the leading term in
+\eqref{eq:poleform} equals $3a_*/2$ at $(s,j)=(1/4,0)$ and
+$-3a_*/2$ at $(3/4,2)$.
+
+Where both inverse gaps are at least $c h^8$, put $Y=D^{-1}F$
+and $Y_\eta=\one_{[-\eta,\eta]}(D)Y$. For $v=e^{2\mathrm i n x}\phi$
+or $\phi$, respectively, \eqref{eq:formtor} gives
+$\|Dv\|\le C(|t'-1|+h)$. Since
+$|\ip{v}{F}|=q_0\int_\T N_0\dif\bar x+o(1)\ge c$,
+we have $\|Y\|\ge c/(|t'-1|+h)$ by testing $DY=F$ against $v$. In
+\begin{equation}\label{eq:poleder}
+    \dot P_j(F)=2\operatorname{Re}\ip{\dot F}{Y}
+                                      -\ip{Y}{\dot D Y}
+\end{equation}
+the first term is $O(\|Y\|)$ by \eqref{eq:wave}. The spectral theorem
+gives $\|Y-Y_\eta\|_{\mathcal X}\le C_\eta$ and
+$\|Y_\eta\|_{\mathcal X}\le C\|Y_\eta\|$. Thus all terms involving
+$Y-Y_\eta$ in the second pairing are $O_\eta(1+\|Y\|)$.
+Fix $\eta$ small. By \eqref{eq:poleform}, near the first and second
+poles respectively,
+\[
+  \pm\ip{Y_\eta}{\dot D Y_\eta}
+       \ge c\|Y_\eta\|^2\ge c\|Y\|^2-C_\eta .
+\]
+By \eqref{eq:tprime}, $t'-1$ equals $4s-1$ or $3-4s+O(h^2)$,
+respectively. With $\eta$ fixed, we shrink the neighborhoods and
+then take $h$ small. Thus $\|Y\|$ is large enough for the quadratic
+term to dominate the errors and the bounded derivatives of the
+other pairings in \eqref{eq:coeff}. Near each pole both $B+C$ and
+$B-C$ have derivatives of fixed sign and modulus bounded below
+wherever both gap bounds hold.
+
+To count passages note that $\dot s=2s(1-s)+O(h^2)>0$ in
+either neighborhood. For each $J\le n+m\le2J$ discard from the
+graph the intervals where either inverse gap is at most
+$c'J^{-8}$. Their lengths summed over pairs and dyadic $J$ are
+finite by \eqref{eq:compete} applied along $\bar\lambda_{nm}=0$.
+There are at most $O(J^2)$ remaining intervals per graph since
+each competing level removes at most one interval.
+On each, the part where either modulus in \eqref{eq:noncancel}
+is below $J^{-8}$ has length $O(J^{-8})$ by \eqref{eq:poleder}.
+Multiplying by $O(J^2)$ graphs yields a summable bound over
+dyadic $J$. This proves the lemma.
+\end{proof}
+
+\subsection{Low meridian frequencies}
+When $n$ is small, distinct meridian functions need not form a
+traveling pair. Positivity of the quartic on their whole resonant
+space suffices. The azimuthal frequency then carries almost all
+of the tangential energy.
+
+\begin{lemma}\label{lem:low}
+Fix a shape as in Lemma~\ref{lem:separate}. Suppose
+$|\lambda_{nm}|\le h^9$ for some $n\le h^{-1/3}$.
+Then $m>0$ and $\mathcal Q(w_0)\ge c>0$ for every real unit
+vector in the spectral space for $[-h^9,h^9]$ with azimuthal
+frequencies $\pm m$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:levels}, $l^2=a_*+O(h^{4/3})$. Write
+$w_0=d_1 e^{\mathrm i m\varphi}+\bar d_1 e^{-\mathrm i m\varphi}$
+and $d_1=If+w_1$, $w_1\perp\Ran I$.
+We have $\|w_1\|_{\mathcal X}=O(h)$ by \eqref{eq:formbounds}
+and the bounded rank. We first prove for every fixed $p\ge0$
+that
+\begin{equation}\label{eq:slowwaves}
+                 \|(\sqrt h\,\dd_x)^p d_1\|_{\mathcal X}\le C_p .
+\end{equation}
+It suffices to work with a single normalized meridian eigenvector
+because there are at most two. For $Q=1-II^*$, the form bounds
+and $\beta_0=0$ imply
+\[
+ \ip{v}{(T_0+a_*)v}\ge c\big(h^2\|\dd_x v\|^2+
+                    \|Qv\|_{\mathcal X}^2\big)-Ch^2\|v\|^2 .
+\]
+Indeed the mixed term in \eqref{eq:formbounds} is absorbed into
+half the complementary bound and an $O(h^2)$ error on $If$ in
+$H_h^1$. The base case of \eqref{eq:slowwaves} follows from the
+eigenvalue equation. If the bound holds through $p$, the commutator
+after $p$ scaled derivatives has $\mathcal X^*$ norm at most
+$C_p h^{3/2}(1+R_h)^{C_p}$ by \eqref{eq:formbounds}, since
+a coefficient derivative gains $\sqrt h$. Testing the resulting
+equation with $v=(\sqrt h\,\dd_x)^p d_1$ gives
+\[
+       h^2\|\dd_x v\|^2+\|Qv\|_{\mathcal X}^2
+                    \le C_p(h^{4/3}+h^{3/2}(1+R_h)^{C_p}).
+\]
+This bounds the next scaled derivative in $L^2$.
+Its equation now gives the $\mathcal X$ bound by testing once
+more and absorbing the commutator term. This proves
+\eqref{eq:slowwaves} by induction.
+
+By one-dimensional Sobolev bounds in $z$ and in $x$ on intervals
+of length $\sqrt h$, each of these scaled derivatives is bounded
+by $C_p h^{-1/4}$ in sup norm. Thus the sources in degrees $0,2m$
+of $N_h w_0^2$ have $L^2$ bounds $C_p h^{-1/4}$ through $p$
+scaled $x$ derivatives. Put $D_j=(A+j^2 l^2)^{-1}$ for $j=0,2$.
+It is uniformly bounded from $L^2$ to the normal graph norm,
+also after scaled $x$ derivatives. This norm controls
+$\dd_z^2$ and multiplication by $\br z$: expanding
+$\|(-\dd_z^2+2V_-+C)v\|^2$ for a large shift and integrating
+the cross term gives the estimate since $V_-''$ is bounded.
+From \eqref{eq:formtor}, $T_{jm}D_j=1+E_j$ where
+\[
+  \|E_j g\|_{p,h}\le C_p h(1+R_h)^{C_p}\|g\|_{p+2,h},
+  \qquad
+  \|g\|_{p,h}=\sum_{i=0}^p\|(\sqrt h\,\dd_x)^i g\| .
+\]
+The meridian second derivative costs $h$ on this scale.
+All other differences from the normal operator have a factor
+$h$ with at most polynomial losses in $R_h$ from the cutoff tube.
+Consequently the geometric sum
+$D_j\sum_{i=0}^{10}(-E_j)^i$ applied to either source has residual
+$O(h^{11-1/4}(1+R_h)^C)$ in $L^2$. This absorbs the $h^{-8}$
+loss of the full inverse in these degrees. The terms after the
+leading one are $O(h^{3/4}(1+R_h)^C)$ in $L^2$.
+
+Thus the inverse in the pairing may be replaced by $D_j$ with
+error $o(1)$. Replacing $N_h,d_1$ in the sources by $N_0,If$
+costs $O(h^{3/4}(1+R_h)^C)$ in $L^2$ by the sup bounds and
+$\|w_1\|=O(h)$. Replacing $l^2$ by $a_*$ costs $O(h^{4/3-1/2})$
+in the pairing. The result is
+\[
+ \mathcal Q(w_0)=-(4J(0)+2J(4))
+                 \int_\T N_0^2 |f|^4\dif\bar x+o(1).
+\]
+Since $\|f\|^2=1/2+o(1)$ and $\min N_0>0$,
+Lemma~\ref{lem:sign} proves the claim.
+\end{proof}

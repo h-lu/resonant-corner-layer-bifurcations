@@ -1,0 +1,314 @@
+\section{Isolating one spherical harmonic}\label{sec:shell}
+We verify \eqref{eq:hyp} and deduce Theorem~\ref{th:main}.
+For the radial reference operator a whole space of spherical
+harmonics passes through zero at once. By choosing one Taylor
+coefficient of the mean we separate its lowest member. We then
+estimate the cubic integral of this mode using a Gaussian moment.
+
+Use \eqref{eq:shell}, $N=d+1\ge3$, $R=|x|=1+r$,
+$\xi=x_N/R$ and $P_2(\xi)=((d+1)\xi^2-1)/d$.
+In this section $V=V_-$, $A=A_-$ and $\phi$ is the ground state
+in Section~\ref{sec:profiles}. Fix an even integer $k\ge6N+10$
+such that
+\begin{equation}\label{eq:moment}
+                  I_k=2\int_\R\phi^2 A^{-1}(s^k)\dif s\ne0 .
+\end{equation}
+Such integers are unbounded. Indeed let $Y=A^{-1}\phi^2$.
+It is even, and comparison with each exponential on the tails
+gives decay faster than every exponential. By integration by
+parts $I_k=2\int_\R Y s^k$. If all sufficiently high even
+moments vanished, the entire bilateral Laplace transform of $Y$
+would be a polynomial. It tends to zero on the imaginary axis
+at infinity, contradicting $AY=\phi^2$ by Fourier uniqueness.
+With $\chi_0=1$ near zero, smoothly supported in $|r|<1/4$, take
+\begin{equation}\label{eq:p0}
+       p_0=-\frac{\chi_0(r)r^{k+2}P_2(\xi)}
+                       {I_k(k+1)(k+2)} .
+\end{equation}
+The sign will specify the index in \eqref{eq:nj}.
+
+\subsection{Splitting the multiple level}
+Use the lower choice with radial cutoffs in
+Proposition~\ref{prop:reference}. Let $\Hil_\ell$ be the space of
+spherical harmonics of degree $\ell$ on $\mathbb S^d$ and let
+$Y_\ell$ be its real unit zonal harmonic about the north pole,
+positive there. We use $\Lambda_\ell=\ell(\ell+d-1)$.
+
+\begin{lemma}\label{lem:split}
+For all sufficiently large $\ell$ the reference operator for $p_0$
+has a simple eigenvalue zero at
+$H_\ell=\sqrt{a_*}/\sqrt{\Lambda_\ell}+O(\ell^{-3})$,
+with other levels at distance at least
+$cH_\ell^{k+3}$. The negative count there is
+$\sum_{i<\ell}\dim\Hil_i$. Its unit eigenfunction can be oriented
+to agree in $L^2$ up to $O(H_\ell^k)$ with the lowest radial state
+in degree $\ell$ for $p=0$, multiplied by $Y_\ell$.
+\end{lemma}
+
+\begin{proof}
+We first localize the multiple level, then compute its splitting
+as a compression of the multiplier $P_2$.
+
+\sect{The radial operator}
+Let $P_{\rm rad}$ correspond to $p=0$. On each copy of degree $\ell$
+the comparison \eqref{eq:compare} applies separately by the same
+form proof. The surface space has dimension one there, and
+$\beta=0$ by \eqref{eq:first}. Thus near zero the first level
+is
+\begin{equation}\label{eq:radial}
+        \lambda_{\ell}^{\rm rad}=-a_*+h^2\Lambda_\ell+O(h^2)
+\end{equation}
+and all higher radial levels are bounded away from zero on the
+positive side. When $|\lambda_{\ell}^{\rm rad}|\le c_1 h$ with $c_1$ small,
+the remaining degrees have distance at least $c h$ from zero
+by \eqref{eq:radial} and the adjacent angular spacings.
+The unit vectors in this space are
+\begin{equation}\label{eq:radvec}
+   h^{-1/2}R^{-d/2}\phi_{\ell,h}(r/h)\,Y(\cdot),
+       \qquad Y\in\Hil_\ell,\quad \|Y\|_2=1 .
+\end{equation}
+Here $\phi_{\ell,h}>0$ has norm one in $ds$ on its interval.
+It converges to $\phi$ in $L^2$ after zero extension, and smoothly
+on compact subsets, when $h^2\Lambda_\ell\to a_*$ and
+$\lambda_{\ell}^{\rm rad}\to0$. Indeed testing before the density change
+with the eigenfunction times $e^{2b\br{s}}$ for fixed $b>0$
+costs at most $b^2$ in the potential after completing the
+gradient square. By \eqref{eq:weight} this gives uniform
+exponentially weighted $L^2$ and first derivative estimates.
+The ordinary differential equation gives local compactness,
+and the limit solves $(A+a_*)\phi=0$ with the stated sign
+and normalization. The same weighted test applies to every
+bounded-energy eigenfunction of the perturbed operator.
+
+\sect{Reduction to degree $\ell$}
+Write $P=P_{\rm rad}+K$. Globally $\|K\|_\infty=O(h^2)$.
+Indeed $\Delta p_0$ vanishes to order $k$ at zero. In
+\eqref{eq:jets} the first difference occurs at $W_{k+1}$.
+This gives the bound for $|r|\le\sqrt h$ from the remainder
+after $W_k$. For $|r|\ge\sqrt h$ the first outer difference
+after division by $h$ is $O(h^2|r|^{k-1})$ near zero.
+For $i\ge2$ the individual outer terms there are bounded by
+$C_i(h/|r|)^{3i-1}\le C_i h^{5/2}$.
+In the overlap the same inner estimate holds through
+$2\sqrt h$ for the inner sum of \eqref{eq:finite}.
+Away from the interface the bound follows from \eqref{eq:outer}
+and equality of the boundary data in the collar.
+
+In the central strip $|r|\le\sqrt h$ we have more precisely
+\begin{equation}\label{eq:splitjet}
+ K=\sum_{i=k+1}^{2k+1}h^i K_i(s)P_2(\xi)
+           +O(h^{2k+2}\br{s}^{2k+3}),\qquad
+ K_{k+1}=-2A^{-1}s^k/I_k .
+\end{equation}
+The Laplacian of \eqref{eq:p0} starts with $-r^kP_2/I_k$,
+and linear operations in the recursion preserve degree two.
+Two changed coefficients first multiply at order $2k+2$.
+Let $\Pi_\ell$ project onto \eqref{eq:radvec}. By the weighted
+bounds and \eqref{eq:splitjet},
+\begin{equation}\label{eq:compressed}
+ \begin{aligned}
+ \|K\Pi_\ell\|_{2\to2}&=O(h^{k+1}),\\
+ \Pi_\ell K\Pi_\ell&=\zeta_{\ell,h}\Pi_\ell P_2\Pi_\ell
+                                 +O(h^{2k+2}),\qquad
+ \zeta_{\ell,h}=-h^{k+1}(1+o(1)).
+ \end{aligned}
+\end{equation}
+For levels within $o(h)$ of $\lambda_{\ell}^{\rm rad}$ the complementary
+inverse has norm $O(h^{-1})$. Its contribution after elimination
+has norm $O(h^{2k+1})$ by the two off-diagonal factors in
+\eqref{eq:compressed}. As in \eqref{eq:inertia}, comparison of
+the negative counts at each test level, subtracting the fixed
+complementary count, bounds every ordered shift by the
+corresponding eigenvalue of the compression up to $O(h^{2k+1})$.
+
+\sect{The angular calculation}
+With $\omega=x'/|x'|$, separation in the first $d$ variables gives
+a basis proportional to
+\[
+   (1-\xi^2)^{j/2} p_{\ell-j}(\xi)Y_j'(\omega),
+        \qquad 0\le j\le\ell ,
+\]
+where $Y_j'$ ranges through degree $j$ harmonics on
+$\mathbb S^{d-1}$. For fixed $j$ the monic polynomial of degree
+$n=\ell-j$ satisfies
+\[
+ (1-\xi^2)p_n''-(2j+d)\xi p_n'+n(n+2j+d-1)p_n=0 .
+\]
+Descending coefficients determine it with parity $n$. The dimension
+identity
+$\dim\Hil_\ell=\binom{\ell+d}{d}-\binom{\ell+d-2}{d}$
+follows by subtracting the polynomials divisible by $|x|^2$
+in the harmonic decomposition. Summing the corresponding dimensions
+on $\mathbb S^{d-1}$ verifies completeness. Orthogonality with
+weight $(1-\xi^2)^{j+(d-2)/2}$ gives
+$\xi p_n=p_{n+1}+a_{\ell,j}^2 p_{n-1}$. Comparing the coefficients
+one step below the leading parity, using
+$[\xi^{n-2}]p_n=-n(n-1)/(2(2\ell+d-3))$ for $n\ge2$, gives
+\begin{equation}\label{eq:recurrence}
+ a_{\ell,j}^2=
+ \frac{(\ell-j)(\ell+j+d-2)}{(2\ell+d-1)(2\ell+d-3)}
+\end{equation}
+for large $\ell$, with the last term in the recurrence absent
+for $n=0$. Applying the recurrence twice gives the eigenvalues
+of the compression of $P_2$,
+\[
+             \frac{(d+1)(a_{\ell+1,j}^2+a_{\ell,j}^2)-1}{d}.
+\]
+The largest, at $j=0$, is simple. Each numerator in
+\eqref{eq:recurrence} decreases from its value at zero by
+$j(j+d-2)$, so the separation is at least $c\ell^{-2}$.
+Since $\zeta_{\ell,h}<0$, the lowest perturbed member is simple
+with gap at least $c h^{k+3}$, larger than the error $O(h^{2k+1})$.
+
+This member changes sign between the two ends
+$\lambda_{\ell}^{\rm rad}=\pm c_1h$ by \eqref{eq:compressed} and is strictly
+increasing there by Lemma~\ref{lem:speed}. Such endpoints
+exist by \eqref{eq:radial} and continuity. At the zero $H_\ell$,
+\eqref{eq:radial} and \eqref{eq:compressed} give
+$H_\ell^2\Lambda_\ell=a_*+O(H_\ell^2)$, proving the stated
+estimate and eventual strict decrease in $\ell$. The count below
+zero is the sum over smaller degrees, which telescopes to
+\eqref{eq:nj} for $\ell=\ell_j$. To determine the eigenvector, let $Z_\ell$ be \eqref{eq:radvec}
+with $Y=Y_\ell$ at $h=H_\ell$, and let $\psi$ be a real unit
+vector at the simple zero. Its projection $\Pi_\ell\psi$ is
+nonzero since the complementary block is invertible.
+Project the compressed eigenvalue equation onto
+$\Ran\Pi_\ell\cap Z_\ell^\perp$. The diagonal block there has
+gap at least $c h^{k+3}$ from the lowest member, while the
+error has norm $O(h^{2k+1})$. Hence
+\[
+ \|\Pi_\ell\psi-Z_\ell\ip{Z_\ell}{\psi}\|_2
+         \le C h^{k-2}\|\Pi_\ell\psi\|_2 ,
+              \qquad \ip{Z_\ell}{\psi}\ne0 .
+\]
+For $g\in O(d)$ acting on the first $d$ coordinates, invariance
+of $P$ and simplicity give $g\psi=\pm\psi$. Since $gZ_\ell=Z_\ell$,
+we have $\ip{Z_\ell}{g\psi}=\ip{Z_\ell}{\psi}\ne0$, so the sign
+is positive even for reflections. Thus $\Pi_\ell\psi$ is zonal.
+The complementary equation and \eqref{eq:compressed} give
+$\|(1-\Pi_\ell)\psi\|_2=O(h^{-1}h^{k+1})$. After orientation
+and normalization we obtain $\|\psi-Z_\ell\|_2=O(h^k)$.
+\end{proof}
+
+\subsection{A lower bound on the cubic integral}
+The quadratic term of the reduced equation depends on a signed
+integral of a highly oscillatory function. Even degrees suffice.
+A quantitative lower bound is needed in every dimension $d\ge2$.
+
+\begin{lemma}\label{lem:gaunt}
+For large even $\ell$,
+$\int_{\mathbb S^d}Y_\ell^3\dif\sigma\ge
+ c\ell^{-d-3(d-1)/2}$. At $h=H_\ell$ the orientation of
+Lemma~\ref{lem:split} then gives
+$\int_\Omega\psi^3\dif x\ge 2 H_\ell^{3d}$.
+\end{lemma}
+
+\begin{proof}
+For a real orthonormal basis $(Y_i)$ of $\Hil_\ell$ let
+$K(x,y)=\sum_i Y_i(x)Y_i(y)$. By rotational invariance
+$K(x,x)=c_\ell=\dim\Hil_\ell/|\mathbb S^d|$, and
+$K(x,\cdot)/\sqrt{c_\ell}$ is the unit zonal harmonic centered
+at $x$. Consequently
+\begin{equation}\label{eq:gaunt}
+ |\mathbb S^d|c_\ell^{3/2}\int_{\mathbb S^d}Y_\ell^3
+   =\iint K(x,y)^3\dif\sigma(x)\dif\sigma(y)
+   =\sum_{i,j,l}\left(\int_{\mathbb S^d}Y_iY_jY_l\right)^2 .
+\end{equation}
+Take unit vectors $v_1,v_2,v_3\in\R^d$ with pairwise inner
+products $-1/2$ and let $L_i(x)=x_N+\mathrm i\,v_i\cdot x'$.
+The functions $L_i^\ell$ belong to the complexified $\Hil_\ell$,
+since each complex gradient has bilinear square zero, and
+$|L_i|\le1$ on the sphere.
+For a standard Gaussian vector $g\in\R^{d+1}$,
+\[
+  \mathbb E\exp\left(\sum_i z_i L_i(g)\right)
+           =\exp\left(\tfrac32\sum_{i<j} z_i z_j\right).
+\]
+Write $\ell=2l$. To extract $\prod_i z_i^{2l}$ each pair must
+occur $l$ times. Dividing the resulting moment by
+$\mathbb E|g|^{6l}$, since the direction is independent of the
+radius, gives
+\begin{equation}\label{eq:gaussian}
+ \frac1{|\mathbb S^d|}\int_{\mathbb S^d}\prod_{i=1}^3 L_i^{2l}
+   =\frac{((2l)!)^3}{(l!)^3}\left(\frac34\right)^{3l}
+        \frac{\Gamma((d+1)/2)}{\Gamma(3l+(d+1)/2)}
+   \asymp l^{-d/2}
+\end{equation}
+by Stirling's formula. Cauchy--Schwarz applied to the tensor in
+\eqref{eq:gaunt} and the three bounded $L^2$ norms gives a lower
+bound $c\ell^{-d}$ for the sum of squares.
+Since $c_\ell\asymp\ell^{d-1}$ this proves the angular estimate.
+
+For \eqref{eq:radvec} with $Y=Y_\ell$, the radial factor in
+the cubic integral is asymptotic to $h^{-1/2}\int\phi^3$
+by the weighted bounds and convergence of $\phi_{\ell,h}$.
+Both unit vectors compared in Lemma~\ref{lem:split} have sup norm
+$O(h^{-N/2})$ by \eqref{eq:inverse}. The error in their cubic
+integrals is at most $C h^{k-N/2}$ by Cauchy--Schwarz. Since
+$h\asymp\ell^{-1}$ and $k\ge6N+10$, the claimed bound follows.
+\end{proof}
+
+\subsection{Realization with no orthogonal symmetry}
+The perturbation that removes the remaining orthogonal symmetries
+can be fixed in advance in a region disjoint from the annuli.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Given a neighborhood of zero in $C^\infty$, we may assume it
+contains a ball about zero for some fixed $C^l$ norm.
+Choose the integer $k$ of \eqref{eq:moment} also larger than $l$.
+By shrinking the support of $\chi_0$ by dilation we can make
+$\|p_0\|_{C^l}$ as small as desired, since the power in
+\eqref{eq:p0} is $k+2$.
+
+Fix a smooth nonnegative $p_{\rm ext}$ supported in $1.3<R<1.4$,
+with one disjoint round bump on each positive coordinate ray.
+Take the bumps strictly decreasing from their respective centers
+to the edges of their supports, with distinct maxima, and scale
+their sum by a small positive factor. Thus
+$p^\circ=p_0+p_{\rm ext}$ still belongs to the given neighborhood.
+By Lemmas~\ref{lem:split} and~\ref{lem:gaunt} and
+Proposition~\ref{prop:local}, condition \eqref{eq:hyp} holds at
+the same $H_\ell$ for all large even $\ell$, with $L=k+4$ and
+$\gamma=3d+1$. The fixed negative count off the simple level
+is \eqref{eq:nj} and $\mathfrak a=a_*$.
+
+Apply Theorem~\ref{th:control} with $r_1<1/5$ and the given
+neighborhood, and denote the retained degrees by $\ell_j$.
+It gives \eqref{eq:exact} with the required index, nullity
+and small eigenvalue. The upper solution is strictly stable
+and unique among upper members by Theorem~\ref{th:away} and
+Proposition~\ref{prop:auto}. All estimates are uniform on
+the compact family, so one common finite omission in the
+construction suffices for these conclusions.
+
+In $1.3<R<1.4$ every counted solution satisfies $u-p>0$ by
+\eqref{eq:class}. An orthogonal symmetry of $u$ preserves $(u-p)^2$
+by \eqref{eq:pde}, hence preserves $p_{\rm ext}$ there.
+The distinct maxima fix the coordinate rays individually.
+This proves triviality of the stabilizer for the solutions and
+the data. A solution radial about another center would require
+$q^2$ to be radial about that center in the outer collar where
+$p=0$, contrary to the direction of its gradient.
+\end{proof}
+
+The sphere also gives examples without a spherical boundary,
+even when the data outside its tube have been fixed in advance.
+
+\begin{corollary}\label{cor:extensions}
+Let $D$ be a unit sphere among the components in \eqref{eq:geometry}
+with center taken as origin. Suppose $q-(|x|-1)$ and
+$\Delta(p^\circ-p_0)$ are flat along $D$, with $p_0$ as in
+\eqref{eq:p0} near $D$. The conclusions of
+Theorem~\ref{th:control} hold with $\mathfrak a=a_*$ and the
+index offset \eqref{eq:nj}, for this $D$ alone as lower choice.
+They require no further conditions on the other components or
+on the domain.
+\end{corollary}
+
+\begin{proof}
+Lemmas~\ref{lem:split} and~\ref{lem:gaunt} verify \eqref{eq:hyp} in
+the shell. Proposition~\ref{prop:local} transfers the gap, the
+count and the cubic bound, since the eigenfunctions agree up to
+sign and flat errors near $D$ and are flat elsewhere.
+Lemma~\ref{lem:speed} gives $\mathfrak a=a_*$.
+\end{proof}

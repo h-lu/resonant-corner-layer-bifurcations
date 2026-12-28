@@ -1,0 +1,537 @@
+\section{Paired modes on a curve and on a torus}\label{sec:waves}
+The shell construction used a nonzero cubic integral of one
+eigenfunction. In the two geometries of Theorem~\ref{th:persist}
+high frequencies occur in pairs, and all triple products within
+the relevant space are flat after integration. We will need the
+next interaction. We treat both geometries in coordinates in
+which the same line operator occurs at every foot point.
+
+\subsection{One operator for the two geometries}
+On a lower component of a plane curve let $y$ be arclength and
+$a=\kappa^{-1/3}$. On a torus let $y$ be arclength on the generating
+curve $(a(y),Z_0(y))$, with $a$ the distance to the axis.
+Again $a=\kappa^{-1/3}$ by \eqref{eq:tordata}. In both cases set
+\begin{equation}\label{eq:curvex}
+          \rho=\frac{2\pi}{\oint a^{-1}\dif y},\qquad
+          x=\rho\int_0^y\frac{dv}{a(v)}\pmod {2\pi}.
+\end{equation}
+For a unit circle with $a=R+\cos y$ the integral is
+$2\pi/\sqrt{R^2-1}$ by the tangent half-angle substitution.
+
+In either plane, write $\Gamma(y)$ for the curve in question
+and $\mathbf n(y)$ for its chosen unit normal. Let
+$c=|\Gamma'(y)+r\mathbf n'(y)|=1+O(r)$ be the arclength
+factor of its parallel curve. On a torus use azimuth $\varphi$
+and the outward normal $\mathbf n=(n_1,n_2)$ of the generating
+curve. Up to a rigid motion the tube is parametrized by
+\begin{equation}\label{eq:torus}
+   (b\,e^{\mathrm i\varphi},Z_0+r n_2),
+          \qquad b=a+r n_1 .
+\end{equation}
+On a plane component take $b=a$. We use $a$ as a function of $x$.
+The metric is
+\[
+         dr^2+(ac/\rho)^2dx^2+b^2d\varphi^2 ,
+\]
+with the last term omitted on a plane curve. Extend $b$ smoothly and
+positively to the domain, taking the prescribed values near
+each lower component. We use \eqref{eq:chart} with
+$T^\Omega=b^2P$, $c_h=1/((2\pi)^d h)$.
+
+Write $z=r/(ha)$ and $d\bar x=dx/(2\pi)$, with the same convention
+for $\varphi$. In the new variables multiplication by
+\begin{equation}\label{eq:U}
+    U=(a^2 c b^{d-3}/\rho)^{1/2}
+\end{equation}
+is unitary from the physical measure $c_h b^{-2}dx_{\rm phys}$
+to $dz\,d\bar x$ times $d\bar\varphi$ when present.
+The transformed square has multiplier $N_h=b^2/U$, with
+$N_0=\sqrt{\rho}\,a^{(5-d)/2}$ at $r=0$. Put
+$D_x=\dd_x-z(a'/a)\dd_z$, the derivative at fixed $r$.
+The transformed form has integrand
+\begin{equation}\label{eq:formtor}
+ \begin{split}
+ &\frac{b^2}{a^2}\left|\dd_z v-(\dd_z\log U)v\right|^2
+ +\frac{\rho^2 b^2}{a^2 c^2}
+         \left|h D_x v-h(D_x\log U)v\right|^2\\
+ &\hspace{20mm}{}+h^2|\dd_\varphi v|^2+b^2 Z|v|^2 .
+ \end{split}
+\end{equation}
+In particular the coefficient of the azimuthal energy is constant.
+For a torus the jets in Theorem~\ref{th:persist} imply that the
+full inner expansion of $Z$ is independent of $\varphi$, by
+\eqref{eq:inner}, even if the underlying $p$ depends on both angles.
+
+\sect{An operator determined by the jets}
+Let $R_h=\log^2(1/h)$. On $|z|\le2R_h$ replace $Z$ by a real
+smooth summation of its inner expansion
+$2\sum_{j\ge0}h^j W_j(y,az)$ from \eqref{eq:jets}.
+For a torus fix a compact shape interval in \eqref{eq:modulus}.
+With a smoothly chosen origin of arclength, \eqref{eq:curvex}
+identifies the meridians with a fixed circle. The geometry and
+the prescribed jets are smooth there. We take parameter derivatives
+at fixed $(z,x,\varphi)$ and fixed integer frequencies.
+
+More precisely, multiply the $j$th term, $j\ge1$, by
+$\vartheta(h/\epsilon_j)$ as in Proposition~\ref{prop:reference}.
+Use products of at most $j$ of the derivatives
+\[
+       \dd_z,\quad \dd_x,\quad h\dd_h,\qquad
+       \dd_\varphi,\quad \rho\dd_\rho
+                    \quad\text{(the last two only on tori)} .
+\]
+The differentiated coefficient grows at most polynomially in
+$1+R_h$ by the normal recursion. Each logarithmic derivative of
+the cutoff is bounded independently of $\epsilon_j$.
+We can therefore choose $\epsilon_j\downarrow0$ so that the
+term including $h^j$ is bounded by $2^{-j}h^{j/2}$ through these
+derivatives, uniformly on the compact interval.
+Comparing with arbitrarily long fixed sums as in the proof of
+Proposition~\ref{prop:reference} gives flat agreement with the actual $Z$ for $|z|\le2R_h$ by
+\eqref{eq:jets}. This comparison holds for each realization,
+including fixed spatial and logarithmic $h$ derivatives. Only
+the model requires differentiation in $\rho$.
+
+In \eqref{eq:formtor} take the difference from the form of
+\begin{equation}\label{eq:product}
+            A-h^2\rho^2\dd_x^2-h^2\dd_\varphi^2,\qquad
+                 A=-\dd_z^2+2V_-(z).
+\end{equation}
+Multiply this difference by a smooth even cutoff of $z/R_h$
+equal to one for $|z|\le R_h$ and zero for $|z|\ge2R_h$.
+All fixed logarithmic $h$ derivatives of this cutoff are
+bounded since $h\dd_h\log R_h=-2/\log(1/h)$.
+Adding the cutoff difference back to \eqref{eq:product} defines
+an operator $T$
+on the whole normal line times the circle or torus.
+Extend $N_h$ in the same way from $N_0$.
+In degree $m\in\Z$ of the azimuth,
+\begin{equation}\label{eq:Tm}
+                       T_m=T_0+h^2m^2 .
+\end{equation}
+On plane curves only $m=0$ occurs. In this and the next section
+$m$ is an integer frequency. We transfer these computations to
+$T^\Omega$ in Section~\ref{sec:persistence}.
+
+\subsection{Low levels and traveling waves}
+For a fixed $|m|$ index the meridian levels of $T_m$ from below by
+$n=0,1,1,2,2,\ldots$. Write $\lambda_{nm}$ for either
+ordered copy when a statement applies to both. For $n>0$ denote
+them in order by $\lambda_{nm}^{(1)},\lambda_{nm}^{(2)}$ and put
+\[
+     \bar\lambda_{nm}(h,\rho)=
+     \tfrac12\big(\lambda_{nm}^{(1)}(h,\rho)
+                   +\lambda_{nm}^{(2)}(h,\rho)\big).
+\]
+This average is over meridian levels at a fixed azimuthal degree.
+Set
+\[
+ k=h\rho n,\qquad l=h|m|,\qquad
+ \beta_0(x)=2a^2\int_\R W_1(y,az)\phi(z)^2\dif z,\qquad
+ \bar\beta_0=\int_\T\beta_0\dif\bar x .
+\]
+On a torus $\beta_0=0$ by \eqref{eq:first} and the imposed jets.
+The index $n$ may diverge even if $k\to0$. All torus
+estimates are uniform on compact intervals of positive shapes
+before any exceptional set is removed. For each ordered copy,
+\eqref{eq:logder} holds almost everywhere.
+
+\begin{lemma}\label{lem:waves}
+For levels in a fixed small neighborhood of zero,
+\begin{equation}\label{eq:levels}
+         \lambda_{nm}=-a_*+k^2+l^2+h\bar\beta_0+O(h^2).
+\end{equation}
+The estimate also holds when the comparison value is in that
+neighborhood. Their derivatives in $\log h$ are
+$2(k^2+l^2)+O(h)$ almost everywhere. On tori one has more precisely
+\begin{equation}\label{eq:logder}
+ \dd_{\log h}\lambda_{nm}=2(k^2+l^2)+O(h^2),\qquad
+ \dd_{\log\rho}\lambda_{nm}=2k^2+O(h^2).
+\end{equation}
+For a fixed $|m|$ at most two meridian levels lie in $[-h^3,h^3]$.
+For $n\ge h^{-1/3}$ near zero, the two levels of index $n$ have
+flat splitting and an orthonormal conjugate frame
+$\psi,\bar\psi$ in the meridian variables, with
+\begin{equation}\label{eq:wave}
+ \psi=e^{\mathrm i n x}
+       \left(e^{\mathrm i\vartheta(x)}\phi(z)+O(h/k)\right),
+ \qquad
+     \vartheta'=(\bar\beta_0-\beta_0)/(2\rho k).
+\end{equation}
+The amplitude admits expansions to arbitrary power accuracy
+with fixed smooth derivatives and polynomial weights in $z$.
+On tori $\vartheta=0$ and the amplitude estimates allow fixed
+logarithmic derivatives in $h,\rho$ at fixed integers.
+\end{lemma}
+
+\begin{proof}
+We give the form comparison, justify the multiplicity bound at
+small $n$, and construct the two waves at large $n$.
+
+\sect{Form comparison}
+In the $(z,x)$ variables use
+\[
+ \|v\|_{\mathcal X}^2
+      =\|\dd_zv\|^2+\|h\dd_xv\|^2+\|\br z^{1/2}v\|^2,\qquad
+       I f=\phi f,\qquad Q=1-II^* .
+\]
+Here and below the norm without a subscript is the relevant
+$L^2$ norm. For $E=T_0-(A-h^2\rho^2\dd_x^2)$ we have the form estimates
+\begin{equation}\label{eq:formbounds}
+ \begin{aligned}
+ \|E\|_{\mathcal X\to\mathcal X^*}
+                 &\le Ch(1+R_h)^C,\\
+ \|EI f\|_{\mathcal X^*}&\le Ch\|f\|_{H_h^1},\\
+ |\ip{If}{EI f}-h\ip{f}{\beta_0 f}|
+                 &\le Ch^2\|f\|_{H_h^1}^2,\qquad
+      \|f\|_{H_h^1}^2=\|f\|^2+h^2\|f'\|^2 .
+ \end{aligned}
+\end{equation}
+These bounds also hold with $\dd_{\log h} E$ in place of $E$,
+or $\dd_{\log\rho} E$ on tori, differentiating $h\beta_0$ as
+well. All form arguments are held fixed.
+Indeed both kinetic coefficients in \eqref{eq:formtor} differ from
+their central values by $O(h|z|)$ and their first variations
+are odd. In the normal square integration by parts gives
+a potential of order $h^2$ since $\dd_z\log U=O(h)$ and
+$\dd_z^2\log U=O(h^2)$, up to terms supported in the cutoff
+region. Terms with a derivative of that cutoff are flat on $I f$.
+In the meridian square the correction
+$-(a'/a)z\dd_z-D_x\log U$ has real expectation on $\phi$.
+On compression its mixed term with $f'$ therefore integrates
+to an $O(h^2)$ multiple of $\|f\|^2$. Finally
+$b^2 Z=2V_-(z)+O(h(1+|z|)^C)$, and the only even first-order
+contribution to its compression is $h\beta_0$.
+These calculations give \eqref{eq:formbounds} by the decay of
+$\phi$ and coefficient differentiation. Any fixed number of
+$x$ derivatives of the form coefficients of $E$ satisfy the
+first bound with adjusted constants.
+
+The unperturbed form shifted by a constant controls $\mathcal X$,
+and the first bound tends to zero. Thus the forms are closed
+and the resolvents compact, by the weight in $z$ and local
+compactness. On $\Ran Q$ the gap of $A$ gives a uniform
+positive lower bound in $\mathcal X$ at small test levels.
+The minimization in Proposition~\ref{prop:spectrum} now
+compares the ordered levels near zero to those of
+\begin{equation}\label{eq:circle}
+          -h^2\rho^2\dd_x^2-a_*+l^2+h\beta_0(x)
+\end{equation}
+with error $O(h^2)$. Only bounded $k,l$ occur there by the
+shifted form bounds or comparison in \eqref{eq:circle}.
+For a torus this proves \eqref{eq:levels} directly.
+
+For a curve at a test level $\lambda$ put
+$W=a_*+\lambda-h\beta_0>0$. The change of coordinate
+$d\xi=\sqrt W\,dx$ and the map $f\mapsto g=W^{1/4}f$ take
+$L^2(W\,dx)$ unitarily to $L^2(d\xi)$. In the form of
+\eqref{eq:circle} minus $\lambda$, using $dx$ on the original
+circle, we obtain
+\[
+      h^2\rho^2\int |g_\xi-\tfrac14(\log W)_\xi g|^2\dif \xi
+                      -\int |g|^2\dif \xi .
+\]
+After integration by parts the extra potential is $O(h^2)$.
+Thus the sign count is bounded above
+and below by that for the numbers
+$(2\pi h\rho n/\oint\sqrt W\,dx)^2-1$ at thresholds
+$\pm Ch^2$. Expansion of the length gives \eqref{eq:levels}
+including multiplicities, since these numbers have negative
+$\lambda$ derivative bounded away from zero near their zeros.
+
+For a unit eigenfunction $I f+v$, $I^*v=0$,
+\eqref{eq:formbounds} gives $\|v\|_{\mathcal X}=O(h)$ by
+testing against $v$. Hence
+$h^2\rho^2\|f'\|^2=k^2+O(h)$, with error $O(h^2)$ on tori.
+In the differentiated forms the cross term for $E$ costs $O(h^2)$
+and that for the unperturbed operator vanishes. This proves
+the derivative formulas including \eqref{eq:logder}, by the
+difference quotient argument of Lemma~\ref{lem:speed}.
+The estimates hold on every unit vector of a coincident level,
+with either index there.
+
+\sect{Small meridian frequencies}
+For unbounded $n$ the spacing between distinct indices is at
+least $c h^2 n$ by \eqref{eq:levels}. The remaining case is a
+torus with bounded $n$. If three levels for the same $|m|$
+lie in $[-h^3,h^3]$ along a sequence, take a subsequence with
+$\rho$ convergent in the compact interval. The quantities
+$(\lambda_{nm}+a_*-l^2)/h^2$ converge to the same finite number.
+The three projected functions $f$ have bounded $H^1$ norms and
+orthonormal $L^2$ limits along a subsequence, since the
+complementary parts are $O(h)$.
+
+On $|z|\le R_h$ write the local coefficient expansion from
+\eqref{eq:formtor} as $T_0\sim A+hB_1+h^2B_2+\cdots$.
+Here $B_1$ acts only in $z$, $I^*B_1I=0$, and the only
+second derivative in $x$ in $B_2$ is $-\rho^2\dd_x^2$.
+For smooth periodic $g$ put
+\[
+               W_g=(A+a_*)^{-1}_{\phi^\perp}B_1 Ig .
+\]
+Both $Ig$ and $W_g$, with all fixed derivatives, are bounded by
+$C_{g,b}e^{-b|z|}$ for every fixed $b>0$, uniformly in the
+compact shape interval. Indeed $\phi$ has this property by
+Section~\ref{sec:profiles}. The coefficients of $B_1$ grow
+at most polynomially, so $B_1Ig$ has the same decay. On either
+tail $(A+a_*)e^{-b|z|}\ge e^{-b|z|}$ sufficiently far out.
+Comparison for both signs gives the bound for $W_g$, using its
+decay and uniform local bounds from Lemma~\ref{lem:normalinverse}.
+Apply the same argument after differentiation in $x$ or the
+shape. The equation gives the normal derivatives, using a
+larger rate to absorb polynomial factors. This argument also
+applies to shifts of $A$ in compact sets of invertibility.
+
+Thus the transition and exterior regions $|z|\ge R_h$
+contribute $\fl$ in $L^2$ on these tests, since
+$e^{-bR_h}=h^{b\log(1/h)}$. In the interior, truncation after
+$B_2$ costs $O(h^3)$ times polynomial weights on the test and its
+first two derivatives, by Taylor expansion and the summation
+bounds. The order $h$ terms cancel, giving on the full cylinder
+\[
+      (T_0+a_*)(Ig-hW_g)
+              =h^2(B_2 Ig-B_1 W_g)+O_{L^2}(h^3).
+\]
+Test each eigenvalue equation against $Ig-hW_g$ and divide by
+$h^2$. The three limits solve the same scalar equation with
+the common limiting eigenvalue and operator
+\[
+       I^*(B_2-B_1(A+a_*)^{-1}_{\phi^\perp} B_1)I
+\]
+at the limiting shape. Its principal part is
+$-\rho^2\dd_x^2$, so its solution space has dimension at most
+two by ordinary differential equation uniqueness. This proves
+the multiplicity bound.
+
+\sect{Traveling waves}
+For $n\ge h^{-1/3}$ conjugate $T_0$ by $e^{\mathrm i n x}$,
+subtract $k^2-a_*$ and expand on amplitudes as
+$A+a_*+\sum_{i\ge1} h^i P_i(k)$. By \eqref{eq:formtor},
+\[
+              I^*P_1 I=-2\mathrm i\rho k\,\dd_x+\beta_0 .
+\]
+Indeed, in the meridian square the two cross terms of
+$\mathrm i k$ with the real expectation of
+$-\rho z(a'/a)\dd_z-\rho D_x\log U$ cancel.
+Take leading amplitude $I f_0$, $f_0=e^{\mathrm i\vartheta}$
+as in \eqref{eq:wave}, and corrections $If_i+w_i$ at order
+$h^i$, $I^*w_i=0$. Let the energy correction be
+$\sum_{i\ge1}h^i e_i$. The order one projection gives
+$e_1=\bar\beta_0$ and the perpendicular equation determines
+$w_1$ by the inverse of $A+a_*$ on $\phi^\perp$.
+Write $v_i=If_i+w_i$, $w_0=0$. At order $j\ge2$ put
+$f_{j-1}=f_0 g_{j-1}$. Projecting
+$(A+a_*)v_j+\sum_{i=1}^j(P_i-e_i)v_{j-i}=0$ gives
+\[
+ -2\mathrm i\rho k\,g_{j-1}'-e_j
+    =\frac{1}{f_0}\left(-I^*P_1 w_{j-1}
+     -\sum_{i=2}^j I^*P_i v_{j-i}
+     +\sum_{i=2}^{j-1}e_i f_{j-i}\right).
+\]
+Thus $e_j$ is minus the mean of the right side. The remaining
+equation determines $g_{j-1}$ by periodic integration with
+zero mean. Normal inversion now gives $w_j$.
+We normalize the resulting vectors after summation. The energy coefficients are real, by pairing
+the formal equation with the amplitude and using formal
+self-adjointness order by order. This holds for fixed $k$ by
+the skew adjoint shift $\dd_x\mapsto\dd_x+\mathrm i n$,
+also with $\mathrm i k/(h\rho)$ in place of $\mathrm i n$.
+
+For curves $k$ stays away from zero. For tori $f_0=1$ and
+$e_1=0$. Uniformly for $0<k\le C$,
+\begin{equation}\label{eq:transportcost}
+       f_i=O(k^{-i}),\qquad w_i=O(k^{1-i}),\qquad
+                  e_j=O(k^{2-j})\quad(j\ge2).
+\end{equation}
+These bounds hold in fixed smooth norms with all polynomial
+weights on the normal amplitudes. Indeed in the projected equation
+at order $j$, $P_1 w_{j-1}$ and the terms from $P_i$, $i\ge2$,
+are $O(k^{2-j})$ by induction. The energy products have the same
+bound, and integration costs $1/k$. The perpendicular equation
+additionally contains $P_1 I f_{j-1}=O(k^{1-j})$.
+This proves \eqref{eq:transportcost} by Lemma~\ref{lem:normalinverse}.
+The same induction applies after fixed logarithmic derivatives
+and with each fixed exponential weight on the normal amplitudes,
+by the comparison just used for $W_g$. The coefficients of each
+$P_i(k)$ and their fixed derivatives grow at most polynomially
+in $z$ for bounded $k$. Thus the cutoff at $R_h$ costs a flat
+error at each fixed order. Truncating through order $j$ leaves
+residual $O_j(h^{j+1}(1+k^{-1})^j)$ in $L^2$ by
+\eqref{eq:transportcost}, sufficient for arbitrary power accuracy
+since $h/k=O(h^{1/3})$.
+
+The wave and its complex conjugate are orthogonal up to flat
+errors by repeated integration in $x$, since $n\ge h^{-1/3}$.
+Projection onto the two levels of \eqref{eq:levels} costs only
+a power by their gap to other meridian indices. More explicitly,
+the approximate energy is within $O(h^2)$ of the comparison
+value, and adjacent distinct indices are at distance at least
+$c h^2 n$. Thus for residual $O(h^J)$ the loss in $L^2$
+projection is at most $C h^{J-2}$. Normalization by the inverse
+square root of the two-vector Gram matrix preserves conjugation.
+For a smooth frame with all the estimates, sum the amplitudes with
+shrinking cutoffs in $h/k=1/(\rho n)$ and then project.
+Indeed \eqref{eq:transportcost} bounds the terms of order $i$
+by $C_i(h/k)^i$ in any fixed finite set of the indicated
+seminorms. Cut off the $i$th term to bound it by
+$2^{-i}(h/k)^{i/2}$ in the first $i$ seminorms, including
+exponential weights of integer rates. Logarithmic derivatives
+of these cutoffs are bounded at each fixed order. Comparison
+with arbitrarily long finite sums gives a flat residual,
+including fixed logarithmic derivatives. Spectral contour differentiation
+costs only powers of $h^{-1}$ by the form bounds and the gap.
+The projected errors are flat in fixed smooth norms with polynomial
+weights. To see this, the equation for the projection error has
+flat right side up to a bounded level times that error. Testing
+successively with polynomial weights increases the weight using
+the confining potential, and local elliptic estimates in $z,x/h$
+cost at most polynomial factors in $|z|,h^{-1}$. Differentiation
+of the same equations gives the corresponding parameter estimates.
+The two normalized waves span the pair and have the same approximate
+energy, so the splitting is flat. This proves \eqref{eq:wave}.
+\end{proof}
+
+\subsection{A sign from the normal problem}
+For $m=0$ the real combination of a wave and its conjugate
+has square
+\[
+ (u\psi+\bar u\bar\psi)^2=
+ 2|u|^2|\psi|^2+u^2\psi^2+\bar u^2\bar\psi^2,\qquad u\in\C .
+\]
+By \eqref{eq:wave} the first term has no rapid phase and the
+last two have factors $e^{\pm 2\mathrm i n x}$. The respective
+leading normal operators at resonance are $A$ and $A+4a_*$.
+The first inverse has a negative direction. We quantify its
+contribution before combining the two terms.
+
+\begin{lemma}\label{lem:sign}
+Put $q_0=\int_\R\phi^3$ and
+$J(t)=\ip{\phi^2}{(A+t a_*)^{-1}\phi^2}$ for $t\ge0$, $t\ne1$.
+Then
+\begin{equation}\label{eq:sign}
+       2J(0)+J(4)\le-\frac{29 q_0^2}{24a_*}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We need a spectral gap on even functions and an estimate on
+the mass of $\phi^2$ orthogonal to $\phi$.
+
+\sect{The next even level}
+Write $V=V_-$ and $b_0=-V(0)/2>0$. On $s>0$ write $s(v)$
+for the inverse of $V$. Since $V''=V^2-s^2$,
+\[
+        \tfrac12 V'(s(v))^2=\int_{-2b_0}^{v}(x^2-s(x)^2)\dif x .
+\]
+At $v=b_0$ this integral is positive and the average of $x^2$
+on $[-2b_0,b_0]$ is $b_0^2$. Thus the average of $s(x)^2$
+is strictly below $b_0^2$ there and on every shorter initial
+interval by monotonicity. Compare with
+\[
+ W=b_0-3b_0\operatorname{sech}^2 z,\qquad
+ z=\sqrt{b_0/2}\,s,\qquad W''=W^2-b_0^2 ,
+\]
+where primes are in $s$. This solution also starts from $-2b_0$
+at rest. At each common height below $b_0$ its positive derivative
+is smaller than that of $V$. Integrating reciprocal derivatives
+up to that height gives $V>W$ on $(0,\infty)$.
+
+The comparison operator $-\dd_s^2+2W$ in units of $b_0/2$ is
+$-\dd_z^2+4-12\operatorname{sech}^2 z$. Its even eigenfunctions
+\[
+       \operatorname{sech}^3 z,\qquad
+       \operatorname{sech} z\,(5\tanh^2 z-1)
+\]
+have levels $-5$ and $3$ by direct differentiation. They have
+zero and one interior zero, respectively, on the positive
+half-line with Neumann condition at zero. These are the first
+two even levels by Sturm oscillation (the potential tends to $4$).
+Min--max on the corresponding subspaces for $A$ therefore gives
+\begin{equation}\label{eq:evengap}
+     a_*<5b_0/2,\qquad A|_{\phi^\perp\cap L^2_{\rm even}}
+                                       \ge3b_0/2>3a_*/5 .
+\end{equation}
+
+\sect{The moments}
+For $w=\phi'/\phi$, $w'=2V+a_*-w^2$ and $w'(0)<0$,
+since the first level is strictly above the minimum of the
+potential. Every zero of $w'$ on $s>0$ would have $w''=2V'>0$.
+Thereafter $w$ would increase. It cannot become positive by decay
+of $\phi$, and it cannot stay bounded and nonpositive since
+$V\to\infty$. Thus $\log\phi$ is concave.
+
+Let $f_p(s)=\phi(s/p)^p$ and $I_p=\int f_p$ for $p=2,3,4$.
+Concavity gives $f_3((s+t)/2)\ge\sqrt{f_2(s)f_4(t)}$.
+Let $T$ be the increasing map equating the cumulative integrals
+of $f_2/I_2$ and $f_4/I_4$. Then $f_4(T)T'=I_4 f_2/I_2$.
+Integrating at $t=T(s)$ with Jacobian
+$(1+T')/2\ge\sqrt{T'}$ gives $I_3^2\ge I_2 I_4$.
+Since $I_p=p\int\phi^p$, we obtain
+\[
+        \|\phi^2\|^2\le\tfrac98 q_0^2,\qquad
+        \|\phi^2-q_0\phi\|^2\le\tfrac18 q_0^2 .
+\]
+By \eqref{eq:evengap} and $A+4a_*\ge3a_*$,
+\[
+ \frac{a_*}{q_0^2}\big(2J(0)+J(4)\big)
+       \le -2+\frac{2}{8}\frac53+\frac{9}{8}\frac13
+       =-\frac{29}{24}.\qedhere
+\]
+\end{proof}
+
+\subsection{The cubic field for one pair}
+Let $w_0$ be a real linear combination of the modes of a
+selected cluster. In the model set the residual equal to zero
+and use the nonlinearity $N_h w^2$. Assume a complementary spectral gap
+of at least $h^L$ for some fixed $L$, within the invariant
+space used for the inverse.
+The complementary equation is analytic near zero for each
+fixed $h$. Indeed the inverse maps $L^2$ into $H^2$ by local
+elliptic estimates on the compact strip and the product
+operator outside it. For the latter estimate one may separate
+the circle variables and use the normal graph norm, which
+controls two normal derivatives by integration by parts since
+$V_-''$ is bounded. The embedding $H^2\subset L^\infty$ holds
+in these dimensions. Thus the implicit function theorem applies.
+If the cluster projection of $N_h w_0^2$ has flat coefficients,
+so does the cubic energy. The degree-four term is
+\begin{equation}\label{eq:quartic}
+      \tfrac12\mathcal Q(w_0),\qquad
+      \mathcal Q(w_0)=-\ip{N_h w_0^2}{B_Q N_h w_0^2}.
+\end{equation}
+Here $B_Q$ in the model means the inverse on the complement of
+the cluster and zero on the cluster. Indeed the second order
+complementary correction is $-B_Q N_h w_0^2$. Substitution in
+\eqref{eq:energy} gives \eqref{eq:quartic} from its quadratic
+and cubic terms. This computation concerns the Taylor coefficients
+of the reduced equation. Section~\ref{sec:persistence} justifies
+it in the physical domain.
+
+For one pair with $m=0$ near zero, let $w_0=u\psi+\bar u\bar\psi$
+and use the inverse in the same angular degree. If both levels
+are $o(h)$ then
+\begin{equation}\label{eq:onewave}
+ \mathcal Q(w_0)=(B_*+o(1))|u|^4,\qquad
+ B_*=-L_0(4J(0)+2J(4))>0,\qquad L_0=\int_\T N_0^2\dif\bar x .
+\end{equation}
+In this formula the error is a real quartic bounded by
+$o(1)|u|^4$. In fact $k^2=a_*+o(1)$ and the gap to the other
+meridian indices is at least $ch$ for the inverse at zero. Triple products are flat by
+\eqref{eq:wave} and integration by parts in $x$.
+The zero and positive double phases of $N_h w_0^2$ have respective
+amplitudes $2|u|^2 N_0\phi^2$ and
+$u^2 e^{2\mathrm i\vartheta}N_0\phi^2$ to leading order.
+The negative double phase gives the conjugate amplitude.
+For $p=0,\pm2$, conjugation by $e^{\mathrm i p n x}$ gives
+the invertible leading normal operator $A+p^2 k^2$.
+We invert first on these amplitudes and then successively on
+the residual coefficients of higher orders in $h$. Each correction has every fixed
+exponential decay rate by the comparison for $W_g$ in the proof
+of Lemma~\ref{lem:waves}. The cutoff therefore costs a flat
+error. Taking enough orders absorbs the polynomial inverse loss
+since the projections onto the original waves are flat by phase
+integration.
+Pairing matching phases gives \eqref{eq:onewave} and
+Lemma~\ref{lem:sign} gives its sign. In the complex coordinate
+$u$ with real metric $2|du|^2$ the leading gradient of
+$\mathcal Q/2$ is $B_* |u|^2 u$.

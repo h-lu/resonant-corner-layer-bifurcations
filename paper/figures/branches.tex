@@ -1,0 +1,33 @@
+\begin{figure}
+\centering
+\begin{tikzpicture}[x=1.09cm,y=1.09cm,font=\small,
+  lower/.style={draw=rust,line width=1.15pt,dash pattern=on 3.4pt off 1.7pt},
+  upper/.style={draw=sea,line width=1.15pt},
+  axis/.style={draw=slate!65,line width=.45pt,-{Stealth[length=4pt]}}]
+ \foreach \shift/\sign in {0/{-1/4},4.12/0,8.24/{1/4}} {
+  \begin{scope}[shift={(\shift,0)}]
+   \draw[axis] (-1.64,0)--(1.72,0) node[right,black] {$\tau$};
+   \draw[axis] (0,-1.58)--(0,1.7) node[above,black] {$X/\delta_j$};
+   \node at (0,-1.94) {$\eta_j=\sign$};
+  \end{scope}
+ }
+ \draw[upper,domain=-1.4:1.4,samples=61] plot (\x,{sqrt(\x*\x+0.25)});
+ \draw[lower,domain=-1.4:1.4,samples=61] plot (\x,{-sqrt(\x*\x+0.25)});
+ \begin{scope}[shift={(4.12,0)}]
+  \draw[upper] (-1.4,1.4)--(0,0)--(1.4,1.4);
+  \draw[lower] (-1.4,-1.4)--(0,0)--(1.4,-1.4);
+  \fill (0,0) circle[radius=2pt];
+ \end{scope}
+ \begin{scope}[shift={(8.24,0)}]
+  \foreach \side in {-1,1} {
+   \draw[upper,domain=0:1.31,samples=42] plot ({\side*sqrt(\x*\x+0.25)},\x);
+   \draw[lower,domain=0:1.31,samples=42] plot ({\side*sqrt(\x*\x+0.25)},-\x);
+   \fill ({\side*0.5},0) circle[radius=2pt];
+  }
+  \node[fill=white,inner sep=1.5pt] at (0,0.5) {gap};
+ \end{scope}
+\end{tikzpicture}
+\caption{Exact curves in \eqref{eq:exact} for $\tau=t/\delta_j-c_j$.
+Solid and dashed arcs have indices $n_j$ and $n_j+1$.
+Dots have nullity one.}\label{fig:scalar}
+\end{figure}

@@ -1,0 +1,91 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,reqno,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb}
+\usepackage[a4paper]{geometry}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\usepackage[hidelinks]{hyperref}
+% Keep the Latin Modern extension glyphs searchable in PDF text extraction.
+\ifdefined\pdfglyphtounicode
+  \begingroup
+  \def\mapdelimiter#1#2{\pdfglyphtounicode{#1big}{#2}\pdfglyphtounicode{#1Big}{#2}%
+    \pdfglyphtounicode{#1bigg}{#2}\pdfglyphtounicode{#1Bigg}{#2}}
+  \mapdelimiter{parenleft}{0028}\mapdelimiter{parenright}{0029}
+  \mapdelimiter{bracketleft}{005B}\mapdelimiter{bracketright}{005D}
+  \mapdelimiter{braceleft}{007B}\mapdelimiter{braceright}{007D}
+  \mapdelimiter{radical}{221A}\mapdelimiter{slash}{002F}
+  \def\mapoperator#1#2{\pdfglyphtounicode{#1text}{#2}\pdfglyphtounicode{#1display}{#2}}
+  \mapoperator{integral}{222B}\mapoperator{contintegral}{222E}
+  \mapoperator{summation}{2211}\mapoperator{product}{220F}\mapoperator{union}{22C3}
+  \pdfglyphtounicode{vextendsingle}{23D0}
+  \pdfglyphtounicode{parenlefttp}{239B}\pdfglyphtounicode{parenleftbt}{239D}
+  \pdfglyphtounicode{parenrighttp}{239E}\pdfglyphtounicode{parenrightbt}{23A0}
+  \endgroup
+\fi
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{bookmarksdepth=2,pdftitle={Prescribed bifurcations of resonant corner layers with fixed interface jets of the reaction roots},
+  pdfauthor={Haibo Lu},pdfsubject={Neumann problems, singular perturbations and bifurcation}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\dd}{\partial}
+\newcommand{\dif}{\,d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sclass}{\mathcal S}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\res}{\mathcal R}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\nul}{\operatorname{nul}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\app}{u^{\rm a}}
+\newcommand{\vap}{v^{\rm a}}
+\newcommand{\fl}{O(h^\infty)}
+\newcommand{\Fl}{O(H^\infty)}
+\newcommand{\sect}[1]{\par\noindent\textbf{#1.}\enspace}
+\definecolor{sea}{RGB}{0,104,139}
+\definecolor{rust}{RGB}{173,63,23}
+\definecolor{slate}{RGB}{66,78,96}
+\title[Prescribed gaps and crossings of corner layers]{Prescribed bifurcations of resonant corner layers with fixed interface jets of the reaction roots}
+\author{Haibo Lu}
+\address{Shanghai Institute of Technology}
+\date{}
+\keywords{Exchange of stabilities, Neumann problem, singular perturbation, corner layer,
+resonance, fold, Morse index}
+\begin{document}
+\input{introduction}
+\input{profiles}
+\input{reference}
+\input{spectral}
+\input{reduction}
+\input{scalar}
+\input{control}
+\input{shell}
+\input{generic}
+\input{waves}
+\input{torus}
+\input{persistence}
+\input{references}
+\end{document}

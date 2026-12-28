@@ -1,0 +1,191 @@
+\section{Gaps and separated branches for generic means}
+\label{sec:generic}
+A crossing can be placed exactly at a chosen center by
+Theorem~\ref{th:main}. We now ask which diagrams occur without
+that tuning, keeping the entire Taylor series fixed. We use the
+general hypothesis \eqref{eq:hyp} so that the result applies also
+to Corollary~\ref{cor:extensions}.
+
+Fix $0<r_1<r_0$ and take the affine space
+\begin{equation}\label{eq:affine}
+ \mathcal A=p^\circ+
+ \{a\in C^\infty(\overline\Omega):
+        \operatorname{supp}a\subset\{0\le r\le r_1\text{ over }D\}\}
+\end{equation}
+with the smooth topology. This is a Baire space, as the translating
+space is closed. Here and below \emph{generic} means on a set
+containing a countable intersection of open dense sets. In
+\eqref{eq:affine} only $p$ varies, and all its jets on $\Sigma$
+are fixed.
+
+\begin{theorem}\label{th:typical}
+Suppose \eqref{eq:hyp} holds along a given sequence $H_i\downarrow0$.
+There are fixed $M,B,P_*$ such that for generic $p\in\mathcal A$
+the following assertions hold for the label $D$ in
+$\Sclass_h(B,M,0)$. On every sufficiently late window
+$|\log(h/H_i)|\le H_i^{P_*}$ there are either two disjoint
+regular graphs or two ordinary folds enclosing a gap, with the
+counts of Theorem~\ref{th:scalar}. There is no singular solution
+of this label in the class at any sufficiently late $H_i$.
+Infinitely many windows have two disjoint regular graphs, and
+infinitely many have $H_i$ strictly inside a gap.
+In particular we can take the full sequence of large even
+degrees from Lemma~\ref{lem:split} for the shell of
+Theorem~\ref{th:main}.
+\end{theorem}
+
+We record two tools for this proof and the later count of fold
+parameters. The first explains why one can restrict variations
+to any open ball on which the coefficient of a data variation
+is nonzero.
+
+\begin{lemma}\label{lem:continue}
+If $-\Delta w+Vw=0$ in a connected domain with smooth coefficients
+and $w$ vanishes on an open set, then $w$ vanishes everywhere.
+\end{lemma}
+
+\begin{proof}
+About any chosen center let $r$ be radial distance and $s=\log r$.
+For $f$ smooth supported in a compact annulus and $\tau$ a large
+positive half-integer,
+\begin{equation}\label{eq:continue}
+  \tfrac{\tau}{2}\|r^{-\tau}f\|_{L^2(ds\,d\sigma)}
+                 \le\|r^{-\tau}r^2\Delta f\|_{L^2(ds\,d\sigma)} .
+\end{equation}
+Indeed conjugating $r^2\Delta$ by this weight and taking the
+Fourier transform in $s$ gives on harmonics of degree $l$ the
+multiplier
+$(\mathrm i\xi+\tau-l)(\mathrm i\xi+\tau+l+N-2)$.
+Its modulus is at least $\tau/2$. Take a center with $w=0$
+near it, and multiply $w$ by a cutoff equal to one on $r<R_1$
+and supported in $r<R_2$ inside the domain. The term $r^2 V$
+is absorbed for large $\tau$. The remaining right side is
+bounded by $C R_1^{-\tau}$. Letting $\tau$ tend to infinity
+proves vanishing in every smaller concentric ball. Propagating
+through overlapping balls proves the claim.
+\end{proof}
+
+The second tool reduces the genericity assertion to Sard's theorem
+in finite dimensions, including when the restrictions on solutions
+are given by closed inequalities.
+
+\begin{lemma}\label{lem:sard}
+Let $F(x,a)$ take values in a Banach space, with $x$ in an open
+subset of a separable Banach space and $a$ in an open subset
+of a Fr\'echet space. Assume that $F,F_x$ are continuous
+and that the restriction of $F$ to every finite-dimensional
+affine slice in $a$ is smooth jointly with $x$.
+For each $a$ let $K_a$ consist of selected zeros in $x$.
+Suppose that whenever $a_i\to a$ and $x_i\in K_{a_i}$, some
+subsequence converges to a point of $K_a$.
+At each selected zero let $F_x$ be Fredholm and suppose its
+range and all parameter derivatives together span the target.
+Then the parameters for which $F_x$ is onto at all selected
+zeros form an open dense set.
+\end{lemma}
+
+\begin{proof}
+Openness follows by the compactness assumption and stability
+of split surjectivity. At a fixed parameter finitely many
+directions span the cokernel at each selected zero. By compactness
+of $K_a$, a finite union of such directions gives a space $E$
+so that the derivative in $(x,e)$ of $F(x,a+e)$ is onto on a
+neighborhood of $K_a\times\{0\}$. Every selected zero for small
+$e$ lies there by the same compactness assumption. On this open
+neighborhood the unrestricted zero set is a finite-dimensional
+smooth manifold locally, since the kernel is finite dimensional.
+Sard's theorem in countably many charts gives a dense set of
+regular values for projection to $E$. At these values
+$F_x$ is onto, since the range of $F_x$ then contains the image
+of the derivative in $E$. This proves density, including the
+case of an empty $K_a$ by compactness.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:typical}]
+We first fix the powers, then exclude crossings and singularities
+at the centers, and finally prove recurrence of each diagram.
+
+\sect{Common powers}
+By Proposition~\ref{prop:local}, every $p\in\mathcal A$ eventually
+satisfies \eqref{eq:hyp} on the original sequence with exponents
+$L+1,\gamma+1$. The starting index can depend on $p$.
+The powers lost in Lemma~\ref{lem:chart} depend only on the dimension,
+derivative order and gap exponent, by the resolvent estimates,
+Neumann regularity and Proposition~\ref{prop:reference}.
+In \eqref{eq:scalar}--\eqref{eq:curvature},
+Lemma~\ref{lem:separation} and Proposition~\ref{prop:response}
+the additional powers come from $1/M_3\le 2H^{-\gamma-1}$,
+the same gap and the fixed $D_0$. We may impose all inequalities
+on powers strictly, so the constants in the estimates affect
+only the starting index.
+
+We therefore take $\theta=0$ and a common sufficiently large $M$
+in Theorems~\ref{th:scalar} and~\ref{th:control}.
+In the tube the leading term of $(\app-m)/h$ in
+\eqref{eq:composite} and its first $M$ tangential derivatives
+are independent of $p$. The remainder is $O_p(h)$ there.
+Choose $B$ strictly above all the leading bounds, then $P_*$
+sufficiently large. By \eqref{eq:rootsize} and the converse
+in Proposition~\ref{prop:auto} all lifted roots eventually
+satisfy \eqref{eq:class} strictly, including at the tube edges.
+
+\sect{Regularity}
+On a fixed closed window allow the signs for $D$ in
+Definition~\ref{def:class} to be weak. These selected solutions
+satisfy the compactness hypothesis of Lemma~\ref{lem:sard} in
+the Neumann space $W^{2,s}$ for $s>N$, with $h$ included as
+a variable. Indeed the class gives a sup bound along every
+converging data sequence. Since $h$ is bounded away from zero
+on this window, elliptic estimates and bootstrap give subsequential
+convergence in every smooth norm. The inequalities pass to the
+limit. For each fixed $p$ the signs in sufficiently late windows
+are automatically strict by Proposition~\ref{prop:auto}.
+
+Take a ball compactly contained in $0<r<r_1$ over $D$.
+On it $u-p\ge |q|-Bh>0$ on every sufficiently late window,
+uniformly in the mean. Apply Lemma~\ref{lem:sard} to
+$\F_h(u)$ with target $L^s$, first with unknowns $(h,u)$
+and again at $h=H_i$ with unknown $u$. The corresponding
+Fredholm indices are one and zero. Any annihilator of the
+derivative including data directions solves $\mathcal L_u v=0$
+with Neumann condition by duality and regularity. Testing
+$-2(u-p)a$ for variations of the mean supported inside the ball
+gives $v=0$ there, hence everywhere by Lemma~\ref{lem:continue}.
+Intersection over the late windows gives both surjectivities
+generically. The first excludes a crossing, since two distinct
+tangents would lie in a kernel of dimension one. The second
+excludes a singular solution at $H_i$. Theorem~\ref{th:scalar}
+now gives the alternatives stated.
+
+\sect{Recurrence}
+Let $\mathcal O_i^-$ consist of means with no selected solution
+at $H_i$. Let $\mathcal O_i^+$ consist of means for which there
+are exactly two selected solutions at $H_i$ and every selected
+solution on the window is regular and satisfies all inequalities
+strictly, up to both edges of the tube. Both sets are open.
+For $\mathcal O_i^-$ this follows by compactness. For
+$\mathcal O_i^+$ loss of strictness or regularity at a limit is
+excluded by the same compactness. The two solutions at $H_i$ persist by the implicit function theorem and elliptic
+bootstrap, and local uniqueness precludes additional ones
+converging to them. The same continuation in $h$ gives exactly
+two disjoint graphs on the whole window for these means.
+
+For every $j$ the two open sets
+\[
+                 \bigcup_{i\ge j}\mathcal O_i^- ,
+           \qquad \bigcup_{i\ge j}\mathcal O_i^+
+\]
+are dense in $\mathcal A$. Indeed, at any mean in this space
+apply Theorem~\ref{th:control} in a given neighborhood on a
+subsequence of the centers. Use $c_i=0$ throughout and take
+$\eta_i=1$ for the first union or $\eta_i=-1$ for the second.
+Each resulting mean belongs to \eqref{eq:affine}.
+For that mean the weak signs are strict on all sufficiently
+late windows by Proposition~\ref{prop:auto}, and the lifted roots
+satisfy \eqref{eq:class} strictly by the choice of $B$ and $P_*$.
+We may therefore take $i\ge j$ arbitrarily late in the
+chosen subsequence for either union. Intersecting over $j$ with
+the residual set of regularity proves recurrence. The shell assertion follows
+since \eqref{eq:hyp} holds at every sufficiently large even degree
+before the subsequence selection.
+\end{proof}

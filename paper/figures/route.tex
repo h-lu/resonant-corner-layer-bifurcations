@@ -1,0 +1,30 @@
+\begin{figure}
+\centering
+\begin{tikzpicture}[
+  font=\small, every node/.style={align=center},
+  passage/.style={draw=slate, line width=.55pt, rounded corners=2pt,
+                  text width=5.6cm, inner sep=5pt},
+  implication/.style={-{Stealth[length=5pt]},line width=.75pt,draw=slate}]
+ \node[passage] (normal) at (-3.35,0)
+  {Normal profiles and matching\\$\F_h(\app)=O(h^\infty)$};
+ \node[passage] (tangent) at (3.35,0)
+  {Solutions satisfying \eqref{eq:class}\\$\|u-\app_D\|_\infty=O(h^{1+(1-\theta)M})$};
+ \node[passage,text width=8.6cm] (reduce) at (0,-1.75)
+  {Projection onto the near-zero modes\\Exact equations and full Morse index};
+ \draw[implication] (normal.south) -- (normal.south |- reduce.north);
+ \draw[implication] (tangent.south) -- (tangent.south |- reduce.north);
+ \node[passage,draw=sea] (simple) at (-3.35,-3.5)
+  {One isolated mode\\Nonzero quadratic term};
+ \node[passage,draw=rust] (pair) at (3.35,-3.5)
+  {Pairs of opposite waves\\Cubic field of Brouwer degree $+1$};
+ \draw[implication,draw=sea] (simple.north |- reduce.south) -- (simple.north);
+ \draw[implication,draw=rust] (pair.north |- reduce.south) -- (pair.north);
+ \node[passage,draw=sea,fill=sea!5] (gap) at (-3.35,-5.25)
+  {Two prescribed fold positions\\or a crossing or disjoint graphs};
+ \node[passage,draw=rust,fill=rust!5] (exist) at (3.35,-5.25)
+  {Existence through resonance\\and singular solutions};
+ \draw[implication,draw=sea] (simple) -- (gap);
+ \draw[implication,draw=rust] (pair) -- (exist);
+\end{tikzpicture}
+\caption{The two uses of the exact reduced equation.}\label{fig:route}
+\end{figure}

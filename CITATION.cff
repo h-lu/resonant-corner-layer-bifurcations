@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript when using these results."
+title: "Prescribed bifurcations of resonant corner layers with fixed interface jets of the reaction roots"
+authors:
+  - family-names: Lu
+    given-names: Haibo
+    affiliation: Shanghai Institute of Technology
+version: 1.0.0
+date-released: 2026-12-28
+repository-code: https://github.com/h-lu/resonant-corner-layer-bifurcations
+keywords:
+  - exchange of stabilities
+  - singular perturbation
+  - Neumann problem
+  - internal layers
+  - resonant bifurcations
+  - Morse index
+preferred-citation:
+  type: article
+  title: "Prescribed bifurcations of resonant corner layers with fixed interface jets of the reaction roots"
+  authors:
+    - family-names: Lu
+      given-names: Haibo
+      affiliation: Shanghai Institute of Technology
+  year: 2026
+  url: https://github.com/h-lu/resonant-corner-layer-bifurcations

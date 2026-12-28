@@ -1,0 +1,615 @@
+\section{Prescribing the zeros with one smooth mean}
+\label{sec:control}
+The minimum in \eqref{eq:minimal} has two small initial data,
+its value and its first derivative. We control them separately
+by changing the mean on one side of the interface. The first
+perturbation uses the oscillations of the isolated mode itself.
+The second varies slowly along the interface. It changes the
+derivative through the solution of the complementary equation.
+Neither requires a symmetry of the domain.
+
+\subsection{A spectral criterion}
+Fix the data $p^\circ,q$ in \eqref{eq:geometry} and a nonempty
+choice $D$. Let $P^\circ$ be the corresponding reference operator.
+For fixed $L,\gamma>0$ assume that along a sequence $H\downarrow0$
+there is a simple level with a real unit eigenvector $\Psi_H$ such
+that, at $h=H$,
+\begin{equation}\label{eq:hyp}
+ \lambda^\circ=\Fl,\qquad
+ |\lambda_i(P^\circ)|\ge 2H^L\quad(\lambda_i\ne\lambda^\circ),
+ \qquad \int_\Omega\Psi_H^3\dif x\ge 2H^\gamma .
+\end{equation}
+We have chosen its sign. By Proposition~\ref{prop:local} this
+condition is independent of the extension of the jets of
+$q,\Delta p^\circ$ from $D$, up to increasing the exponents.
+Section~\ref{sec:shell} will verify it in every dimension $N\ge3$.
+
+\begin{theorem}\label{th:control}
+Under \eqref{eq:hyp}, in any $C^\infty$ neighborhood of $p^\circ$
+there is a continuous injection of $\prod_{j\ge1}[-1,1]^2$
+with the following properties. Each image $p$ differs from
+$p^\circ$ only at $0<r<r_1$ over $D$, where $r_1>0$ may be
+arbitrarily small. The difference is flat along $\Sigma$.
+On a common subsequence $H_j$ there are disjoint windows
+$|\log(h/H_j)|\le H_j^{P_*}$ and positive $\delta_j=O(H_j^K)$
+for every $K>0$, all independent of the prescription.
+For some fixed $B,M$ the solution set for $D$ in
+$\Sclass_h(B,M,0)$ is exactly \eqref{eq:exact} in the sense
+of Theorem~\ref{th:main}. The index and nullity at $X$ are
+\[
+       n_j+\one_{\{X<0\}},\qquad \one_{\{X=0\}},\qquad
+       n_j=\#\{i:\la_i(P^\circ(H_j))<-H_j^L\}.
+\]
+For some $\mathfrak a\in[\min_D\alpha,\max_D\alpha]$ the
+only level $\mu$ of $\mathcal L_u/h$ in
+$(-H_j^L/3,H_j^L/3)$ satisfies
+\begin{equation}\label{eq:physical}
+               \mu=(2\mathfrak a+o(1))X
+\end{equation}
+uniformly throughout these solution sets. For fixed $t$, $X$
+is affine in $\mu$ on the solutions. For $\eta_j<0$ the difference $\mu_+-\mu_-$ of these levels at the two roots
+has its unique minimum at $t=c_j\delta_j$, of value
+$4\mathfrak a\delta_j\sqrt{-\eta_j}$.
+\end{theorem}
+
+\subsection{Two perturbations in each annulus}
+By Lemma~\ref{lem:speed} we can first pass to a subsequence with
+$\tfrac12\ip{\Psi_H}{(\D P^\circ)\Psi_H}\to\mathfrak a$ in the
+stated interval. Write $V=V_-$, $A=A_-$, and choose nonnegative
+smooth $\chi_1,\chi_2$ with disjoint compact supports in $(0,\infty)$
+such that
+\begin{equation}\label{eq:controls}
+ d_0=-2\int_\R V\chi_1\phi^2>0,\qquad
+ J_2=\int_\R\phi^2 A^{-1}\chi_2''\ne0 .
+\end{equation}
+Indeed $(A^{-1}\phi^2)''$ cannot vanish identically on the
+positive half-line, by evenness, decay and the equation.
+Choose $\chi_2$ by integration by parts twice, and then $\chi_1$
+closer to zero where $V<0$. Both tests will use the variable
+$\kappa^{1/3}r/H$.
+
+\begin{construction}\label{con:pulses}
+Let $D_0=N+L+5$. Select centers $H_j$ successively from this
+subsequence for integers $j$ starting sufficiently far out.
+With $\zeta_j=\kappa(y)^{1/3}r/H_j$ over $D$, set
+\begin{equation}\label{eq:pulses}
+ \begin{aligned}
+ e_j&=\kappa^{-2/3}\chi_1(\zeta_j)\Psi_{H_j},
+   &f_j&=\chi_2(\zeta_j),\\
+ S_j&=H_j^{j+N+D_0},&\nu_j&=S_jH_j^{-D_0},\\
+ p_j&=H_j(S_j\sigma_j e_j+\nu_j\tau_j f_j),
+   &p&=p^\circ+\sum_j p_j .
+ \end{aligned}
+\end{equation}
+Extend $e_j,f_j$ by zero. Choose constants $0<a_1<a_2$ so that
+these functions are supported in $A_j=\{a_1H_j\le r\le a_2H_j\}$
+over $D$. Take $H_{j+1}<H_j^2$, $a_2H_{j+1}<a_1H_j$ and
+$a_2H_j<r_1$. Further smallness conditions are given in
+Lemma~\ref{lem:freeze}. The controls $(\sigma_j,\tau_j)$ range
+independently over $[-1,1]^2$.
+\end{construction}
+
+By \eqref{eq:inverse} for the unit eigenfunction and interior
+estimates on $H_j$-balls, the bounds for each fixed $l$ are
+\begin{equation}\label{eq:pulsebounds}
+   \|e_j\|_{C^l}\le C_l H_j^{-l-N/2},\qquad
+   \|f_j\|_{C^l}\le C_l H_j^{-l}.
+\end{equation}
+The series converges in every $C^l$ uniformly on the control
+cube. It depends continuously on the controls in the product
+topology and changes no jets along $r=0$. Its tails lie in any
+given neighborhood of zero in $C^\infty$, uniformly on the cube.
+Figure~\ref{fig:annuli} shows the construction for a sphere.
+
+\input{figures/annuli}
+
+We need estimates that persist when all the controls vary at
+once. A subscript $\square$ on a bound includes the same bound
+for one derivative in every control direction of sup norm at
+most one, with one constant for all directions. We can use
+the doubled cube to take derivatives at faces. These are ordinary
+directional derivatives of smooth series and their compositions
+with smooth maps. The series in \eqref{eq:pulses} defines an
+affine continuous map from the sup norm to each $C^l$ by
+\eqref{eq:pulsebounds}.
+
+\subsection{A linear operator determined by the earlier perturbations}
+At scale $H=H_j$ write $t=\log(h/H)$ and
+$p_{<j}=p^\circ+\sum_{i<j}p_i$. We build the centered
+approximation $v_j$ and its operator $P_j$ using $p_{<j}$ alone.
+For the equation with mean $p$ we use the approximation
+$p+v_j$, which depends on all controls. Its residual contains
+the current perturbation explicitly. We must estimate the
+remaining terms relative to $S_j$, itself smaller than every
+power of $H_j$.
+
+\begin{lemma}\label{lem:freeze}
+The centers in Construction~\ref{con:pulses} can be chosen with
+the following properties. On $H_j/2\le h\le2H_j$, with $H=H_j$,
+there is a reference $p+v_j$ satisfying the estimates of
+Proposition~\ref{prop:reference}, with
+\begin{equation}\label{eq:vj}
+   v_j=\app(p_{<j})-p_{<j},\qquad
+       P_j=-h^2\Delta+Z_j,\quad Z_j=2v_j/h .
+\end{equation}
+Its divided residual is
+\begin{equation}\label{eq:Rj}
+ R_j=R_{<j}-h\Delta\sum_{i\ge j}p_i,\qquad
+       R_{<j}=h^{-2}\F_h^{\,p_{<j}}(p_{<j}+v_j),
+\end{equation}
+where the superscript specifies the mean. With any fixed number
+of logarithmic and spatial derivatives, for all large $j$,
+\begin{equation}\label{eq:tails}
+        R_{<j},\quad h\Delta\sum_{i>j}p_i
+                           =O_\square(H^{3j}).
+\end{equation}
+At $t=0$, $P_j$ has one eigenvalue
+$\lambda(0)=O_\square(H^{3j})$ and the others have modulus
+at least $H^L$, with $n_j$ negative among them.
+Its real unit eigenvector can be chosen so that
+$\|\psi(0)-\Psi_H\|_2\le H^{3j}$ and
+$M_{3,j}=M_3(0)=\int\psi(0)^3\ge H^\gamma$.
+On $|t|\le H^{P_0}$, with $P_0$ sufficiently large as in
+Lemma~\ref{lem:chart}, the level remains simple with gap at
+least $H^L/2$. The control derivatives of $\psi,\lambda$
+are flat in every fixed spatial norm. This holds also after fixed $t$ derivatives on
+$|t|\le H^{P_0}/2$.
+\end{lemma}
+
+\begin{proof}
+We distinguish estimates imposed at a finite stage from bounds
+that are uniform on the final cube.
+
+\sect{Inductive choices}
+At stage $j$ the earlier scales have been fixed. The earlier
+means range over a compact finite-dimensional family.
+In \eqref{eq:vj} we use a summation from
+Proposition~\ref{prop:reference} for this family, with cutoffs
+independent of the controls but possibly depending on $j$.
+Take $H$ small enough that on the whole indicated interval
+$|R_{<j}|\le H^{3j}$ through $j$ ordinary spatial and logarithmic
+derivatives, including a control derivative. Also impose
+\begin{equation}\label{eq:finiteuniform}
+        |\app(p_{<j})-u^{[I]}(p_{<j})|\le h^I
+                        \qquad (1\le I\le j)
+\end{equation}
+through $I$ scaled derivatives as in \eqref{eq:truncation},
+including logarithmic derivatives, with one control derivative.
+These finitely many conditions follow from the summation proof
+since $(3I+2)/2>I$.
+
+By Proposition~\ref{prop:local} and \eqref{eq:hyp}, at $h=H$
+the asserted spectral estimates, including the eigenvector and
+moment estimates, hold for sufficiently small $H$ at this stage.
+Indeed the two means have the same jets along the entire interface,
+and one can apply flatness with $j$ fixed. Control derivatives
+of $Z_j$ vanish on $|r|\le\sqrt h$ by \eqref{eq:finite}, since
+only the common inner coefficients enter. Elsewhere they have
+polynomial bounds. By the weighted test of
+Proposition~\ref{prop:local} the derivative paired with the
+unit eigenfunction is therefore flat, so we can also require
+the bound $H^{3j}$ for the eigenvalue derivative.
+
+Finally for every earlier $i<j$ require
+$\|p_j\|_{C^{i+2}}\le 2^{-j}H_i^{3i}$, including a control
+derivative. The powers available in \eqref{eq:pulsebounds} are
+$j+N/2+D_0-1-i$ and $j+N-1-i$, both positive. This completes
+the induction and proves \eqref{eq:tails}. Formula \eqref{eq:Rj}
+is exact by \eqref{eq:mean} and the common boundary data.
+
+\sect{Uniformity on the resulting cube}
+All partial means and their variations now range over compact
+smooth families by \eqref{eq:pulsebounds}. For every fixed $I$
+and all large $j$,
+\[
+ u^{[I]}(p)-p=u^{[I]}(p_{<j})-p_{<j}
+                   \qquad (H_j/2\le h\le2H_j).
+\]
+Indeed the new annuli lie in $|r|<\sqrt h$, and all inner
+coefficients are unchanged. Thus \eqref{eq:finiteuniform} with
+arbitrarily large fixed $I$ gives the estimates of
+Proposition~\ref{prop:reference} for $p+v_j$ uniformly in $j$.
+It also gives agreement to flat order with a summed reference
+for the final cube, including fixed logarithmic and spatial
+derivatives and a first variation. All fixed derivatives of $v_j$
+have polynomial bounds with these variations.
+
+We now restrict to $|t|\le H^{P_0}$. By the center estimates
+and the resolvent argument of Lemma~\ref{lem:chart}, a common
+$P_0$ suffices for all large $j$. Increasing $P_0$ if necessary,
+we have $|\lambda(t)|\le H^L/4$ and all other levels have
+modulus at least $3H^L/4$ on this window. Here the exponential
+bound in Proposition~\ref{prop:local} gives
+$(\dd_\square Z_j)\psi=\Fl$ in $L^2$ since $\dd_\square Z_j=0$
+for $|r|\le\sqrt h$. The subscript on $\dd_\square$ denotes any
+allowed control direction. Differentiating the eigenvalue
+equation and the normalization, then using the gap on
+$\psi^\perp$, gives flatness of $\dd_\square\lambda$ and
+$\dd_\square\psi$ in $L^2$. Elliptic estimates on the tails
+give the same conclusion for the differentiated forcing in fixed
+spatial norms, and then for $\dd_\square\psi$ by the equation.
+
+On $|t|\le H^{P_0}/2$ we may also take any fixed number $l$
+of $t$ derivatives. Indeed the differentiated resolvent and
+frame have polynomial bounds of all fixed orders by
+Lemma~\ref{lem:chart}, including one control derivative.
+The $l$th forward difference quotient with step $H^b$,
+$b>P_0$, uses only points in $|t|\le H^{P_0}$ for small $H$.
+Its size is at most $C_l H^{-bl}$ times a flat bound, and its
+error as an approximation to the derivative is $O_l(H^{b-C_l})$.
+Take $b$ sufficiently large for each desired accuracy.
+\end{proof}
+
+\subsection{Two independent responses}
+Apply \eqref{eq:chart} and Theorem~\ref{th:scalar} to $p+v_j$.
+By Lemma~\ref{lem:freeze} their constants and exponents can be
+taken uniform for all large $j$. At $H=H_j$ the following
+normalization separates the two controls.
+
+\begin{proposition}\label{prop:response}
+Uniformly on the control cube,
+\begin{align}
+    \frac{m_H(0)}{S_j M_{3,j}}&=d_0\sigma_j+o_\square(1),
+                                     \label{eq:value}\\
+    \frac{m_H'(0)}{\nu_j}&=-2\mathfrak a J_2\tau_j+o_\square(1).
+                                     \label{eq:slope}
+\end{align}
+Moreover $m_H''(t)=-2\mathfrak a^2+o_\square(1)$ throughout
+$|t|\le H^{P_*}$ for sufficiently large fixed $P_*>P_0$,
+so this window lies in $|t|\le H^{P_0}/2$ for small $H$.
+\end{proposition}
+
+\begin{proof}
+We compute the projections of the two forcings and then
+differentiate the minimum, keeping the terms linear in the
+small forcing.
+
+\sect{Direct projection}
+Let $T_1=-hH\Delta e_j$, $T_2=hH\Delta f_j$,
+$Q=1-\psi\otimes\psi$ and $B_Q=(P_j|_{\Ran Q})^{-1}Q$.
+By \eqref{eq:Rj}--\eqref{eq:tails},
+\begin{equation}\label{eq:forcing}
+  R_j=S_j T+O_\square(H^{3j}),\qquad
+                T=\sigma_j T_1-H^{-D_0}\tau_j T_2 .
+\end{equation}
+At $t=0$ integration by parts gives
+\begin{equation}\label{eq:fastresp}
+  \ip{\psi}{T_1}=\ip{(\lambda-Z_j)\psi}{e_j}=d_0+o_\square(1).
+\end{equation}
+Indeed $\psi=\Psi_H+O_\square(H^\infty)$ in $L^2$. On the
+support of $e_j$, $Z_j=2\kappa^{2/3}V(\zeta_j)+O(H)$
+independently of the controls. For bounded $g$ of compact support,
+the decomposition $\Psi_H=I f+O(H)$ in the proof of
+Lemma~\ref{lem:speed} and \eqref{eq:dilate} give
+\begin{equation}\label{eq:fiberaverage}
+  \int_{\text{tube over }D}g(\zeta_j)\Psi_H^2\dif x
+                     =\int_\R g(s)\phi(s)^2\dif s+O_g(H).
+\end{equation}
+The factor $\kappa^{-2/3}$ in $e_j$ cancels the slope factor,
+giving \eqref{eq:fastresp}.
+
+\sect{The slowly varying forcing}
+At $t=0$ we have
+\begin{equation}\label{eq:radresp}
+ \ip{\psi}{T_2},\ \dd_t\ip{\psi}{T_2}=O_\square(H^\infty),
+        \qquad \ip{\psi^2}{B_Q T_2}=J_2+o_\square(1).
+\end{equation}
+Fix an arbitrarily large $K$. On the isolated window
+$|t|\le H^{P_0}$ of Lemma~\ref{lem:freeze} we construct $U$ supported in $|r|<\sqrt h$ over $D$ with
+\begin{align*}
+ (P_j-\lambda)U&=T_2+O_\square(H^K),\\
+ U&=(A_y-\lambda)^{-1}
+   \big[e^t\kappa^{2/3}\chi_2''(e^t\kappa^{1/3}s)\big]+O_\square(H)
+\end{align*}
+in sup norm, cutting off the leading term as well.
+In fact the expression in brackets is $hH\dd_r^2 f_j$.
+The terms from $H_r\dd_r$ and $\Delta_{g_r}$ are of orders $h$
+and $h^2$ on this support. At fixed $s$ expand $P_j-\lambda$
+by \eqref{eq:jets}, keeping $\lambda$ as a small parameter.
+The leading operator is $A_y-\lambda$, and each correction
+requires the same inverse on rapidly decreasing data.
+Lemma~\ref{lem:normalinverse} gives bounds with fixed derivatives
+and all polynomial weights. After sufficiently many terms,
+cutting off between $\sqrt h/2$ and $\sqrt h$ costs $O_\square(H^K)$.
+The same construction with the finite expansion of $U$ as
+forcing gives $(P_j-\lambda)U_1=U+O_\square(H^K)$.
+Only $\lambda$ depends on the controls in the central strip.
+
+Pairing both equations with $\psi$ bounds $\ip{\psi}{T_2}$
+and $\ip{\psi}{U}$ to the chosen accuracy. The derivative at
+zero follows by the difference quotient argument in
+Lemma~\ref{lem:freeze} for the first pairing, which is independent
+of the order of truncation. At zero the eigenvalue is flat.
+Applying \eqref{eq:inverse} to the equation for $U$ gives
+$B_Q T_2=U+o_\square(1)$ uniformly. Indeed, increasing $K$
+absorbs the polynomial costs of the inverse and its derivative
+and of removing the projection of $U$. In \eqref{eq:dilate}
+the leading term of $U$ at zero becomes
+$(A^{-1}\chi_2'')(\zeta_j)$ up to a flat error from $\lambda$.
+Thus \eqref{eq:fiberaverage}, extended to rapidly decreasing
+$g$ by truncation, gives the second assertion of
+\eqref{eq:radresp}.
+
+\sect{Size of the terms from the oscillatory forcing}
+We have $\|T_1\|_2=O(1)$ by the eigenfunction equation and
+$H\|\nabla\Psi_H\|_2=O(1)$. Also
+$\|T_1\|_\infty=O(H^{-N/2})$ by \eqref{eq:pulsebounds},
+and $\dd_t T_1=T_1$. At $t=0$,
+\begin{equation}\label{eq:cost}
+ \|\psi'\|_2=O(H^{-L-1}),\qquad
+ |M_3'|=O(H^{-N/2-L-1}),\qquad
+ \|B_Q T_1\|_\infty=O(H^{-N-L}).
+\end{equation}
+For the first bound use $\|(\dd_tP_j)\psi\|_2=O(H^{-1})$
+from \eqref{eq:weight} and the eigenvalue equation, then the
+complementary gap. The next two follow by \eqref{eq:inverse}.
+These bounds allow one control derivative. For the last bound
+this requires care, since differentiation of a small denominator
+can cost extra powers. The solution $Y=B_Q T_1$ has an
+exponentially weighted $L^2$ bound with a polynomial prefactor,
+by the weighted test in Proposition~\ref{prop:local} applied with
+right side $T_1-\psi\ip{\psi}{T_1}$. Indeed on a fixed central
+strip one uses the unweighted polynomial bound and beyond it
+absorbs the weighted solution by the growing potential.
+Consequently $(\dd_\square Z_j)Y$ is flat in $L^2$ and sup norm
+by tail elliptic estimates. Differentiating $P_jY=QT_1$ and
+$\ip{\psi}{Y}=0$ and applying the gap and \eqref{eq:inverse}
+proves flatness of $\dd_\square Y$.
+
+\sect{The minimum}
+In the next calculation $\mathcal E$ denotes
+$O_\square(H^{2j-C})$, with a fixed $C$ that may increase.
+At $x=t=0$ we have
+\begin{equation}\label{eq:expansion}
+ \begin{aligned}
+ z_\perp&=-S_j B_Q T+\mathcal E,&
+ G&=S_j\ip{\psi}{T}+\mathcal E,\\
+ G_x&=-2 S_j\ip{\psi^2}{B_Q T}+\mathcal E,&
+ x_c(0)&=S_j\ip{\psi^2}{B_Q T}/M_{3,j}+\mathcal E .
+ \end{aligned}
+\end{equation}
+Indeed at $x=0$, $z_\perp,\dd_x z_\perp=O_\square(H^{j-C})$ also with fixed
+$t$ derivatives by \eqref{eq:chart}, \eqref{eq:forcing} and
+differentiation of the contraction. For example the inverse
+of the linearized contraction has norm at most two, and all
+differentiated inhomogeneous terms have either a derivative
+of $R_j$ or a factor already of this size. Thus products of
+two small factors are in $\mathcal E$. The first line of
+\eqref{eq:expansion} holds also with one $t$ derivative.
+For $G_x$ use $\lambda(0)=O_\square(H^{3j})$.
+For $x_c$ use $G_x(t,x_c)=0$,
+$G_{xx}(0,0)=2M_{3,j}+O_\square(H^{j-C})$ and $M_{3,j}\ge H^\gamma$.
+In detail, convexity gives $|x_c(0)|\le |G_x(0,0)|/M_{3,j}$.
+Implicit differentiation gives $\dd_\square x_c(0)=O(H^{j-C})$
+with a possibly larger $C$, so Taylor's quadratic remainder in $G_x$
+is included in $\mathcal E$.
+
+Substitution into \eqref{eq:curvature}, using
+$G_{tx}(0,0)=\lambda'(0)+O_\square(H^{j-C})$, gives
+\begin{equation}\label{eq:minimumresponse}
+ \begin{aligned}
+ m_H(0)&=S_j M_{3,j}\ip{\psi}{T}+\mathcal E,\\
+ m_H'(0)&=S_j\left[
+    \dd_t\big(M_3\ip{\psi}{T}\big)
+             +\lambda'\ip{\psi^2}{B_Q T}\right]_{t=0}+\mathcal E .
+ \end{aligned}
+\end{equation}
+In particular the second term in the bracket comes from evaluating
+$F_t$ at the shifted minimizer, even though $F_x$ vanishes there.
+The isometry $I$ in \eqref{eq:speed} is common to $P_j$ and
+$P^\circ$ at $h=H$. By Lemma~\ref{lem:freeze},
+\[
+       I^*\psi(0)-I^*\Psi_H=O_\square(H^\infty)
+                       \quad\text{in }L^2(D).
+\]
+Using these two functions as $f$ in \eqref{eq:speed} and the
+choice of subsequence gives $\lambda'(0)=2\mathfrak a+o(1)$.
+The mixed derivative $\dd_\square\lambda'(0)$ is flat by
+Lemma~\ref{lem:freeze} itself, so the error is $o_\square(1)$.
+The $T_1$ terms in the
+bracket are $O_\square(H^{-N-L-1})$ by \eqref{eq:cost} and
+$|M_3|\le\|\psi\|_\infty$.
+Using $D_0=N+L+5$ and \eqref{eq:fastresp}--\eqref{eq:radresp}
+proves \eqref{eq:value}--\eqref{eq:slope}. The errors
+$\mathcal E$ stay negligible after both divisions and one
+control derivative, since division costs at most $H^{-j-C'}$
+for a fixed $C'$.
+
+Finally, the argument of \eqref{eq:curvature} can be differentiated
+in the controls. All derivatives in \eqref{eq:scalar} have
+polynomial bounds, and the derivatives of the $\epsilon_i$ are flat by
+\eqref{eq:forcing}. From $G_x(t,x_c)=0$,
+$\dd_\square x_c=O(H^{-C}|\lambda|)+\Fl$ by the lower bound
+on $G_{xx}$, \eqref{eq:rootsize} and flatness of
+$\dd_\square\lambda$. Thus all error terms in \eqref{eq:curvature}
+and their first variations tend to zero after increasing $P_*$.
+This proves the assertion about $m_H''$.
+\end{proof}
+
+\subsection{Interpolation at two possibly coincident parameters}
+We can now specify gaps of arbitrarily small width in the allowed
+range. Controlling two values with separate absolute errors would
+lose precision as the points approach. We use their average and
+their first divided difference. When there are two disjoint
+graphs we prescribe the location and value of the minimum
+separation of the two true levels by \eqref{eq:observed}.
+
+\begin{proof}[Proof of Theorem~\ref{th:control}]
+Choose $\theta=0$, then $M,B$ and a window exponent $P_*$
+as in Theorem~\ref{th:scalar}, Lemma~\ref{lem:separation}
+and Proposition~\ref{prop:response}.
+Set
+\begin{equation}\label{eq:deltaj}
+          \delta_j=\epsilon_* \nu_j,\qquad
+          0<\epsilon_*<|J_2|/(4\mathfrak a).
+\end{equation}
+For the $j$th prescription put $t_0=c_j\delta_j$ and
+$\omega=\delta_j\sqrt{\max(\eta_j,0)}$. Both $t_0\pm\omega$
+are in the interior of the window for large $j$.
+For $H=H_j$ let $s_H$ be given by Lemma~\ref{lem:separation}
+and set $L_j=\mathfrak a^2\delta_j^2\min(\eta_j,0)$. Define
+two continuous functions of the controls and prescriptions by
+\begin{equation}\label{eq:targets}
+ \begin{aligned}
+ \mathcal U_j&=\frac{(m_H(t_0+\omega)+m_H(t_0-\omega))/2
+                   -L_j s_H(t_0)}{S_j M_{3,j}},\\
+ \mathcal V_j&=\frac1{\nu_j}\left[
+    \tfrac12\int_{-1}^1 m_H'(t_0+s\omega)\dif s-L_j s_H'(t_0)\right].
+ \end{aligned}
+\end{equation}
+For $\omega>0$, $\mathcal V_j$ is the first divided difference
+divided by $\nu_j$. For $\omega=0$ the two equations
+$\mathcal U_j=\mathcal V_j=0$ are equivalent to
+$\widetilde m_H(t_0)=L_j$ and $\widetilde m_H'(t_0)=0$,
+where $\widetilde m_H=m_H/s_H$.
+
+\sect{Solving simultaneously}
+Uniformly for all prescriptions, Proposition~\ref{prop:response}
+gives
+\begin{equation}\label{eq:twoeq}
+  \mathcal U_j=d_0\sigma_j+o_\square(1),\qquad
+  \mathcal V_j=-2\mathfrak a J_2\tau_j
+                 -2\mathfrak a^2\epsilon_* c_j+o_\square(1).
+\end{equation}
+Indeed $s_H,s_H'$ and their first variations have polynomial
+bounds by Lemmas~\ref{lem:freeze} and~\ref{lem:separation}.
+Since $|t_0|+\omega=O(\nu_j)$ and $m_H'(0)=O_\square(\nu_j)$,
+the numerator of $\mathcal U_j$ differs from $m_H(0)$ by
+$O_\square(H^{-C}\nu_j^2)$. After division this error still tends
+to zero, even with one control derivative, since
+\[
+       \frac{\nu_j^2}{S_j M_{3,j}}
+               \le H_j^{j+N-D_0-\gamma}
+\]
+and differentiating $1/M_{3,j}$ costs at most a fixed power.
+For $\mathcal V_j$ integrate $m_H''=-2\mathfrak a^2+o_\square(1)$
+from zero, using the mean of $t_0+s\omega$, which is $t_0$.
+The extra term $L_j s_H'(t_0)/\nu_j$ is
+$O_\square(H^{-C}\nu_j)=o_\square(1)$. Thus we never divide
+by the distance between two prescribed points to estimate an error.
+
+Discard a finite initial segment, fix its controls at zero and
+allow all prescriptions on the remaining sequence. We reindex
+this sequence at the end so that powers involving $j$ still use
+the original integer. On the remaining cube take the map
+\begin{equation}\label{eq:contraction}
+   (\sigma_j,\tau_j)_j\longmapsto
+       \left(\sigma_j-\mathcal U_j/d_0,\
+                 \tau_j+\mathcal V_j/(2\mathfrak a J_2)\right)_j .
+\end{equation}
+By \eqref{eq:deltaj}--\eqref{eq:twoeq}, after discarding enough
+terms its values have sup norm below $1/2$ and it has Lipschitz
+constant below $1/2$ in that norm. For the latter assertion,
+integrate each directional derivative along the segment between
+two controls and use the uniform bounds of \eqref{eq:twoeq}.
+The cube is complete in the sup metric, so there is a unique
+fixed point. It solves all the exact equations
+$\mathcal U_j=\mathcal V_j=0$ simultaneously.
+
+The fixed point depends continuously on the prescription in
+the product topology. Indeed, along converging prescriptions every
+sequence of fixed points has a coordinatewise convergent subsequence
+by compactness. For fixed $j$ the earlier controls enter through
+finitely many smooth operations with an isolated spectral
+projection, and the later controls through a series continuous
+in every smooth norm by \eqref{eq:pulsebounds}. Thus each equation
+passes to the limit, also at $\omega=0$. Uniqueness identifies every
+subsequential limit. This proves continuity for $p$.
+The discarded segment may be chosen to place the whole family
+in the given neighborhood by \eqref{eq:pulsebounds}.
+
+\sect{The exact curves and the small eigenvalue}
+When $\eta_j\ge0$ the prescribed zeros are $t_0\pm\omega$, with
+a double zero at $t_0$ if $\omega=0$. Formula \eqref{eq:divided}
+gives
+\begin{equation}\label{eq:factor}
+ -\widetilde m_H(t)=a_H(t)((t-t_0)^2-\eta_j\delta_j^2),\qquad
+          a_H(t)=\mathfrak a^2+o(1)>0 .
+\end{equation}
+For $\eta_j<0$, \eqref{eq:targets} gives $\widetilde m_H'(t_0)=0$ and
+$\widetilde m_H(t_0)=\mathfrak a^2\eta_j\delta_j^2$.
+The quotient defining $a_H$ is smooth and positive by strict
+concavity. Its difference from $\mathfrak a^2$ is bounded by
+\[
+ \frac{(t-t_0)^2}{(t-t_0)^2+|\eta_j|\delta_j^2}
+            \sup_{|t|\le H^{P_*}}|\widetilde m_H''(t)/2+\mathfrak a^2|,
+\]
+by Taylor's formula. Thus \eqref{eq:factor} holds uniformly in
+all cases by \eqref{eq:observed}. Taking $X=Y/\sqrt{s_H(t)a_H(t)}$ gives \eqref{eq:exact}
+without changing $t$. Theorem~\ref{th:scalar} and
+Lemma~\ref{lem:freeze} give the count and exact indices, and
+\eqref{eq:truelevel} proves \eqref{eq:physical}.
+
+For the spectral coordinate use \eqref{eq:parts} on
+$|Y^2|<H^{2b_1}$. There
+\[
+           \mu(t,Y)=Y^2 E_H(t,Y^2)+2Y D_H(t,Y^2).
+\]
+The argument $-m_H(t)$ lies in the disk $|Y^2|\le H^{2b_1}/2$,
+even inside a gap. Put $\bar\mu_H(t)=-m_H(t)E_H(t,-m_H(t))$.
+On the roots $Y^2=-m_H(t)$ and
+$D_H(t,-m_H(t))=1/\sqrt{s_H(t)}$ by \eqref{eq:scale} and
+positivity near $(0,0)$. Thus
+\begin{equation}\label{eq:eigencoordinate}
+        \mu=\bar\mu_H(t)+2\sqrt{a_H(t)}\,X,\qquad
+        (\mu-\bar\mu_H(t))^2
+          =4a_H(t)\big((t-t_0)^2-\eta_j\delta_j^2\big).
+\end{equation}
+Conversely each real root in $\mu$ gives exactly one $X$.
+The shift $\bar\mu_H$ is smooth through the ends of a gap.
+For $\eta_j<0$, \eqref{eq:observed} gives the unique minimum
+of the level separation, with the stated value at $t_0$.
+Thus the prescription can be recovered entirely from the
+solutions and their spectra. Two folds give their midpoint and
+squared half-distance in $t$, and a crossing gives $t_0$ and
+$\eta_j=0$. On two disjoint graphs the minimizing parameter and
+minimum separation give $c_j$ and $\eta_j$. This proves injectivity.
+\end{proof}
+
+At a crossing $m_H$ has a double zero, so
+$\bar\mu_H'(t_0)=0$. The two slopes in \eqref{eq:eigencoordinate}
+are therefore $\pm2\sqrt{a_H(t_0)}$. At either fold
+$t_\pm=t_0\pm\omega$, $\omega=\delta_j\sqrt{\eta_j}>0$, one has
+$\mu=\bar\mu_H=0$. The derivative in $t$ of the right side of
+the second equation in \eqref{eq:eigencoordinate} is
+$\pm8a_H(t_\pm)\omega\ne0$ there. Thus $t$ is smooth in $\mu$,
+with $dt/d\mu=0$ and
+\[
+             \omega\frac{d^2 t}{d\mu^2}
+                         =\pm\frac{1}{4a_H(t_\pm)} .
+\]
+By \eqref{eq:factor} these formulas give the assertions in the
+introduction when $\mathfrak a=a_*$. The estimates are uniform
+as $\omega$ decreases to zero.
+
+We next distinguish the range of exclusion from the range of
+exact counting when the class constants vary.
+
+\begin{corollary}\label{cor:inner}
+For the family of Theorem~\ref{th:control}, fix $M,\theta$ with
+$(1-\theta)M$ sufficiently large. For every fixed $B$ the
+prescribed gaps exclude the label $D$ for all sufficiently large
+$j$. On $|t|\le C\delta_j$, for each fixed $C>0$ and sufficiently
+large $B$, the counts and indices for $D$ in
+Theorem~\ref{th:control} hold in $\Sclass_h(B,M,\theta)$ for
+all sufficiently large $j$. There, for each mean $p$, every such
+solution satisfies $u-\app_D(p)=\fl$ in each fixed spatial norm.
+At the same $h$, the low spectra of $\mathcal L_u/h$ at any two
+of these solutions, even for different means in the family,
+satisfy \eqref{eq:local}.
+\end{corollary}
+
+\begin{proof}
+The amplitude interval and the threshold for containment in
+the graph in Theorem~\ref{th:scalar} were chosen before $m_0$.
+By Proposition~\ref{prop:auto} any member for these new constants
+still lies in that rectangle for large $j$. This proves exclusion.
+On $|t|\le C\delta_j$ the level $\lambda(t)$ is flat by bounded speed
+and Lemma~\ref{lem:freeze}. Thus \eqref{eq:rootsize} and the
+polynomial bounds of Lemma~\ref{lem:chart} give $w=\Fl$ in every
+fixed spatial norm for every root. By Lemma~\ref{lem:freeze},
+$p+v_j$ and $\app_D(p)$ agree to flat order in these norms.
+Proposition~\ref{prop:auto} gives the converse inclusion for
+large $B$, and
+Proposition~\ref{prop:local} gives the spectral comparison.
+\end{proof}

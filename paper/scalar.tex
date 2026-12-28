@@ -1,0 +1,244 @@
+\section{The solution set near one isolated mode}\label{sec:scalar}
+Fix a nonempty $D$ and use $b=c_h=1$ in Lemma~\ref{lem:chart}.
+When the first nonlinear coefficient is nonzero we can minimize
+the scalar equation in the amplitude. The sign of this minimum
+decides the count at a fixed parameter. Its curvature decides how
+the count can change across a window.
+
+\begin{theorem}\label{th:scalar}
+Let $H\downarrow0$ along a sequence. At $h=H$ suppose $P$ has a simple
+eigenvalue $\lambda(0)=\Fl$, the remaining spectrum has modulus at
+least $H^L$, and a real unit eigenfunction $\psi(0)$ satisfies
+\begin{equation}\label{eq:cubicmoment}
+               \left|\int_\Omega\psi(0)^3\dif x\right|\ge H^A
+\end{equation}
+for fixed $L,A>0$. Write $t=\log(h/H)$, and continue the level
+and the unit vector smoothly. Choose the sign so that the
+cubic moment $M_3(t)=\int_\Omega\psi(t)^3\dif x$ is positive. For $m_0=(1-\theta)M$ sufficiently large,
+then $B$ sufficiently large and then $P_*>0$ sufficiently large,
+the following description is exact on $|t|\le H^{P_*}$.
+
+Use $Ex=x\psi(t)$ in \eqref{eq:chart}. For some fixed $T<m_0$
+the function $M_3(t)G(t,x)$ is strictly convex for $|x|\le H^T$
+and has a unique interior minimum $m_H(t)$.
+The roots in this rectangle correspond bijectively to all
+members for $D$ in the window. In a smooth coordinate $Y$
+increasing in $x$ the equation is
+\begin{equation}\label{eq:minimal}
+                 Y^2=-m_H(t),\qquad
+                 m_H''(t)=-\tfrac12\lambda'(0)^2+o(1).
+\end{equation}
+Both $m_H(0)$ and $m_H'(0)$ are flat, and $m_H$ is negative
+at the two endpoints. Let $\mathfrak d$ be its maximum.
+If $\mathfrak d<0$ there are two separate regular graphs.
+If $\mathfrak d=0$ there are two graphs with one transverse crossing.
+If $\mathfrak d>0$ two ordinary folds bound an open gap with no member
+for $D$. There is one solution at each fold and two elsewhere outside
+the gap.
+
+Let $n$ be the negative count off the simple level.
+The index is $n+\one_{\{Y<0\}}$ and the nullity is
+$\one_{\{Y=0\}}$. There is exactly one level $\mu$ of
+$\mathcal L_u/h$ in $(-H^L/3,H^L/3)$. Uniformly at the roots,
+\begin{equation}\label{eq:truelevel}
+ \mu=(2+o(1))Y,\qquad
+ \|u_+-u_-\|_2=\frac{(2+o(1))h}{M_3(0)}\sqrt{-m_H(t)}
+                  \quad(m_H<0),
+\end{equation}
+where the two solutions are indexed by the sign of $Y$.
+When $\mathfrak d>0$ and $t_c$ maximizes
+$m_H$, the two folds have positions
+\begin{equation}\label{eq:width}
+             t_\pm=t_c\pm\frac{2\sqrt{\mathfrak d}}{\lambda'(0)}
+                                           (1+o(1)).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The order of choices matters because the chart must capture the
+whole class, and all its small roots must return to the class.
+Start on the interval of Lemma~\ref{lem:chart}. By
+\eqref{eq:cubicmoment} and the polynomial derivative bounds
+we may shorten it to have $M_3\ge H^A/2$. At $x=0$, $z_\perp,\dd_x z_\perp$
+are flat, and $\ip{\psi}{Pz_\perp}=0$ identically. Hence
+\begin{equation}\label{eq:scalar}
+ G=\epsilon_0(t)+(\lambda(t)+\epsilon_1(t))x+
+                       (M_3(t)+\epsilon_2(t))x^2+x^3 E_3(t,x),
+\end{equation}
+where the $\epsilon_i$ are flat with each fixed number of derivatives,
+and the corresponding bounds on $E_3$ are polynomial.
+
+Choose $T$ large enough for $G_{xx}\ge M_3$ and
+$H^T\sup |E_3|=o(\inf M_3)$ on $|x|\le H^T$.
+Then take $m_0$ large enough that \eqref{eq:auto} gives containment
+in this interval and in the chart. Take $B$ as in
+Proposition~\ref{prop:auto}. By Lemma~\ref{lem:speed},
+$\lambda'=d\lambda/dt$ stays between two positive constants.
+We now take $P_*$ large, so $|\lambda|\le C H^{P_*}+\Fl$,
+$G(t,\pm H^T)>0$, and $G_x$ has opposite signs at the two ends.
+The minimizer $x_c(t)$ and all roots satisfy
+\begin{equation}\label{eq:rootsize}
+               |x|\le C|\lambda|/M_3+\Fl
+\end{equation}
+by \eqref{eq:scalar} and the convexity bound. By increasing $P_*$
+the corresponding $\|w\|_\infty$ is $o(h^{m_0})$ by
+Lemma~\ref{lem:chart}. Thus every root returns to the class.
+
+Write $F=M_3 G$. Implicit differentiation of $F_x(t,x_c)=0$ gives
+\begin{equation}\label{eq:curvature}
+     m_H'=F_t(t,x_c),\qquad
+     m_H''=\left(F_{tt}-F_{tx}^2/F_{xx}\right)(t,x_c).
+\end{equation}
+At $t=0$, \eqref{eq:rootsize} gives $x_c(0)=\Fl$, hence
+$m_H(0),m_H'(0)=\Fl$. On the window, \eqref{eq:scalar} gives
+\[
+ F_{tt}=o(1),\qquad F_{tx}=M_3\lambda'+o(M_3),\qquad
+ F_{xx}=2M_3^2+o(M_3^2)
+\]
+at $x_c$. Indeed each omitted term contains a flat factor,
+$x_c$ or $\lambda$, multiplied by a polynomially bounded
+coefficient. The exponents in these bounds and in the bound
+for $\lambda''$ are fixed before increasing $P_*$. Thus $\lambda'(t)=\lambda'(0)+o(1)$
+and \eqref{eq:minimal} follows for the second derivative.
+Integration from zero gives both endpoint signs, an interior
+maximum and strict concavity.
+
+Taylor's formula in $x$ gives $F=m_H+Y^2$ with
+\begin{equation}\label{eq:square}
+ Y=(x-x_c)\left[\int_0^1(1-s)
+               F_{xx}(t,x_c+s(x-x_c))\dif s\right]^{1/2}.
+\end{equation}
+The derivative $Y_x$ is positive at $x_c$, and away from it
+$2YY_x=F_x$ has the sign of $x-x_c$. Thus $G_x$ has the sign
+of $Y$, giving the inertia statement. Negative $m_H$ gives two
+roots. A double zero of $m_H$ has
+$-m_H=(t-t_c)^2 a(t)$ with $a(t_c)>0$ and $a$ smooth, so
+the two graphs cross with distinct slopes in $Y$.
+A simple zero gives $dt/dY=0$ and
+$d^2t/dY^2=-2/m_H'\ne0$ at $Y=0$.
+The frame and \eqref{eq:chart} preserve these local descriptions
+since $x=\ip{\psi}{w}$. Strict concavity exhausts the possibilities.
+
+For the relative estimates in \eqref{eq:truelevel}, the bound
+$F_{xx}=(2+o(1))M_3(0)^2$ holds also between the two roots,
+by \eqref{eq:scalar}, \eqref{eq:rootsize} and a sufficiently large
+$P_*$. Thus $Y_x=(1+o(1))M_3(0)$ by \eqref{eq:square} and
+$2YY_x=F_x$. Also $\|\dd_x z_\perp\|_2=o(1)$ throughout that segment
+by the bounds of Lemma~\ref{lem:chart} and \eqref{eq:rootsize}.
+Integration gives the distance formula. For the eigenvalue, take
+$P_*$ large enough that the complementary gap remains at least
+$3H^L/4$ and $\|w\|_\infty=o(H^L)$. By min--max there is just
+one level in the indicated interval. Put $L_{w,Q}=Q(P+2w)|_{\Ran Q}$
+and $v=Q(2w\psi)$. The Schur complement of
+$P+2w-\mu$ is zero. Subtracting it from the Schur complement
+at spectral parameter zero gives
+\begin{equation}\label{eq:schurslope}
+     G_x=\mu\left(1+\ip{v}{(L_{w,Q}-\mu)^{-1}L_{w,Q}^{-1}v}\right).
+\end{equation}
+The correction in parentheses is $O(H^{-2L}\|w\|_\infty^2)=o(1)$
+in excess of one. Since $G_x=2YY_x/M_3$ and $M_3(t)/M_3(0)=1+o(1)$,
+the eigenvalue estimate follows without dividing by a small
+separation between the roots. Finally, Taylor's integral formula
+at $t_c$ and \eqref{eq:minimal} give \eqref{eq:width} uniformly
+even for a flat positive maximum.
+\end{proof}
+
+\subsection{Separation of the two true levels}
+When there is no fold, the location of the maximum of $m_H$
+is defined using the chosen reduction. We will prescribe a
+quantity intrinsic to the two solutions. Write
+$\mu_+(t),\mu_-(t)$ for the simple eigenvalues in
+\eqref{eq:truelevel} at the solutions $u_+,u_-$, respectively.
+
+\begin{lemma}\label{lem:separation}
+In Theorem~\ref{th:scalar}, increasing $P_*$ if necessary, there
+is a smooth positive function $s_H(t)=1+o(1)$ on the window with
+\begin{equation}\label{eq:observed}
+ \widetilde m_H=m_H/s_H,\qquad
+ \widetilde m_H''=-\tfrac12\lambda'(0)^2+o(1),\qquad
+ (\mu_+-\mu_-)^2=-16\widetilde m_H\quad(m_H<0).
+\end{equation}
+All fixed derivatives of $s_H$ have polynomial bounds. These
+bounds include one data derivative whenever the corresponding
+bounds on the chart and the reference hold with that derivative.
+In particular, on two disjoint graphs $\mu_+-\mu_-$ has a unique
+minimum in the interior of the window.
+\end{lemma}
+
+\begin{proof}
+Use the graph also off its zeros, and denote the small eigenvalue
+of $P+2w(t,x(t,Y))$ by $\mu(t,Y)$. The map in $Y$ is analytic
+on a complex disk of radius $H^{b_1}$ for some fixed $b_1>0$, with
+polynomial bounds on all fixed derivatives on a smaller disk.
+Indeed the contraction in Lemma~\ref{lem:chart} works for complex
+$x$. At $x_c$ the radicand in \eqref{eq:square} is bounded below
+by a power of $H$, and all its fixed derivatives have polynomial
+bounds. On $|x-x_c|\le H^{b_2}$ with $b_2$ sufficiently large
+it thus admits a holomorphic square root. Increasing $b_2$
+again, we have $|Y_x-Y_x(t,x_c)|\le Y_x(t,x_c)/2$ there.
+Solving for $x$ by contraction using the central derivative gives
+a holomorphic inverse on $|Y|\le H^{b_2}Y_x(t,x_c)/2$.
+This contains $|Y|\le H^{b_1}$ for large enough $b_1$ since
+$Y_x(t,x_c)\ge c H^A$. By \eqref{eq:rootsize} at $x_c$ and
+the polynomial derivative bounds we have $2\|w\|_\infty=o(H^L)$
+on the latter disk for $b_1,P_*$ sufficiently large. The resolvent series on
+$|\mu|=H^L/2$ gives a holomorphic projection of rank one and
+a holomorphic eigenvalue. The bounds follow by differentiation
+of these constructions and Cauchy's estimates, also with the
+indicated data variation.
+
+Identity \eqref{eq:schurslope} holds throughout the real graph
+near $Y=0$, since the complementary equation holds there.
+Thus $\mu(t,0)=0$. At $t=0$ the minimizer is flat,
+$Y_x=M_3(0)+\Fl$ and the correction in \eqref{eq:schurslope}
+is flat. Hence $\mu_Y(0,0)=2+\Fl$.
+We split the holomorphic eigenvalue into even and odd parts.
+For $v=Y^2$ define
+\begin{equation*}
+ \tag{\theequation a}\label{eq:parts}
+ D_H(t,v)=\frac{\mu(t,Y)-\mu(t,-Y)}{4Y},\qquad
+ E_H(t,v)=\frac{\mu(t,Y)+\mu(t,-Y)}{2Y^2}.
+\end{equation*}
+Both quotients extend across $Y=0$, the second because
+$\mu(t,0)=0$. Their power series in $v$ converge for
+$|v|<H^{2b_1}$ and are real on the real axis. All fixed
+derivatives have polynomial bounds on $|v|\le H^{2b_1}/2$.
+By \eqref{eq:minimal}, $m_H=O(H^{2P_*})+\Fl$ and
+$m_H'=O(H^{P_*})+\Fl$. Thus $v=-m_H(t)$ lies in this smaller
+disk for sufficiently large $P_*$. Since $D_H(0,0)=1+\Fl$,
+the derivative bounds give, after increasing $P_*$,
+\begin{equation*}
+ \tag{\theequation b}\label{eq:scale}
+           s_H(t)=D_H(t,-m_H(t))^{-2}=1+o(1).
+\end{equation*}
+For $m_H<0$, the two roots $Y=\pm\sqrt{-m_H}$ give
+\[
+    \mu_+-\mu_-=4\sqrt{-m_H}\,D_H(t,-m_H)
+                   =4\sqrt{-\widetilde m_H}.
+\]
+The definition \eqref{eq:scale} remains smooth where there
+are no real roots. In differentiating $m_H/s_H$ twice, the
+terms containing $m_H$ or $m_H'$ are $o(1)$ since the
+derivative bounds are fixed before the last increase of $P_*$.
+Thus \eqref{eq:minimal} gives the curvature in \eqref{eq:observed}.
+As $\widetilde m_H'(0)$ is flat, strict concavity gives a unique
+interior maximum. On disjoint graphs the positive separation
+has its minimum there.
+\end{proof}
+
+Figure~\ref{fig:scalar} uses one further change of amplitude.
+If two zeros $t_-\le t_+$ of $\widetilde m_H$ are specified, counting a
+double zero twice, then
+\begin{equation}\label{eq:divided}
+       \widetilde m_H(t)=-a_H(t)(t-t_-)(t-t_+),\qquad
+              a_H(t)=\tfrac14\lambda'(0)^2+o(1).
+\end{equation}
+Indeed $-a_H$ is the second divided difference of $\widetilde m_H$ at the
+three arguments. It is smooth through coincidences by two
+applications of the fundamental theorem of calculus, and lies
+between the extreme values of $\widetilde m_H''/2$. Thus the
+change $X=Y/\sqrt{s_H a_H}$ in \eqref{eq:minimal} preserves $t$
+and the sign of the amplitude. We will prescribe the zeros themselves in
+Section~\ref{sec:control}.
+
+\input{figures/branches}

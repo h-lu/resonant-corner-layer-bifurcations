@@ -1,0 +1,242 @@
+\section{The low spectrum and the speed of a reference level}
+\label{sec:spectral}
+The normal gap yields a comparison on the whole low spectrum,
+including multiplicities. This determines the leading index at
+resonance. Later we need finer information to find a zero of the
+linearization at a solution.
+
+\subsection{Comparison on the interface}
+Let $P=-h^2\Delta+Z$ be the reference operator in \eqref{eq:error}.
+For $D\ne\varnothing$ define on $D$
+\begin{equation}\label{eq:effective}
+       S_h=-h^2\Delta_{g_0}-\alpha+h\beta,\qquad
+       \beta(y)=2\int_\R W_1(y,s)\phi_y(s)^2\dif s .
+\end{equation}
+By parity in \eqref{eq:first}, only $\Delta p(y,0)$ in the
+forcing contributes to $\beta$.
+
+\begin{proposition}\label{prop:spectrum}
+If $D=\varnothing$ then $P\ge c$ for some $c>0$.
+Otherwise for some $c>0$,
+\begin{equation}\label{eq:compare}
+ |\la_i(P)-\la_i(S_h)|\le Ch^2
+ \quad\text{if}\quad\min\{\la_i(P),\la_i(S_h)\}\le c .
+\end{equation}
+For a solution with $\|(u-\app)/h\|_\infty\le\delta=o(1)$, the
+comparison for $\mathcal L_u/h$ has additional error $2\delta$
+on a possibly smaller fixed window. When $\delta=O(h)$,
+\eqref{eq:mainindex} holds with or without the zero eigenvalues.
+For $\delta=o(1)$ the leading term still has relative error $o(1)$
+when $D\ne\varnothing$.
+\end{proposition}
+
+\begin{proof}
+Use the norms
+\[
+  \|v\|_{\mathcal X}^2=\int_\Omega(h^2|\nabla v|^2+b_h|v|^2)\dif x,
+  \qquad \|f\|_{\mathcal Y}^2=\int_D(h^2|\nabla f|^2+|f|^2)\dif\sigma .
+\]
+In tube coordinates the unitary rescaling is
+$v\mapsto h^{1/2}J(y,hs)^{1/2}v(y,hs)$. In the rescaled space
+let $If=\chi(hs)n_h(y)\phi_y(s)f(y)$ on $D$, extended by zero.
+Take a cosine cutoff with a smooth complementary sine and normalize
+so that $I^*I=1$. Then $n_h=1+\fl$ in smooth norms.
+For the upper choice let $I=0$. Both $I$ and $I^*$ are uniformly
+bounded between the corresponding form spaces by differentiation
+of the fiber integrals and the decay of $\phi_y$.
+
+\sect{Form estimates}
+With $\mathfrak p$ the form of $P$, for $I^*v=0$ we have
+\begin{align}
+ \mathfrak p(v,v)&\ge c_0\|v\|_{\mathcal X}^2,\label{eq:coercive}\\
+ |\mathfrak p(If,v)|&\le Ch\|f\|_{\mathcal Y}\|v\|_{\mathcal X},
+                                                     \label{eq:cross}\\
+ |\mathfrak p(If,If)-\ip{f}{S_h f}|
+                    &\le Ch^2\|f\|_{\mathcal Y}^2 .\label{eq:diagonal}
+\end{align}
+For \eqref{eq:coercive} partition with the cosine and sine.
+The localization error is bounded by $Ch^2\|v\|_2^2$ by expanding
+the two gradient squares. The outer potential controls $b_h$
+by \eqref{eq:weight}. In the tube the rescaled cosine part is
+orthogonal to $\phi_y$ on each fiber of $D$. Its normal kinetic
+form is $\int |\dd_s v|^2$ up to an $O(h^2)$ potential after
+conjugation, by integration by parts. The tangential square
+uses $h(\nabla_y-\frac12\nabla_y\log J)$ and $g_{hs}$.
+On $|r|\le r_1$,
+\[
+          |Z-2W_0|\le C(h+r_1)(1+|s|)
+\]
+by \eqref{eq:composite} and Taylor's formula. The normal form
+controls the $L^2$ norm by \eqref{eq:gaps}, hence also the
+normal derivative and the weight $1+|s|$ since $2W_0\ge c|s|-C$.
+Taking the cutoff support in a sufficiently small $r_1$ and then
+$h$ small proves \eqref{eq:coercive}.
+
+For terms containing $\phi_y$ we use \eqref{eq:jets} on
+$|r|\le\sqrt h$. Outside this strip the exponential tail absorbs
+every power loss. In \eqref{eq:cross} the leading normal term
+vanishes by orthogonality. In the tangential term at $g_0$,
+\[
+ \int \chi n_h\phi_y \nabla_y v\dif s
+          =-\int \nabla_y(\chi n_h\phi_y)v\dif s
+\]
+in rescaled coordinates. This gives one factor $h$ of gain.
+The coefficients $g_{hs}^{-1}-g_0^{-1}$ and $\nabla_y\log J$
+are $O(h|s|)$. All resulting polynomial weights on the profile
+are integrable, proving \eqref{eq:cross}. On the diagonal, the
+linear variation of $g_{hs}^{-1}$ is odd in $s$, while the
+derivative of the normalized profile integrates to zero against
+itself. Thus all first order terms except the one from $2hW_1$
+vanish. This proves \eqref{eq:diagonal}.
+
+\sect{Comparison and counting}
+For $\lambda<c_0/2$, minimize the form of $P-\lambda$ on
+$If+v$, $I^*v=0$, for fixed $f$. The unique minimum differs
+from $\ip{f}{(S_h-\lambda)f}$ by at most $Ch^2\|f\|_{\mathcal Y}^2$
+by \eqref{eq:coercive}--\eqref{eq:diagonal}. Completion of the
+square preserves its negative count and nullity, the remaining
+block being positive. Since $\|f\|_{\mathcal Y}^2\le
+\ip{f}{(S_h+C)f}$ for large $C$, the two bounding forms have
+levels $\la_i(S_h)-\lambda\pm Ch^2(\la_i(S_h)+C)$ with adjusted
+constants. Comparing at ordered levels gives \eqref{eq:compare}
+for $c<c_0/2$. The perturbation from $P$ to $\mathcal L_u/h$
+is multiplication by $2w$.
+
+For $\delta=O(h)$ it remains to count $-h^2\Delta_{g_0}-\alpha$
+below thresholds $\pm Ch$. In $L^2(D,\alpha\,d\sigma)$ this count
+is bounded on both sides by those of $-\alpha^{-1}\Delta_{g_0}$
+below $h^{-2}(1\pm C'h)$, since $\alpha$ has a positive minimum.
+The principal metric is $\alpha g_0$. Changing unitarily to its
+volume measure adds only a smooth bounded potential. Indeed the
+weighted divergence form becomes the ordinary gradient form plus
+a zeroth order term after integration of the cross term.
+We use the sharp Weyl law \cite[Theorem~3.3.4]{Weyl} on a smooth
+closed $d$-manifold. For the nonnegative Laplacian the count at
+$R^2$ is $\omega_d(2\pi)^{-d} R^d$ times the Riemannian volume
+plus $O(R^{d-1})$. The two thresholds give \eqref{eq:mainindex}
+since $d\mathrm{vol}_{\alpha g_0}=\alpha^{d/2}d\sigma$.
+The same bounds cover both counting conventions, by one-sided
+limits. With $\delta=o(1)$ replace $C'h$ by $C'(h+\delta)$.
+\end{proof}
+
+\subsection{Passage through zero}
+An $O(h^2)$ error in \eqref{eq:compare} allows both signs very
+close to zero. To estimate the measure of small gaps we differentiate
+the reference operator itself. Write
+$g_D(h)=\dist(0,\spec P)$ for its gap at zero.
+
+\begin{lemma}\label{lem:speed}
+For $D\ne\varnothing$, every normalized eigenfunction $\psi$ of
+$P$ with $|\lambda|\le c$ for a sufficiently small fixed $c>0$
+satisfies, with $f=I^*\psi$,
+\begin{equation}\label{eq:speed}
+       \ip{\psi}{(\D P)\psi}
+         =2\int_D(\alpha+\lambda)|f|^2\dif\sigma+O(h),
+       \qquad \|f\|^2=1+O(h^2).
+\end{equation}
+Ordered levels in this strip have derivatives in $\log h$ bounded
+above and bounded away from zero on the positive side almost
+everywhere. For $0<\tau<c$,
+\begin{equation}\label{eq:measure}
+ |\{h\in[H,2H]:g_D(h)\le\tau\}|\le C H^{1-d}\tau .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\psi=If+v$. By \eqref{eq:weight}, $\|\psi\|_{\mathcal X}$
+is bounded. Testing against $v$ and using
+\eqref{eq:coercive}--\eqref{eq:cross} gives $\|v\|_{\mathcal X}=O(h)$.
+Thus $\|f\|^2=1+O(h^2)$, and \eqref{eq:diagonal} gives
+\[
+          h^2\|\nabla f\|^2
+            =\int_D(\alpha+\lambda)|f|^2\dif\sigma+O(h).
+\]
+In the differentiated form at fixed physical position
+\eqref{eq:weight} allows replacement of $\psi$ by $If$ with
+error $O(h)$. In the potential derivative the order zero
+coefficient in the tube is $-2s W_{0,s}$ by \eqref{eq:jets}.
+It cancels the normal kinetic contribution since
+\[
+      \|\phi_y'\|^2=\int_\R s W_{0,s}\phi_y^2\dif s .
+\]
+This identity follows by differentiating the Rayleigh quotient of
+$A_y$ on $\xi^{1/2}\phi_y(\xi s)$ at $\xi=1$. The tangential
+contribution proves \eqref{eq:speed}.
+
+For a fixed small positive $h$, local form comparison gives
+Lipschitz ordered eigenvalues. Even at a multiple level every
+limiting difference quotient is a value of the derivative form on
+a unit vector in that eigenspace. Indeed a subsequence of nearby
+unit eigenvectors converges strongly in $L^2$ and weakly in $H^1$
+to such a vector. Subtract the equations tested against the
+opposite vectors and divide by the step and their inner product.
+Taking $c<\min_D\alpha/2$ proves the speed bounds. Each level
+therefore passes through $[-\tau,\tau]$ at most once, spending
+$O(\tau)$ logarithmic time there. By \eqref{eq:compare} at $H$
+only $O(H^{-d})$ levels can enter on $[H,2H]$. This proves
+\eqref{eq:measure}.
+\end{proof}
+
+\subsection{What the Taylor coefficients determine}
+A stronger comparison holds between data that agree to all orders
+along the lower components. It will allow changes in the problem
+away from these components, even changes of domain.
+
+\begin{proposition}\label{prop:local}
+Consider two problems satisfying \eqref{eq:geometry}, with the
+same nonempty union $D$ of lower components in Euclidean space.
+Suppose the jets of $q$ and $\Delta p$ agree along $D$.
+For the corresponding reference operators $P_1,P_2$,
+\begin{equation}\label{eq:local}
+   |\la_i(P_1)-\la_i(P_2)|=\fl
+   \qquad\text{if}\qquad \min_{\ell=1,2}\la_i(P_\ell)\le c
+\end{equation}
+for some $c>0$, uniformly in the index. One may replace either
+operator by $\mathcal L_u/h$ at a solution with
+$\|(u-\app)/h\|_\infty=\fl$ for the indicated choice.
+At a simple level in \eqref{eq:local} separated from the rest by a fixed power of $h$,
+the corresponding real unit eigenfunctions agree up to sign and
+flat errors in each fixed spatial norm in a common smaller tube.
+They are flat outside that tube. For the reference operators
+the logarithmic derivatives of these simple levels also agree
+up to flat errors.
+\end{proposition}
+
+\begin{proof}
+Let $d_D$ be a bounded Lipschitz function equal to $|r|$ near
+$D$, positive off $D$ and bounded below away from its tube.
+By \eqref{eq:composite} and $V_+>0$, each potential exceeds
+$4c$ outside $d_D\le C h$ for small $c>0$ and large $C$.
+For an eigenfunction $v$ with eigenvalue $\lambda\le2c$,
+testing against $e^{2\Phi}v$, $\Phi=\gamma d_D/h$, gives
+\[
+ \int_\Omega \left(h^2|\nabla(e^\Phi v)|^2+
+       (Z-\lambda-h^2|\nabla\Phi|^2)|e^\Phi v|^2\right)\dif x=0 .
+\]
+For the perturbed operators replace $Z$ by $Z+2w$.
+For small fixed $\gamma>0$ we obtain a uniform weighted $L^2$
+and scaled gradient bound on each unit eigenfunction, since
+$\Phi$ is bounded where $d_D\le C h$. Thus the tails outside
+$d_D<\sqrt h/2$ are flat. Neumann estimates, with at most power
+losses for fixed derivatives of the coefficients, give the same
+conclusion in fixed smooth norms outside $d_D<\sqrt h$.
+For the true solutions the derivative bounds on $w$ follow
+by bootstrap in \eqref{eq:error}.
+
+On $d_D\le\sqrt h$ the two potentials agree up to flat errors
+by \eqref{eq:inner} and \eqref{eq:jets} with arbitrarily large $l$.
+The same holds for the derivatives $\D Z$ of
+the references, by $\D|_r=\D|_s-s\dd_s$.
+
+Cutting off in a fixed common tube now preserves inner products
+and quadratic forms up to flat errors on the span of the eigenvectors
+below $2c$. Indeed there are $O(h^{-d})$ of them by
+Proposition~\ref{prop:spectrum}. Applying min--max in both
+directions, first at levels below $c$ and then below $2c$,
+gives \eqref{eq:local}. At a separated level the cutoff vector
+has flat residual, so its projection error is flat by the gap.
+The equation gives the estimates on spatial derivatives,
+and pairing the differentiated forms gives the derivative
+assertion. All estimates are uniform under the compactness
+and uniform geometry assumptions of Proposition~\ref{prop:auto}.
+\end{proof}

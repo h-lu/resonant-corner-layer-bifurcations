@@ -1,0 +1,718 @@
+\section{Persistence and actual singular solutions}\label{sec:persistence}
+We return to the domain, where the coefficients need not have
+any rotational symmetry. First we prove that the resonant spaces
+and the cubic coefficients computed on the normal line remain
+valid up to flat errors. Topological degree then gives a solution
+at every small $h$. A change in the indices of the solutions
+on the two sides of a window will locate a singularity in it.
+
+\subsection{From the local models to the full equation}
+For plane curves take the direct sum of the models $T$ on the
+lower components of $D$. For tori let $\mathcal I$ be the open
+shape interval in \eqref{eq:modulus}. Choose compact intervals
+$\mathcal I_i\Subset\mathcal I$ whose interiors exhaust
+$\mathcal I$. On each $\mathcal I_i$ fix a single model summation
+for the given geometry and jets. Let $\mathcal G_i\subset\mathcal I_i$
+be the full measure set where both Lemmas~\ref{lem:separate}
+and~\ref{lem:interaction} hold eventually for this model. Then
+\[
+       \mathcal G=\mathcal I\setminus
+                 \bigcup_{i\ge1}(\mathcal I_i\setminus \mathcal G_i)
+\]
+has full measure in $\mathcal I$. For $\rho\in \mathcal G$ choose $i$
+with $\rho\in\operatorname{int}\mathcal I_i$ and use its model
+throughout the proof. Thus $\mathcal G$ is fixed before the domain and
+the smooth extensions realizing the jets are chosen. The
+smallness threshold for $h$ may depend on these choices.
+
+\begin{lemma}\label{lem:transfer}
+Take the model cluster in an interval near zero whose endpoints
+have distance at least a fixed power of $h$ from the model
+spectrum. If the rank is bounded, the cluster of $T^\Omega$
+in the same interval has the same rank. With the cutoff and unitary maps
+of Section~\ref{sec:waves}, the orthonormal frames can be chosen
+to agree up to flat errors, and so do the linear matrices.
+If the cluster contains every model level in $[-h^L,h^L]$
+for some fixed $L>0$, the physical reduced energy and the
+model reduced energy with zero residual agree through degree
+four up to flat errors in each Taylor coefficient in these
+frames. In particular their homogeneous quartic terms satisfy
+\[
+   E_4^{\rm model}=\tfrac12\mathcal Q,\qquad
+   E_4^{\rm phys}=\tfrac12\mathcal Q+\fl
+                     \quad\text{coefficientwise},
+\]
+where $\mathcal Q$ is defined in \eqref{eq:quartic}.
+On disjoint components the model contributions add.
+\end{lemma}
+
+\begin{proof}
+We first prove localization in both directions. Let $d_1$ be a
+nonnegative Lipschitz distance to the lower components, equal to
+$|r|$ nearby and bounded below by a positive constant away from
+their tubes. For $T^\Omega$ the potential $b^2 Z$ is bounded
+below by a positive constant outside $|r|\le C h$ about these
+components, by \eqref{eq:composite} and strict positivity of $V_+$.
+For eigenvalues in a sufficiently small fixed interval around
+zero this leaves a positive margin there. Testing the equation
+against the eigenfunction times $e^{2\gamma d_1/h}$ costs
+$\gamma^2 b^2|\nabla d_1|^2$ in the potential. For small fixed
+$\gamma$ this is absorbed outside the indicated central strips,
+and the weight is bounded on them. We obtain a uniform weighted
+$L^2$ and scaled gradient bound. For the models the same test
+uses $e^{\gamma\br z}$, first truncated at an arbitrary height,
+with the form \eqref{eq:formtor} and its extension. The coefficients
+of the gradient of the weight are uniformly bounded, since
+$h|z|=O(hR_h)$ on the support of the correction.
+Both proofs also give bounds with polynomial prefactors for a
+solution of polynomial norm with exponentially localized forcing
+of polynomial size. Apply Cauchy--Schwarz to the weighted source
+term and absorb outside the central strips. Elliptic estimates
+give flat tails with fixed derivatives where $|z|\ge R_h/2$,
+and also off the corresponding physical tubes.
+
+Cutting off inside $|z|<R_h$ and using \eqref{eq:U} therefore
+intertwines the operators on these eigenfunctions with flat
+errors by \eqref{eq:jets}. The maps preserve inner products up to
+flat errors. There are at most polynomially many low levels
+on either side, by \eqref{eq:formbounds} on the models and
+comparison with $-ch^2\Delta-C$ in the physical form, with
+equivalent densities. By the spectral theorem a unit approximate
+eigenfunction gives a level within its residual norm. Applied in
+both directions, this first protects half the given endpoint gaps.
+Projection of the cutoff eigenvectors onto the cluster on the
+other side then changes them by flat errors. Their Gram matrices
+remain invertible, even starting on the physical side with the
+polynomial rank bound. Thus the ranks agree and orthonormalization
+gives the asserted frames. The equations and elliptic estimates
+give flat errors also in every fixed spatial norm.
+
+For the energy comparison suppose now that the cluster contains
+all model levels in $[-h^L,h^L]$. The model inverse on the
+complement applied to a projected product has polynomial norm,
+and the weighted test just proved applies to its source. Cut it off, transfer it
+and project off the physical cluster. Its complementary equation
+then has the corresponding right side up to a flat error, which
+remains flat after the physical inverse by Lemma~\ref{lem:chart}.
+For the physical graph in \eqref{eq:chart} write $X$ for
+the real cluster coordinates and $z_\perp(X)=Qw(X)$ at fixed
+$h$. Denote its degree $i$ Taylor term at $X=0$ by
+$[z_\perp]_i$. The residual $R_b$ is flat, as are
+$[z_\perp]_0,[z_\perp]_1$ by Lemma~\ref{lem:chart}.
+The quadratic part of the complementary equation gives
+\[
+       [z_\perp]_2=-B_Q\big(N_b(EX)^2\big)+\fl
+                      \quad\text{coefficientwise}.
+\]
+Indeed all other terms contain $[z_\perp]_0$ or $[z_\perp]_1$
+times factors of polynomial size. In \eqref{eq:energy} the
+pairing of $T^\Omega EX$ with each complementary term is zero.
+Consequently the quartic is, up to flat errors,
+\[
+    \tfrac12\ip{[z_\perp]_2}{T^\Omega[z_\perp]_2}
+                +\ip{N_b(EX)^2}{[z_\perp]_2}.
+\]
+Transfer of the inverse and the two products gives
+\eqref{eq:quartic}, with a flat error on the physical side.
+The lower coefficients use only the linear matrix and products
+of cluster vectors up to flat errors. The cutoffs on disjoint
+components have disjoint supports.
+\end{proof}
+
+By Lemmas~\ref{lem:waves} and~\ref{lem:separate}, the model
+in $[-h^9,h^9]$ has at most $K=2\#\pi_0(D)$ real coordinates
+on plane curves and at most $K=4$ on one torus. Hence we can
+choose $r_h\in[h^{10},2h^{10}]$ at distance at least $c h^{10}$
+from all absolute model eigenvalues, by dividing the interval
+at the at most $K$ such values. The corresponding physical
+projection $\Pi_h=\one_{[-r_h,r_h]}(T^\Omega)$ has the same
+rank as the model projection by Lemma~\ref{lem:transfer}.
+The exact analytic equation \eqref{eq:chart} has real dimension
+$k_h=\operatorname{rank}\Pi_h\le K$. For $k_h=0$ only the
+complementary equation remains. In all cases the index rule
+\eqref{eq:inertia} uses the actual negative count on the
+complement. For sufficiently large $m_0$, Proposition~\ref{prop:auto}
+puts every member for $D$ in this graph. Conversely, retain
+precisely its roots satisfying \eqref{eq:class} after lifting.
+The multiplier $b^2$ acts on the equation for $w$ and leaves
+the approximation $\app_D$ unchanged.
+
+\subsection{Existence on arbitrarily small amplitude balls}
+Let $\Pi$ project onto a model cluster in $[-h^9,h^9]$.
+For every real unit vector $w_0\in\Ran\Pi$ we have
+$\Pi(N_h w_0^2)=\fl$ in $L^2$. For $m=0$ this follows by
+integration against the two phases of \eqref{eq:wave}.
+For $m>0$ the angular square has degrees $0,\pm2m$.
+When the endpoints of the cluster interval have power gaps,
+the physical projection has the same property by
+Lemma~\ref{lem:transfer}. The quartic can change
+sign, so we use the degree of its gradient. We must choose
+the amplitude radius so that the cubic term dominates both
+the small linear part and the higher order terms.
+
+\begin{proof}[Proof of Theorem~\ref{th:persist}]
+For $D=\varnothing$ use Theorem~\ref{th:away}. Suppose henceforth
+that $D\ne\varnothing$.
+
+\sect{Degree of the cubic}
+Use a model subspace of levels of modulus at most $h^{a_1}$
+for some sufficiently large fixed $a_1>10$. Suppose the
+complementary spectrum has distance at least $h^L$ from zero
+and from the selected levels for some fixed $L$. Include a
+whole pair whenever $n\ge h^{-1/3}$. In the low meridian case we may keep any
+subspace selected by absolute eigenvalue in this range.
+Indeed the square has degrees $0,\pm2m$ and its inverse there
+is unchanged when discarding modes of degree $\pm m$.
+For a plane component
+the field of \eqref{eq:onewave} points strictly outwards on
+the unit circle for small $h$. For the direct sum over the
+selected curves the quartic is bounded below on the unit sphere
+since there are finitely many curves. The same positivity holds
+for a low meridian cluster by Lemma~\ref{lem:low}, and for
+$m=0$ on a torus by \eqref{eq:onewave}. Hence the gradient of
+$\mathcal Q/2$ has degree one in these cases.
+
+For the high pair on a torus with $m>0$, in the coordinates of
+\eqref{eq:twowaves} with metric $2(|du|^2+|dv|^2)$ the cubic at
+$H_{nm}$ is, up to flat coefficients,
+\begin{equation}\label{eq:field}
+  \mathcal C(u,v)=
+   \big(u(B|u|^2+C|v|^2),\ v(B|v|^2+C|u|^2)\big).
+\end{equation}
+On $|u|^2+|v|^2=1$, with $p_1=|uv|^2$, its squared norm
+in the ordinary coordinate norm is
+\[
+             B^2(1-4p_1)+(B+C)^2 p_1\ge c h^{16}
+\]
+by \eqref{eq:noncancel}. Its degree is one. Indeed vary $C$
+to zero along a path in $\C$ avoiding $-B$, viewing the maps
+as real fields in four dimensions. A nonzero zero would have
+both coordinates nonzero since $B>0$, and adding the equations
+after division by those coordinates would require $C=-B$.
+At $C=0$ the field points outwards.
+
+The same degree and a lower bound $c h^8$ in norm hold at our
+parameter $h$. Indeed $|\bar\lambda_{nm}(h,\rho)|\le h^{a_1}$
+and $\dd_{\log h}\bar\lambda_{nm}=2a_*+o(1)$ near the center
+by \eqref{eq:logder}. Hence $|\log(h/H_{nm})|=O(h^{a_1})$.
+Along this short segment the
+other azimuthal degrees stay at distance at least $c h^8$
+from zero by Lemma~\ref{lem:separate} and the speed bound,
+and other meridian indices have gap at least $ch^2n$.
+The derivatives of the cubic coefficients have a polynomial
+bound depending only on these gaps and the model estimates.
+Choose $a_1$ large enough that their changes are $o(h^8)$.
+Lemma~\ref{lem:transfer} preserves the bound and degree.
+This argument allows $n$ within a fixed factor of $h^{-1/3}$
+by the uniform version of Lemma~\ref{lem:waves}.
+
+\sect{Choice of radii}
+Fix a desired accuracy $h^J$ for $\|w\|_\infty$.
+Let $K$ be the bound on the number of real coordinates given
+after Lemma~\ref{lem:transfer}. Choose $K+1$ successive open
+bands of absolute model eigenvalues
+$(h^{a_{i+1}},h^{a_i})$, starting with this $a_1$.
+We describe the recursive choice of the exponents.
+At least one band will be empty. In that case take all levels
+of modulus at most $h^{a_{i+1}}$, projecting on the physical side
+at $h^{a_i}/2$. A flat splitting cannot straddle this empty band.
+The complementary gap is at least $h^{a_i}/2$ for small $h$,
+while the physical linear matrix has norm at most
+$h^{a_{i+1}}+\fl$. If there is no selected level, the
+complementary contraction alone gives a flat correction.
+
+For a nonempty selection Taylor expansion of \eqref{eq:chart}
+in real coordinates $X$ gives a remainder bounded by
+$C_i h^{-D_i}|X|^4$ after the cubic term, for
+$|X|\le h^{T_i}$ with $T_i$ sufficiently large.
+The constant and quadratic terms are flat and the linear
+coefficient is the physical linear matrix up to a flat error.
+The exponents for the graph, its lift and the remainder
+can be fixed using $a_i$ alone,
+by Lemmas~\ref{lem:chart} and~\ref{lem:transfer}. Thus, given
+$a_i$, choose $b_i$ large enough that $|X|\le h^{b_i}$ is in
+the graph with $\|w\|_\infty\le h^J$ and
+$h^{4b_i-D_i}=o(h^{8+3b_i})$. Next take $a_{i+1}>2b_i+9$,
+increasing it if necessary to exceed $a_i$.
+These choices can be made before deciding which band is empty.
+On the sphere $|X|=h^{b_i}$ of the selected band all errors
+and all lower terms are $o(h^{8+3b_i})$. The cubic therefore
+has the same degree as the exact field there. Nonzero Brouwer
+degree yields a zero in the ball.
+
+For each integer $J$ this works at every sufficiently small
+$h$, with a threshold depending on $J$. Choose decreasing
+thresholds tending to zero and use the $J$th construction
+between consecutive thresholds. This gives a single selection
+with $\|w\|_\infty=\fl$. Elliptic estimates in \eqref{eq:error}
+give flatness in each fixed spatial norm. Propositions~\ref{prop:auto}
+and~\ref{prop:spectrum} now give class membership and
+\eqref{eq:mainindex}. On the torus $d\sigma=a^2\,dx\,d\varphi/\rho$
+and $\alpha=a_*/a^2$, so $\int_\Sigma\alpha\dif\sigma=4\pi^2a_*/\rho$.
+\end{proof}
+
+The bound on each resonant space is local to one component.
+Consequently the components can also resonate at the same parameter.
+
+\begin{corollary}\label{cor:union}
+In dimension three the persistence and index assertions of
+Theorem~\ref{th:persist} hold when the components of $\Sigma$
+are finitely many disjoint tori satisfying its hypotheses
+individually. For each torus one takes a shape in the full
+measure set for its own family. No separation between spectra
+of different components is required.
+\end{corollary}
+
+\begin{proof}
+Take the direct sum of their models with $K$ four times the
+number of lower tori. The cubic field on a selected space is
+the direct sum of the component fields by Lemma~\ref{lem:transfer}.
+It has degree one by the product rule and norm at least $c h^8$
+on the unit sphere, since some component has norm bounded below.
+The same band and radius choices in the proof of
+Theorem~\ref{th:persist} therefore apply.
+\end{proof}
+
+\subsection{Invariant solutions in higher dimensions}
+The mechanism of Theorem~\ref{th:persist} also gives examples in
+every dimension of Theorem~\ref{th:main}. Rotating a lower-dimensional
+domain adds many directions to the full linearization. Only
+the invariant directions are needed for this existence argument.
+
+\begin{corollary}\label{cor:lift}
+Let $k=2$ or $3$, $j\ge1$, $N=k+j$, and let
+$\omega\Subset\R^{k-1}\times(0,\infty)$ be a smooth bounded
+connected domain. Set
+\[
+  \pi(x',\xi)=(x',|\xi|),\quad \xi\in\R^{j+1},\qquad
+  \Omega=\pi^{-1}\omega,\qquad (p,q)=(\bar p,\bar q)\circ\pi .
+\]
+Write $\tau$ for the last coordinate of the quotient. Assume
+\eqref{eq:geometry} on $\omega$ with $\bar q$.
+For $k=2$ there is no further restriction. For $k=3$ take the
+tori of Theorem~\ref{th:persist} in the half-space $\tau>0$
+with the $\tau$-axis as axis of revolution, replacing $\Delta p$
+in the jet hypotheses by
+\[
+            \Delta_j\bar p=\Delta\bar p+(j/\tau)\dd_\tau\bar p .
+\]
+For each fixed $j$, family and prescribed jets, the assertion
+in this case holds for almost every shape parameter and all
+such extensions. Every choice of $D$ then occurs at every
+sufficiently small $h$ with an $O(j+1)$-invariant solution
+satisfying $u-\app_D=\fl$ in each fixed spatial norm.
+For $D\ne\varnothing$ its full Morse index satisfies
+\eqref{eq:mainindex} on the lifted surface, with $d=N-1$.
+\end{corollary}
+
+\begin{proof}
+The orbits are connected spheres, so components of the zero
+set correspond bijectively. Distance in a tube of the lifted
+surface equals the quotient distance, by minimizing first
+over the direction of $\xi$. Invariant functions satisfy the
+Neumann condition precisely when their quotient functions do.
+The Laplacian on them is $\Delta_j$, symmetric for the measure
+$\tau^j\,dx'\,d\tau$. Use the invariant approximation of
+Proposition~\ref{prop:reference}, obtained with invariant cutoffs.
+Its inner recursion is \eqref{eq:inner} on the quotient with
+density $\tau^j$. The coefficient $H_r$ acquires
+$\dd_r\log\tau^j$, the tangential Laplacian uses the induced
+density, and $\Delta_j\bar p$ replaces $\Delta p$. In particular
+the additional curvature term in \eqref{eq:first} is odd in $s$.
+
+Here are the changes in the paired-mode proof. Use dimension
+$k$ in the quotient, and replace $U$ in
+\eqref{eq:U}--\eqref{eq:formtor} by $\tau^{j/2}U$.
+This follows by the same change of measure, and replaces $N_h$
+by $\tau^{-j/2}N_h$ before extension. The extra derivatives
+of $\log U$ are $O(h)$ in $z$ and bounded at fixed $r$ in $x$.
+The normal square still contributes only $O(h^2)$ after
+integration by parts on $I f$, and the extra tangential
+expectation is real. Thus \eqref{eq:formbounds} and the projected
+transport equation are unchanged with the new $\beta_0$, still
+zero on tori. The weight is independent of azimuth, so
+\eqref{eq:Tm} holds exactly for the model. All bounds with shape
+derivatives hold on compact parameter intervals since $\tau$
+is then bounded away from zero on the family. We form the
+full measure set by removing the countable union of the
+exceptional sets on compact intervals for these weighted
+models, with $j$ and the jets fixed. In the interaction
+estimates the leading multiplier $N_0$ acquires the positive
+factor $\tau(y,0)^{-j/2}$. Both $\int N_0^2\,d\bar x$ and
+$q_0\int N_0\,d\bar x$ in Lemma~\ref{lem:interaction} remain
+strictly positive. Hence the signs and the degree estimates persist.
+The weighted tests and elliptic estimates in
+Lemmas~\ref{lem:chart} and~\ref{lem:transfer} apply on the quotient
+since the density is smooth and bounded above and below there.
+The proof of Theorem~\ref{th:persist} gives a flat correction
+in the invariant space. Its lift solves the original equation,
+so Propositions~\ref{prop:auto} and~\ref{prop:spectrum} apply
+in dimension $N$ without any restriction on the eigenfunctions.
+\end{proof}
+
+\subsection{Counting parameters with a singular lower solution}
+For Theorem~\ref{th:many}, Lemma~\ref{lem:ends} and their
+proofs take a single plane curve or one torus as in
+Theorem~\ref{th:persist} and $D=\Sigma$. By comparing the ends
+of a window we will locate a singular lower solution, possibly
+at a parameter different from the zero of the model average.
+
+Fix a closed ball $K\Subset\Omega\setminus\Sigma$ of positive radius.
+By generic perturbations we mean a residual set of $g$ in
+\begin{equation}\label{eq:generic}
+ \{g\in C^\infty(\overline\Omega):\operatorname{supp}g\subset K,\
+                         \|g\|_\infty<\tfrac12\min_K|q|\}
+\end{equation}
+in the smooth topology, replacing $q$ by $q+g$. This open subset
+of a closed Fr\'echet subspace is a Baire space.
+For an individual choice of data, thresholds for the class bound
+and for smallness of $h$ may depend on those data.
+
+\begin{theorem}\label{th:many}
+For sufficiently large fixed $(1-\theta)M$, then $B$ sufficiently
+large, let $S(H)$ be the number of distinct $h\in[H,2H]$ at which
+some lower member of \eqref{eq:class} has a nonzero Neumann kernel.
+Set $S(H)=+\infty$ if this set is infinite. Then
+\begin{equation}\label{eq:many}
+ \begin{aligned}
+ \liminf_{H\downarrow0} H S(H)
+    &\ge \frac{1}{4\pi}\int_\Sigma\sqrt{\alpha}\dif\sigma
+                                            &&\text{on a curve},\\
+ \liminf_{H\downarrow0} H^2 S(H)
+    &\ge \frac{3\pi a_*}{16\rho}            &&\text{on a torus}.
+ \end{aligned}
+\end{equation}
+For generic perturbations \eqref{eq:generic} these singularities
+are ordinary folds at distinct parameters, and on a torus the
+right side improves to $5\pi a_*/(8\rho)$.
+\end{theorem}
+
+We detect singular solutions by comparing the indices at the
+ends of a window. For a curve take the unique small zero
+$H_n$ of $\bar\lambda_{n0}(h,\rho)$ for $n$ large.
+Lemma~\ref{lem:waves} gives existence, uniqueness and
+$H_n\sim\sqrt{a_*}/(\rho n)$. On a torus take the center
+$H_{nm}$ defined by $\bar\lambda_{nm}(H_{nm},\rho)=0$ with
+$n\ge H_{nm}^{-1/3}$ and $m>0$. Write $H_0$ for the respective
+center and $t=\log(h/H_0)$. The index correction is the index
+minus the constant negative count off the two- or four-dimensional
+cluster.
+
+\begin{lemma}\label{lem:ends}
+Take $m_0$ sufficiently large, then the class bound sufficiently
+large and then $P_*$ sufficiently large. In every sufficiently
+small window $|t|\le H_0^{P_*}$ the entire lower class lies in
+one reduced graph, with no roots on the boundary of its amplitude
+ball and every root satisfying the class bounds strictly.
+For $H_0^{P_*}/2\le |t|\le H_0^{P_*}$ there is a regular central
+root. Its index correction is the full cluster dimension for
+$t<0$, and zero for $t>0$.
+
+On these endpoint slices the other roots on a curve occur
+only for $t<0$ and are the critical points of a smooth function on a circle. On the torus
+the other roots are the critical points of smooth functions
+on the following disjoint sets. Use the coefficients $B,C$ of
+\eqref{eq:coeff} at $H_0$.
+\begin{itemize}
+\item Two circles occur for $t<0$. On either, add
+$2\one_{\{C<B\}}$ to the critical point index to obtain
+the index correction.
+\item One two-dimensional torus occurs for $t(B+C)<0$.
+Add the number of negative entries of $(B+C,B-C)$ to the
+critical point index.
+\end{itemize}
+In each case the nullity is that of the critical point.
+On the curve the index correction for a noncentral root is
+just the critical point index.
+\end{lemma}
+
+\begin{proof}
+On $|t|\le H_0^{10}$ the cluster is separated from the
+remaining spectrum by at least $c H_0^8$ by
+Lemmas~\ref{lem:waves} and~\ref{lem:separate}. Use a smooth
+physical frame obtained by projecting the transferred model
+waves and normalizing. With $m=0$ on a curve put
+$\bar\lambda(t)=\bar\lambda_{nm}(H_0e^t,\rho)$.
+By definition $\bar\lambda(0)=0$, and by Lemma~\ref{lem:waves}
+we have $\bar\lambda'(t)=2a_*+o(1)$ on this window. The
+physical linear matrix is $\bar\lambda(t)$ times the identity
+up to a flat error by the flat splitting and Lemma~\ref{lem:transfer}.
+The gap gives polynomial bounds on all fixed derivatives
+of the frame and the reduced energy.
+Write $\mathbf u=u\in\C$ on the curve and $\mathbf u=(u,v)\in\C^2$
+on the torus, as in \eqref{eq:twowaves} for the latter.
+In these coordinates the reduced field is
+\begin{equation}\label{eq:endfield}
+      \bar\lambda(t) \mathbf u+\mathcal C(\mathbf u)+
+ O(H_0^{-D_*})(|\mathbf u|^4+|t||\mathbf u|^3)+O(H_0^\infty)
+\end{equation}
+for a fixed $D_*>0$, with the corresponding differentiated estimates
+in $\mathbf u$ through order two. On the torus use \eqref{eq:field}
+at $H_0$. On a curve use $\mathcal C(u)=B_0 |u|^2u$ with
+$B_0=B_*+o(1)>0$ the actual coefficient of $|u|^4$ in
+$\mathcal Q$ at the center. All other quartic coefficients
+are flat by the phase integrations in \eqref{eq:onewave}.
+It is important here to keep the actual coefficient, since its
+$o(1)$ error need not be flat.
+
+The cubic has modulus at least $c H_0^8 |\mathbf u|^3$. Fix $T$ large
+enough for the graph on $|\mathbf u|\le H_0^T$ and to absorb the order
+four remainder. Take $m_0$ sufficiently large that all class
+members are inside by \eqref{eq:auto} and the polynomial frame
+bounds. For $P_*$ sufficiently large every zero in the ball has
+\begin{equation}\label{eq:rootscubic}
+            |\mathbf u|\le C H_0^{P_*/2-4}+O(H_0^\infty)
+\end{equation}
+by \eqref{eq:endfield}, separating off the case when the flat
+term dominates the cubic. This bound puts the lifts inside
+the class with slack by Proposition~\ref{prop:auto}, for a
+sufficiently large class bound. There are no zeros on the
+amplitude boundary.
+
+At the specified endpoint slices substitute
+$\mathbf u=|\bar\lambda|^{1/2}\xi$ and divide by $|\bar\lambda|^{3/2}$.
+On $|\xi|\le C_0H_0^{-4}$, with $C_0$ sufficiently large to
+contain the scaled roots, we obtain a gradient differing from
+\begin{equation}\label{eq:limitfield}
+                        \sigma \xi+\mathcal C(\xi),
+                   \qquad \sigma=\sgn t ,
+\end{equation}
+in $C^2$ by $O(H_0^K)$ for any needed fixed $K$ by increasing
+$P_*$. This follows from \eqref{eq:endfield} since
+$|\bar\lambda|\asymp H_0^{P_*}$. The nondegenerate zero at the origin
+continues with the central index stated in the lemma.
+For the curve the other zeros of \eqref{eq:limitfield} form
+the circle $|\xi|^2=1/B_0$ for $\sigma=-1$, with radial eigenvalue
+two. On the torus the nonzero zeros are
+\[
+ \begin{array}{ll}
+ |\xi_1|^2=1/B,\ \xi_2=0\quad\text{or the reverse}
+                         &(\sigma=-1),\\
+ |\xi_1|^2=|\xi_2|^2=-\sigma/(B+C)
+                         &(\sigma(B+C)<0).
+ \end{array}
+\]
+Indeed division by the nonzero coordinates gives a linear
+system in the squared moduli, invertible by \eqref{eq:noncancel}.
+The three normal eigenvalues on either circle are
+$2,C/B-1,C/B-1$. On the torus the radial eigenvalues are
+$2|\xi_1|^2(B+C)$ and $2|\xi_1|^2(B-C)$.
+
+We justify uniformity of this description under the perturbation
+in \eqref{eq:endfield}. The radii, nonzero eigenvalues and their
+reciprocals have polynomial bounds by \eqref{eq:noncancel} and
+the inverse gaps in \eqref{eq:coeff}. The submanifolds are
+products of circles and points. On disjoint normal neighborhoods
+of radius $H_0^a$, $a$ sufficiently large, the variation of the
+normal derivative is below half its least singular value by
+the polynomial bounds. Taking $K$ large, the implicit equations
+in normal directions give unique graphs over these submanifolds
+by contraction with the inverse normal derivative at their centers.
+All zeros are in these neighborhoods. In fact, mark as nonzero
+the coordinates of modulus at least $H_0^b$ for $b$ large after
+$a$. On division by those coordinates the linear system for the
+marked squared moduli has errors bounded by
+$O(H_0^{K-b}+H_0^{-C_1+2b})$ with $C_1$ a fixed bound for the
+coefficient growth. Its inverse costs a fixed power, and every
+nonzero squared modulus of its unperturbed solution is separated
+from zero by a power. Thus inadmissible signs are excluded and
+the magnitudes are within $o(H_0^a)$ of those listed, for $b$
+and then $K$ large. If no coordinate is marked the zero is in
+the central neighborhood.
+
+Restrict the rescaled energy to each graph. Its critical points
+are precisely the remaining zeros since the normal derivatives
+vanish and the tangent projections are invertible. The normal
+Hessian keeps its signs. At a critical point completion of the
+square in these coordinates gives the asserted index corrections
+and nullities.
+\end{proof}
+
+In particular the phase circles in the lemma need not consist
+entirely of solutions. With a nonsymmetric extension, a nonconstant
+restricted energy can select only some phases. Every listed
+compact phase space contributes at least two critical points
+by its extrema, counting infinitely many if the function is
+constant. On the two-torus a Morse function has at least four,
+since the alternating sum of the critical counts equals zero.
+
+\subsection{Generic folds under perturbations away from the layer}
+To turn a change in the number of solutions into a lower bound
+on the number of fold parameters, one has to control both
+degeneracy and coincidence of the parameter values.
+Agostiniani, Rossi and Savar\'e
+\cite[Theorem~3.2 and Example~3.8]{ARR} study generic
+transversality of Fredholm equations, using additive and
+multiplicative perturbations in their elliptic example.
+For the next lemma we return to \eqref{eq:pde}--\eqref{eq:geometry}
+in arbitrary dimension $N\ge2$. We allow all solutions, with no
+class or sign restriction. Fix any closed ball $K$ of positive
+radius in $\Omega\setminus\Sigma$. Varying $q$ by \eqref{eq:generic}
+in this ball suffices for both conclusions.
+
+\begin{lemma}\label{lem:generic}
+Under \eqref{eq:geometry} in any dimension $N\ge2$,
+for generic perturbations \eqref{eq:generic} each singular solution of \eqref{eq:pde} at $h>0$ has a simple
+kernel and is an ordinary fold in $h$. No two such solutions
+occur at the same parameter. There are finitely many folds
+on each compact positive parameter interval in each bounded
+sup range.
+\end{lemma}
+
+\begin{proof}
+We verify surjectivity for an augmented system, determine
+the local curve at each singularity and separate its parameter
+from those of other folds.
+
+\sect{The augmented system}
+Write $\lambda=h^3$, suppress the perturbation in $q$, and
+append $\mathcal L_u\psi=0$, $\|\psi\|_2^2=1$ to
+\eqref{eq:pde}. Use Neumann $W^{2,r}$ for $u,\psi$ and $L^r$
+for the equation spaces, $r>N$. The derivative in
+$(\lambda,u,\psi)$ is Fredholm of index zero by the two diagonal
+elliptic operators, the scalar variable and scalar constraint.
+With an additional direction $a$ of data supported inside $K$,
+the full derivative on $(t,v,w,a)$ is
+\[
+   \left(\mathcal L_u v-t\Delta u-2qa,\
+         \mathcal L_u w+2\psi v-t\Delta\psi,\
+                            2\int_\Omega\psi w\right).
+\]
+An annihilator $(f,g,b)$ is smooth by the adjoint Neumann
+equations and bootstrap. Testing the data directions and the
+two function variables gives
+\[
+    f|_{\mathring K}=0,\qquad
+     \mathcal L_u f+2\psi g=0,\qquad \mathcal L_u g+2b\psi=0 .
+\]
+The nonzero set of $\psi$ is dense by Lemma~\ref{lem:continue}.
+Thus $g=0$ in $\mathring K$, and $b=0$ by the last equation.
+Interior continuation gives $g=0$ and then $f=0$ throughout.
+The finite-dimensional cokernel can therefore be spanned by
+finitely many smooth data directions at each root, proving
+surjectivity with those directions.
+
+\sect{Smooth generic data}
+Restrict to $1/j\le\lambda\le j$, $\|u\|_\infty\le j$.
+The normalized roots are compact in the indicated spaces for
+fixed smooth data and along converging smooth data sequences.
+Indeed Neumann estimates first bound $u$ from its sup norm,
+then $\psi$ starting with its $L^2$ normalization, and bootstrap
+gives higher bounds. By Lemma~\ref{lem:sard} an open dense set of
+perturbations therefore gives surjectivity in the original
+three unknowns at all restricted roots. Since the index is
+zero this derivative is invertible.
+
+Invertibility implies a one-dimensional kernel of $\mathcal L_u$,
+since a second nullvector orthogonal to $\psi$ would give a
+kernel in the $w$ slot. Also $\int\psi(-\Delta u)\ne0$ by
+surjectivity in the first equation. If $\int\psi^3=0$ one could
+take $t=0$, $v=\psi$ and solve $\mathcal L_u w=-2\psi^2$ with
+$w\perp\psi$, again contradicting invertibility. The solution
+curve of the original equation can be parametrized with
+$u'(0)=\psi$, $\lambda'(0)=0$. Differentiating twice gives
+\begin{equation}\label{eq:foldspeed}
+    \lambda''(0)=-2\frac{\int\psi^3}{\int\psi(-\Delta u)},\qquad
+           \lambda_{\rm small}'(0)=2\int\psi^3 ,
+\end{equation}
+where $\lambda_{\rm small}$ is the simple eigenvalue of
+$\mathcal L_u$ through zero on this curve. This is an ordinary
+fold, also in $h$. The two roots on its regular side have
+adjacent indices.
+
+The restricted augmented roots are isolated and hence finite.
+Their continuations under data changes have parameter differential
+\[
+                 d\lambda_i[a]=
+        2\int q\psi_i a\Big/\int\psi_i(-\Delta u_i).
+\]
+Coincident folds with distinct solutions have distinct differentials.
+Otherwise their nullvectors are proportional in $\mathring K$,
+so subtraction in the eigenvalue equations gives equality of the
+solutions there. Their difference solves a homogeneous linear
+equation with smooth potential, so Lemma~\ref{lem:continue} gives
+equality everywhere. A direction outside finitely many hyperplanes
+therefore separates all coincidences, ignoring the two signs of
+a single nullvector. Local uniqueness and compactness exclude
+new restricted coincidences and give openness. Intersect these
+open dense conditions over $j$ to prove the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:many}]
+Return to the single curve or torus with $D=\Sigma$.
+Consider one window of Lemma~\ref{lem:ends}. On its negative
+end the central root has index correction two or four. On the
+positive end no root has this correction. In fact for a torus
+with a phase torus at the positive end, $B+C<0$ and $B-C>0$,
+so the maximum correction is three. If all roots were regular,
+each would continue across the window with constant index.
+This follows from the implicit function theorem and compactness
+in the closed coordinate ball, with no boundary roots.
+The contradiction gives a singular lower solution.
+
+Under \eqref{eq:generic} with the conclusion of
+Lemma~\ref{lem:generic}, take regular slices in the two endpoint
+ranges. The class solutions are in a bounded sup range.
+Only finitely many folds occur between these slices, and each
+changes the count by two in adjacent indices by \eqref{eq:foldspeed}.
+On a torus with $B+C>0$, at the negative slice there are at
+least nine roots, from the central root, two circles and the
+phase torus, since regularity implies Morse critical points.
+The positive slice has just one. This requires at least four
+folds. If $B+C<0$, on the negative slice there is a correction
+four and no correction zero, since $C<B$. On the positive slice
+there is a correction zero and no correction four. These two
+counts cannot change at the same ordinary fold, since zero
+and four are not adjacent. Thus at least two folds are needed. On the curve there is
+at least one fold.
+
+In Figure~\ref{fig:sectors} let $\omega$ be the polar angle
+of $(H\rho n,Hm)$ from the horizontal axis. At a center,
+\[
+       s=\frac{H_{nm}^2\rho^2n^2}{a_*}
+           =\cos^2\omega+O(H_{nm}^2)
+\]
+by \eqref{eq:levels}. The tuples give componentwise lower
+bounds on regular endpoint slices, in increasing order of index
+correction. In the outer sectors, $C>B$ eventually on compact
+subsectors by \eqref{eq:crosscoeff} and the bound $3B_*/L_0$.
+At the negative slice each circle contributes a minimum of
+correction zero and a maximum of correction one. The phase
+torus contributes at least one, two and one critical points
+of corrections one, two and three, respectively.
+
+For the lower row, $C<-B$. Let $\mathbf e_i$ be the unit
+count vector for correction $i$, $0\le i\le4$. At the negative slice the center and two circles
+give at least $\mathbf e_4+2(\mathbf e_2+\mathbf e_3)$. At the positive slice the center
+and the phase torus give at least $\mathbf e_0+\mathbf e_1+2\mathbf e_2+\mathbf e_3$.
+The exclusions used to count folds follow from the normal
+indices in Lemma~\ref{lem:ends}. A zero lower bound by itself
+would allow additional roots.
+
+\input{figures/sectors}
+
+It remains to count disjoint windows. The distinct meridian
+indices have gaps of order at least $h^2 n$ near these centers.
+For the tori different azimuthal indices cannot overlap by
+Lemma~\ref{lem:separate} and the bounded speed, taking $P_*>10$.
+On the curve, $H_n\sim\sqrt{a_*}/(\rho n)$ gives at least
+$(\sqrt{a_*}/(2\rho)-o(1))H^{-1}$ windows contained in
+$[H,2H]$. This is the first bound by \eqref{eq:curvex}.
+
+On the torus, in variables $(H\rho n,Hm)$ the limiting region
+is the positive quadrant of the annulus with squared radii
+$a_*/4,a_*$. Every compact subset of its interior contributes
+all its lattice points eventually by \eqref{eq:center}, with
+$n\ge H_{nm}^{-1/3}$. For each closed rectangle in this interior the number of such
+points times the cell area $\rho H^2$ tends to the rectangle's
+area. Approximation from within by finite unions of disjoint
+rectangles gives the quadrant area $3\pi a_*/16$, proving the
+second bound.
+For generic data the subsectors with $\omega$ outside
+$[\pi/6,\pi/3]$ have $B+C>0$ on compact subsets eventually,
+and the open intermediate sector has $B+C<0$ in the same
+sense by Lemma~\ref{lem:interaction}. Their limiting area
+fractions are $2/3$ and $1/3$. Approximating from within and
+multiplying the area bound by $4(2/3)+2(1/3)$ proves the
+generic estimate.
+\end{proof}

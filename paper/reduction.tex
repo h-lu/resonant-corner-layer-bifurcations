@@ -1,0 +1,250 @@
+\section{The exact finite-dimensional equation}\label{sec:reduction}
+The estimate \eqref{eq:measure} gives a useful existence set.
+At its omitted parameters we keep the near-zero modes as unknowns.
+The complement can contain many negative directions, which must
+be included in the index of a lifted solution.
+
+\subsection{Solving when the gap suffices}
+We first record an inverse estimate. Let $\Pi$ be the projection
+onto any collection of eigenspaces of $P$ in a bounded energy
+interval, allowing $\Pi=0$, and set $Q=1-\Pi$. If the spectrum on
+$\Ran Q$ is separated from zero by $0<\gamma\le1$, then
+\begin{equation}\label{eq:inverse}
+ \|\Pi\|_{2\to\infty}\le C h^{-N/2},\qquad
+ B_Q=(P|_{\Ran Q})^{-1}Q,\qquad
+ \|B_Q\|_{\infty\to\infty}\le C h^{-N/2}\gamma^{-1}.
+\end{equation}
+Indeed the Neumann heat operator at time $s\le1$ has
+$L^2\to L^\infty$ norm at most $C s^{-N/4}$.
+To recall the estimate, extension in smooth boundary charts and
+Fourier splitting at radius $R$ give
+$\|v\|_2^2\le C R^N\|v\|_1^2+C R^{-2}\|v\|_{H^1}^2$.
+Optimizing yields
+$\|v\|_2^{2+4/N}\le C\|v\|_1^{4/N}\|v\|_{H^1}^2$.
+For $v=e^{s(\Delta-1)}v_0$, use $L^1$ contraction and integrate
+$(\|v\|_2^2)'=-2\|v\|_{H^1}^2$, then apply duality.
+Since $Z\ge-C$, parabolic comparison bounds $|e^{-sP}f|$ by
+$e^{Cs}e^{s h^2\Delta}|f|$. Factoring $e^{-P}$ out of $\Pi$
+gives its estimate. For $w=B_Q f$ use
+\[
+     w=e^{-P}w+\int_0^1 e^{-sP}Q f\dif s .
+\]
+The first term uses $\|w\|_2\le\gamma^{-1}\|f\|_2$ and the second
+uses $Q f=f-\Pi f$. This proves \eqref{eq:inverse}.
+
+\begin{theorem}\label{th:away}
+For each small $h$ the upper choice gives the unique semistable
+solution of \eqref{eq:pde}, and it is strictly stable.
+On one open set of $h$ whose complement in $(0,H)$ has length
+$O(H^K)$ for every $K>0$, all choices of $D$ give nondegenerate
+solutions with $u-\app_D=\fl$ in every fixed spatial norm.
+For $d<L<m_0$, $m_0=(1-\theta)M$, and sufficiently large $B$,
+the simultaneous inequalities $g_D(h)>h^L$ for all nonempty $D$
+give exactly $2^{\#\pi_0(\Sigma)}$ members of \eqref{eq:class},
+one for each choice. These inequalities exclude length
+$O(H^{1+L-d})$ in $(0,H)$.
+\end{theorem}
+
+\begin{proof}
+Let $r(h)=e^{-1/h}+\sum_D\|R_D\|_\infty$ and
+$\tau(h)=\exp[-\sqrt{\log(1/h)\log(1/r(h))}]$ for small $h$.
+Both are flat, and $r=o(h^a\tau^b)$ for all fixed $a,b>0$.
+For $g_D>\tau$ use \eqref{eq:inverse} with $\Pi=0$ in
+$w=-P^{-1}(R+w^2)$. The sup ball of radius
+$2Ch^{-N/2}r/\tau$ is invariant with contraction ratio tending to
+zero. The resulting $2\|w\|_\infty=o(\tau)$ gives invertibility,
+and elliptic regularity gives flatness in all fixed norms.
+The implicit function theorem gives smooth local dependence.
+The upper choice has a uniform positive gap.
+For any other solution $u$, its difference from the upper
+solution $U$ satisfies
+\[
+                 \mathcal L_U(U-u)=(U-u)^2 .
+\]
+Testing with the negative part and then applying the strong
+maximum principle gives $U-u>0$. Hence
+$\mathcal L_u(U-u)=-(U-u)^2$ gives a negative direction.
+This proves uniqueness of the semistable solution.
+
+Sum \eqref{eq:measure} on dyadic intervals with the supremum of
+$\tau$ there, then sum over $D$. The resulting common good set
+is open with the stated complement. The same argument with
+$h^L$ gives the power estimate. For this test any two class
+members with the same choice satisfy
+\[
+       (P+w_1+w_2)(w_1-w_2)=0,\qquad
+             \|w_1+w_2\|_\infty\le C h^{m_0}
+\]
+by Proposition~\ref{prop:auto}. The gap exceeds this bound.
+For the upper choice use the uniform gap in the same argument.
+The constructed solutions belong by the converse in that proposition.
+\end{proof}
+
+In subcritical dimensions there is a useful check on the scope
+of this count. The full problem has a second solution of bounded
+index even when every lower choice in \eqref{eq:class} is absent.
+
+\begin{corollary}\label{cor:outside}
+For $2\le N\le5$ and every sufficiently small $h$ there is a
+solution of index one. It lies outside any fixed class
+\eqref{eq:class} for all sufficiently small $h$.
+\end{corollary}
+
+\begin{proof}
+At fixed $h$ the form of $\mathcal L_U$ controls $H^1$.
+Minimize it subject to $\int_\Omega |z|^3=1$.
+Compactness of $H^1\hookrightarrow L^3$ gives a nonnegative
+minimizer. Scaling by its positive multiplier gives
+$\mathcal L_U z=z^2$ with zero normal derivative. Elliptic
+bootstrap gives smoothness. Indeed, from $z\in L^p$ one obtains
+$W^{2,p/2}$, gaining integrability for $p>N/2$ until boundedness,
+starting with a Sobolev exponent above $N/2$.
+Then $u=U-z$ solves \eqref{eq:pde}.
+The constrained second variation gives $\mathcal L_U-2z\ge0$
+on $\int z^2 v=0$, while its value on $z$ is $-\int z^3<0$.
+Thus the index is one. By Propositions~\ref{prop:auto} and
+\ref{prop:spectrum} every nonempty $D$ in the class has index
+tending uniformly to infinity, and the upper choice has index zero.
+\end{proof}
+
+\subsection{All parameters and bounded clusters}
+We now give an exact test throughout the excluded set as well.
+We use a global Lipschitz modification only to define the
+complementary solution for arbitrary coordinates.
+
+\begin{theorem}\label{th:reduce}
+Fix $0<L<m_0$, $D\ne\varnothing$ and small $h$.
+Take $\Pi=\one_{[-h^L,h^L]}(P)$ and let $f$ be the square
+on $[-h^L/4,h^L/4]$ extended by its two tangent lines.
+For $x\in\Ran\Pi$ define $w$ and $G$ by
+\begin{equation}\label{eq:globalgraph}
+      w=x-B_Q(R+f(w)),\qquad
+      G(x)=P x+\Pi(R+f(w)).
+\end{equation}
+Keep precisely the zeros of $G$ with $\|w\|_\infty<h^L/4$
+and $\app+h w$ satisfying \eqref{eq:class}.
+They give all members for $D$, bijectively.
+Near each retained zero $G$ is analytic and
+\begin{equation}\label{eq:inertia}
+ \ind(u)=\#\{\la_i(P)<-h^L\}+\ind G'(x),
+           \qquad \nul(u)=\dim\ker G'(x).
+\end{equation}
+Here $\ind$ of a real symmetric matrix counts its strictly
+negative eigenvalues. An invertible derivative gives a locally
+unique branch of PDE solutions in the parameter.
+\end{theorem}
+
+\begin{proof}
+Since $\|f'\|_\infty\le h^L/2$, the first equation of
+\eqref{eq:globalgraph} is an $L^2$ contraction of ratio at most
+$1/2$. Elliptic bootstrap for the Lipschitz nonlinearity gives
+a continuous representative. At the retained points $f(w)=w^2$.
+The two equations then coincide with the projections of
+\eqref{eq:error}. The strict cutoff is automatic for members
+by \eqref{eq:auto}. The complement of the linearization
+$P+2w$ compressed to $\Ran Q$ stays invertible, with unchanged
+index, along $P+2s w$, $0\le s\le1$, by the $L^2$ gap.
+The same inverse acts between the corresponding Neumann $W^{2,p}$
+and $L^p$ spaces for $p>N$ by regularity. The analytic implicit
+function theorem there applies with the original square in
+a neighborhood of the retained point. By uniqueness this local
+graph agrees with \eqref{eq:globalgraph}.
+
+Write $L_w=P+2w$ and $L_{w,Q}=QL_w|_{\Ran Q}$.
+Differentiation gives
+\[
+ G'=\Pi L_w\Pi-\Pi L_w Q L_{w,Q}^{-1}Q L_w\Pi
+                    \quad\text{on }\Ran\Pi .
+\]
+In the form of $L_w$ on $\xi+v$, $\xi\in\Ran\Pi$, $v\in\Ran Q$,
+completion of the square replaces $v$ by $v+L_{w,Q}^{-1}Q L_w\xi$,
+leaving $\ip{\xi}{G'\xi}$. This bijective change of variables
+proves \eqref{eq:inertia} and identifies the kernel.
+When $G'$ is invertible, the implicit function theorem for the
+original equation gives a unique local branch in $h$.
+\end{proof}
+
+We will use smooth coordinates that vary with $h$ for an isolated
+cluster. Over $h\asymp H\downarrow0$ we call a bound polynomial
+if it is $O(H^{-C})$ for a fixed $C$, which may depend on the
+derivative order.
+
+In Section~\ref{sec:waves} we need the same leading normal
+operator at every foot point and a constant coefficient for the
+azimuthal energy on the torus. To allow for this normalization,
+multiply \eqref{eq:error} by $b^2$ and use the measure
+$c_h b^{-2}dx$. Here $b>0$ is a fixed smooth function on $\overline\Omega$,
+and the positive scalar $c_h$ and its reciprocal have polynomial
+bounds including fixed logarithmic derivatives. Write $T=b^2P$, $R_b=b^2R$, $N_b=b^2$,
+or just use $b=c_h=1$. This operation preserves the inertia of the
+linearization by equality of forms up to the positive factor $c_h$.
+
+\begin{lemma}\label{lem:chart}
+Suppose that a cluster of bounded rank of $T$ at $h=H$ lies in
+$[-H^L/4,H^L/4]$, and that the other levels have modulus at least
+$H^L$. On $|t|\le H^{P_0}$, $t=\log(h/H)$, for some $P_0$,
+there is a smooth orthonormal frame $E$ for the cluster.
+With $\Pi=EE^*$, $Q=1-\Pi$ and $B_Q=(T|_{\Ran Q})^{-1}Q$,
+the equations
+\begin{equation}\label{eq:chart}
+ \begin{aligned}
+ w&=Ex+z_\perp,\qquad z_\perp=-B_Q\big(R_b+N_b(Ex+z_\perp)^2\big),\\
+ G(t,x)&=E^*\big(T w+R_b+N_b w^2\big)
+ \end{aligned}
+\end{equation}
+define a smooth graph $z_\perp=z_\perp(t,x)\in\Ran Q$
+and a reduced map $G$, both analytic in $x$ for
+$|x|\le H^{T_0}$ with some fixed $T_0$. The graph contains every
+solution with $\|w\|_\infty\le H^{T_0+C_0}$ for fixed sufficiently
+large $C_0$. All fixed derivatives of $E,z_\perp,G$ have polynomial
+bounds, including spatial derivatives where applicable.
+At $x=0$, $z_\perp$ and $\dd_x z_\perp$ are flat with their fixed $t$ and spatial
+derivatives. At a zero the index is the negative count off the
+cluster plus $\ind G_x$, and the nullities agree.
+The same assertions without $t$ derivatives hold at a single
+parameter with any constant factors giving polynomial separation
+of the cluster and a polynomial gap on its complement.
+\end{lemma}
+
+\begin{proof}
+Cauchy integration of the resolvent on $|\lambda|=H^L/2$
+gives the projection. The resolvent from $L^2$ to Neumann $H^2$
+has polynomial norm by the spectral gap and the equation. In
+fixed coordinates the derivatives of $T:H^2\to L^2$ are polynomial
+by Proposition~\ref{prop:reference}. The resolvent identity thus
+preserves the contour for $|t|\le H^{P_0}$ with $P_0$ large
+and bounds each fixed derivative by a power of $H^{-1}$. Project an initial frame
+and multiply by the inverse square root of its Gram matrix,
+shortening the interval so that the Gram matrix stays close to
+the identity. Elliptic estimates on $TE=E(E^*TE)$ and its
+derivatives yield the spatial bounds. The same argument at fixed
+$h$ uses contours in the separating gaps.
+
+The complementary inverse has polynomial sup norm by
+\eqref{eq:inverse} for $b=1$. In general start with the $L^2$
+estimate, then apply the Neumann $W^{2,p}$ estimates and Sobolev
+embedding successively up to the sup norm. The equation divided
+by $h^2 b^2$ and the finite projection cost only powers of $H^{-1}$.
+Differentiation of $TQ+\Pi$ and its inverse gives polynomial
+derivative bounds as well, using $W^{2,p}$ with $p>N$ on bounded
+data. These estimates apply to nonconstant smooth families of
+coefficients whenever their differentiated bounds are polynomial.
+
+The equation for $z_\perp$ is therefore a contraction on a sup ball of
+radius $H^a$ for $a$ sufficiently large and then $T_0$ sufficiently
+large compared with $a$. In fact its Lipschitz constant is bounded
+by $2\|B_Q\|\|N_b\|_\infty(\|E\|H^{T_0}+H^a)$.
+The same proof works on the complexified ball.
+Containment follows by $x=E^*w$, $z_\perp=Qw$.
+Differentiation of the contraction and elliptic bootstrap give
+the asserted bounds. At $x=0$ the forcing is flat, and after
+one $x$ derivative it still contains a flat factor.
+Finally $G$ is the gradient in the real coordinates $x$ of
+\begin{equation}\label{eq:energy}
+ \tfrac12\ip{w}{T w}+\ip{R_b}{w}
+                 +\tfrac13\int N_b w^3 c_h b^{-2}\dif x_{\rm phys}
+\end{equation}
+restricted to the graph, since the derivative in the complementary
+variables vanishes. The argument of \eqref{eq:inertia} applies
+on this small ball.
+\end{proof}

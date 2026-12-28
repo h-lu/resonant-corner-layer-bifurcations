@@ -1,0 +1,374 @@
+\begin{abstract}
+We study a Neumann equation with diffusion coefficient $h^3$
+and two roots exchanging stability across an interior hypersurface.
+On spherical shells in dimensions $N\ge3$, we prescribe any
+sequence of crossings, disjoint graphs and gaps of unstable
+corner layers in common shrinking windows as $h\downarrow0$.
+Each sequence is realized by one smooth pair of roots whose
+interface jets are independent of the sequence.
+We count all such layers satisfying tangential derivative and
+outer bounds and compute their Morse indices.
+In a smaller interval within each window we prescribe both folds
+bounding a gap, however close. On disjoint graphs, for each $h$
+we take the eigenvalue nearest zero from each Neumann linearization
+and divide it by $h$. We prescribe the minimum absolute difference
+and its location. A strictly stable upper layer persists throughout.
+On closed plane curves and almost every torus in specified
+families, unstable layers exist for every sufficiently small $h$.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+When two roots of a reaction term cross, their maximum has a corner.
+Two different solutions can smooth that corner \cite{ball,plane}.
+One is stable. For the other, oscillations along the crossing
+surface give increasingly many unstable directions as diffusion
+decreases. What happens when one of these directions becomes
+neutral? We show that even the entire Taylor series of both
+roots along the surface can leave the answer undetermined.
+
+Let $\Omega\subset\R^N$ be smooth, bounded and connected, $N\ge2$.
+For real $p,q\in C^\infty(\overline\Omega)$ consider
+\begin{equation}\label{eq:pde}
+ \F_h(u)=-h^3\Delta u+(u-p)^2-q^2=0\quad\text{in }\Omega,
+ \qquad \dd_\nu u=0\quad\text{on }\dd\Omega .
+\end{equation}
+Here $\nu$ points outwards and $h=\e^{2/3}>0$ in the usual diffusion
+notation $\e^2$. The roots are $p+q,p-q$, their mean is $p$
+and their maximum is
+$m=p+|q|$. We assume throughout that
+\begin{equation}\label{eq:geometry}
+ \Sigma=\{x\in\overline\Omega:q(x)=0\}\ne\varnothing,\qquad
+ \Sigma\Subset\Omega,\qquad \kappa=|\nabla q|>0\quad\text{on }\Sigma .
+\end{equation}
+Write $d=N-1$. In a fixed tubular neighborhood use the foot point
+$y\in\Sigma$ and signed distance $r$, positive where $q>0$.
+
+\subsection{Which layers are counted?}
+The normal length and the size of the departure from $m$ are both
+of order $h$. We allow tangential variation on larger length scales.
+The definition uses only the solution at the parameter in question.
+
+\begin{definition}\label{def:class}
+Fix a tube $|r|<r_0$ whose closure lies in a larger such tube
+in $\Omega$. Take $B>0$, an integer $M\ge2$ and $0\le\theta<1$.
+Let $\Sclass_h(B,M,\theta)$ be the classical solutions of \eqref{eq:pde}
+satisfying
+\begin{equation}\label{eq:class}
+ \begin{aligned}
+ |\nabla_y^j(u-m)|&\le Bh^{1-\theta j}
+          &&(0\le j\le M,\ |r|<r_0),\\
+ |u-m|&\le |q|/2 &&\text{off the tube}.
+ \end{aligned}
+\end{equation}
+We take covariant derivatives in the metric of $\Sigma$ at fixed $r$.
+For a union $D$ of components of $\Sigma$, a solution has
+\emph{lower layer on $D$} if $u-p<0$ on $D$ and $u-p>0$ on
+$\Sigma\setminus D$. The all-upper choice is $D=\varnothing$.
+\end{definition}
+
+Every member has one such $D$ for small $h$. The sign at $r=0$
+then determines the whole leading profile on that component.
+In particular, a lower layer still approaches the \emph{larger}
+root on both sides. We count negative eigenvalues of the full
+Neumann operator
+\[
+                 \mathcal L_u=-h^3\Delta+2(u-p)
+\]
+with multiplicity. This is the Morse index $\ind(u)$. The nullity
+$\nul(u)$ is the dimension of the kernel. A solution is regular
+if $\nul(u)=0$, semistable if the first eigenvalue is nonnegative,
+and strictly stable if it is positive. The index depends on the constant
+\[
+       -a_*=\la_1(-\dd_s^2+2V_-)\quad\text{on }\R ,
+\]
+where $V_-$ solves $-V''+V^2=s^2$ with $V-|s|$ bounded and
+$V(0)<0$. Lemma~\ref{lem:profiles} proves uniqueness and $a_*>0$.
+
+\subsection{Prescribing the two ends of a gap}
+Let $q$ be the signed half-difference of the two roots. We take
+\begin{equation}\label{eq:shell}
+ \Omega=\{x:1/2<|x|<3/2\},\qquad q=|x|-1,\qquad r_0=1/5 .
+\end{equation}
+Here a lower layer means $D=\mathbb S^d$. We prescribe its solution
+set in coordinates $(t,X)$ where $t=\log(h/H)$ and $X$ is a smooth
+amplitude coordinate. More precisely, we use a smooth embedding
+$(t,X)\mapsto(He^t,u(t,X))$ with a smooth inverse on its image.
+The solutions in the indicated class are exactly the images of
+the zeros of a scalar equation. This change of amplitude preserves
+the physical parameter.
+
+\begin{theorem}\label{th:main}
+For every $N\ge3$ and every neighborhood of zero in
+$C^\infty(\overline\Omega)$ there exist an integer $M\ge2$, numbers $B,P_*>0$,
+strictly increasing positive even integers
+$\ell_j$, numbers $H_j\downarrow0$ with $H_j\asymp\ell_j^{-1}$,
+and $\delta_j>0$ with $\delta_j=O(H_j^K)$ for every $K>0$,
+with the following property.
+There is a continuous injection
+\[
+       (c_j,\eta_j)_{j\ge1}\in\prod_{j\ge1}[-1,1]^2
+               \longmapsto p\in C^\infty(\overline\Omega)
+\]
+from the product topology into that neighborhood.
+All these means vanish near the boundary,
+agree on $|x|\le1$ and have identical infinite jets on $\Sigma$.
+For each sequence a single $p$ gives, on each of the pairwise
+disjoint windows $|t|\le H_j^{P_*}$, $t=\log(h/H_j)$,
+the following equation for
+\emph{all} lower layers in $\Sclass_h(B,M,0)$.
+\begin{equation}\label{eq:exact}
+               X^2=(t-c_j\delta_j)^2-\eta_j\delta_j^2 .
+\end{equation}
+Every real root occurs once. The regular roots with $X>0$ and $X<0$
+have indices $n_j$ and $n_j+1$, respectively, where
+\begin{equation}\label{eq:nj}
+     n_j=\binom{\ell_j+d-1}{d}+\binom{\ell_j+d-2}{d}.
+\end{equation}
+At $X=0$ the index is $n_j$ and the nullity is one.
+The eigenvalue $\mu$ of $\mathcal L_u/h$ nearest zero is simple
+and equals $(2a_*+o(1))X$ uniformly. At fixed $t$ we can take
+$X$ affine in $\mu$ on the solutions. When $\eta_j<0$ write
+$\mu_+(t),\mu_-(t)$ for the levels at the positive and negative
+roots, respectively. Then
+\begin{equation}\label{eq:minsplit}
+     \min_t\big(\mu_+(t)-\mu_-(t)\big)=4a_*\delta_j\sqrt{-\eta_j},
+      \qquad\text{attained only at }t=c_j\delta_j.
+\end{equation}
+The upper solution exists and is strictly stable for every
+sufficiently small $h$ and is the only other member in these windows.
+The pair $(p,q)$ and each counted solution can be taken to have
+trivial orthogonal stabilizer. The solutions are then nonradial
+about every center. No symmetry restriction enters the count.
+\end{theorem}
+
+When $\eta_j>0$ the two folds occur precisely at
+\begin{equation}\label{eq:endpoints}
+        h_j^\pm=H_j\exp\big(\delta_j(c_j\pm\sqrt{\eta_j})\big).
+\end{equation}
+There are two lower layers outside $[h_j^-,h_j^+]$ in the window,
+one at either endpoint and none in the open gap. Any two different
+logarithmic positions in $[-\delta_j,\delta_j]$ are allowed.
+When $\eta_j=0$ two smooth branches cross transversely in
+the $(t,X)$ plane at $h=H_j e^{c_j\delta_j}$, with distinct
+tangents also in parameter--solution space. When $\eta_j<0$
+there are two disjoint regular graphs.
+
+The small eigenvalue gives a way to distinguish these diagrams
+without choosing an amplitude coordinate. The crossing slopes
+$d\mu/dt$ are $\pm(2a_*+o(1))$. At the folds $h_j^\pm$ one has
+$\delta_j\sqrt{\eta_j}\,d^2t/d\mu^2=\pm(1/(4a_*^2)+o(1))$,
+even for arbitrarily close folds. We derive both formulas from
+\eqref{eq:eigencoordinate}. On disjoint graphs \eqref{eq:minsplit}
+concerns the scaled linearizations. Indeed, if $s(t)=\mu_+(t)-\mu_-(t)$
+and $t_0=c_j\delta_j$, then $s'(t_0)=0$, whereas the separation
+for $\mathcal L_u$ satisfies
+\[
+          (H_j e^t s(t))'\big|_{t=t_0}=H_j e^{t_0}s(t_0)>0 .
+\]
+
+In particular, at $H_j$ itself we can independently prescribe
+a crossing, a fold of either orientation, an interior point of a
+gap or two regular solutions. The sequence of windows is chosen
+before any of these decisions. The smaller scale $\delta_j$
+specifies the range of control within each window.
+
+A gap excludes only the indicated lower layers.
+In fact, for $3\le N\le5$ there is also a solution of index one
+outside \eqref{eq:class} at every sufficiently small $h$
+(Corollary~\ref{cor:outside}). Corollary~\ref{cor:inner} extends
+the gap exclusion to every fixed
+$B,M,\theta$ with $(1-\theta)M$ sufficiently large.
+
+The construction starts from a matched approximation to the
+lower solution. Its linearization must have a sequence of simple
+levels near zero, with lower bounds by powers of $h$ on their
+spectral separation and on the absolute cubic integral of the
+mode (Theorem~\ref{th:control}). The ordered low spectra of
+these linearizations agree to all algebraic orders for the
+different prescriptions. One perturbation controls the constant
+term of the reduced equation. A second moves the parameter at
+which the minimum in the amplitude is largest.
+We relate that minimum to the separation of the true eigenvalues
+and solve for both perturbations at all scales at once. The spherical calculation
+verifies the two spectral bounds locally, so the boundary can
+have arbitrary shape (Corollary~\ref{cor:extensions}).
+
+There is also a distinction between prescribed and generic
+behavior. Fix the jet used in the spherical construction and
+allow smooth changes of the mean only in a given one-sided
+collar of the sphere. For a residual set of such means,
+infinitely many centers lie in gaps and infinitely many windows
+have two separate regular graphs. Exact crossings are absent
+in all sufficiently late windows (Theorem~\ref{th:typical}).
+
+\subsection{Persistence through resonance}
+For the isolated mode on the shell the projection of its square
+onto that mode has a lower bound in absolute value by a power of $h$.
+On a closed plane curve the near-zero modes occur in pairs of
+opposite frequencies. The square of a real combination has
+constant and doubled frequencies to leading order. Its projection
+back onto the pair is smaller than every power of $h$.
+On a torus, where two pairs may be present, the quadratic
+projection is again negligible. In both cases the cubic terms
+give existence through resonance.
+
+In dimension three we use tori of revolution. Fix a smooth family
+of simple closed generating curves in a half-plane off the axis,
+with arclength $y$ and distance $a(y)>0$ to the axis. Use as
+parameter, on an open interval in $(0,\infty)$,
+\begin{equation}\label{eq:modulus}
+                 \rho=2\pi\Big/\oint\frac{dy}{a(y)} .
+\end{equation}
+Every fixed generating curve gives such a family by translation
+perpendicular to the axis. The integral strictly decreases with
+nonzero derivative as the curve moves outwards. For a circle
+of radius one the major radius is $\sqrt{1+\rho^2}$.
+
+Fix also the normal Taylor coefficients of $q$ and $\Delta p$
+along each torus, smooth in the meridian and $\rho$, independent
+of the azimuth. With $r$ positive outwards require
+\begin{equation}\label{eq:tordata}
+          q|_\Sigma=0,\qquad \dd_r q|_\Sigma=a^{-3},
+                      \qquad \Delta p|_\Sigma=0 .
+\end{equation}
+One example is the full set of jets of $q=r/a^3$ and $\Delta p=0$.
+
+For given data and a choice of $D$, we fix an approximation
+$\app_D=\app_D(p)$ before solving \eqref{eq:pde}.
+We match the lower normal profile on $D$ and the upper one on
+$\Sigma\setminus D$ to the larger root on both sides, order by
+order, and add a correction at the outer boundary.
+By Proposition~\ref{prop:reference} the resulting family satisfies
+the Neumann condition exactly and has residual $O(h^K)$ for every
+$K>0$ in each fixed spatial $C^l$ norm.
+
+\begin{theorem}\label{th:persist}
+In each of the following settings, every choice of $D$ occurs
+at \emph{every} sufficiently small $h$ in \eqref{eq:class}, for
+each fixed $M,\theta$ and sufficiently large $B$.
+\begin{itemize}
+\item In dimension two assume only \eqref{eq:geometry}.
+\item In dimension three, for each such family and prescribed
+coefficients there is a full measure set of $\rho$ for which
+one may take the corresponding torus as $\Sigma$. Every domain
+and smooth extension realizing these jets and satisfying
+\eqref{eq:geometry} is allowed. The upper bound on $h$ may depend
+on that realization.
+\end{itemize}
+One can choose solutions for which
+$\|u-\app_D\|_{C^l(\overline\Omega)}=O(h^K)$ for every fixed
+$l\ge0$ and $K>0$. For nonempty $D$ their indices are
+\begin{equation}\label{eq:mainindex}
+ \frac{\omega_d a_*^{d/2}}{(2\pi h)^d}
+           \int_D \kappa^{d/3}\dif\sigma+O(h^{1-d}),
+\end{equation}
+where $\omega_d$ is the Euclidean unit ball volume. On the torus
+this is $\pi a_*/(\rho h^2)+O(h^{-1})$.
+\end{theorem}
+
+Corollaries~\ref{cor:union} and~\ref{cor:lift} cover disjoint tori
+and give invariant examples in higher dimensions, respectively.
+Existence in Theorem~\ref{th:persist} is pointwise in $h$.
+There are also many actual singular solutions. For a single
+plane curve or one of the tori, let $S(H)$ count the distinct
+$h\in[H,2H]$ at which a lower layer in \eqref{eq:class} has nonzero
+nullity. We set $S(H)=+\infty$ if the set is infinite.
+We prove in Theorem~\ref{th:many} that, for sufficiently large
+$(1-\theta)M$ and then sufficiently large $B$,
+\[
+ \liminf_{H\downarrow0} H^d S(H)\ \ge\
+ \begin{cases}
+  (4\pi)^{-1}\int_\Sigma\sqrt{a_*}\,\kappa^{1/3}\dif\sigma
+                                             & (N=2),\\
+  3\pi a_*/(16\rho)                           & (N=3).
+ \end{cases}
+\]
+For generic perturbations of $q$ in one ball off the interface
+the singularities are ordinary folds. In dimension three we then
+obtain the larger lower bound $5\pi a_*/(8\rho)$.
+
+\subsection{Relation to earlier work}
+Vasil'eva, Butuzov and Nefedov \cite{VBN} survey asymptotic methods
+for internal layers. In the exchange of stabilities problem,
+Butuzov, Nefedov and Schneider \cite{BNS,W496} construct barriers for
+a composite stable root. The abstract of \cite{W496} describes
+an interior Jordan curve and a Robin condition. When the explicit
+parameter derivative of the reaction vanishes along this root
+at $\e=0$, the same authors \cite[Remark~1]{W495} replace
+(A$_4$) by (A$_5$).
+The root must then be a lower solution in the interior off the
+interface and on the boundary.
+Nefedov \cite{Nef} treats a fast--slow system with
+intersecting roots. For a bistable reaction, do Nascimento and
+S\^onego \cite{NS} study stable equilibria when the roots touch
+or cross along a Lipschitz hypersurface.
+
+For a parameter-independent reaction in general dimension,
+Karali and Sourdis \cite[\S1.3.2, (16)--(21)]{ball} attribute
+an $O(\e^{2/3})$ estimate for a solution near the maximum to
+\cite{BNS}. For radial data in a ball they prove existence of two
+radial branches, the leading Morse index of the unstable branch
+and bifurcation of nonradial solutions
+\cite[Theorem~3.29, Corollaries~4.6 and~4.8, Theorem~5.2]{ball}.
+Their Remark~4.7 identifies resonance as a difficulty for more
+general data. Their planar paper \cite{plane} reports
+unstable solutions away from critical parameters. For a single
+plane curve, Theorem~\ref{th:persist} gives a lower layer at
+every sufficiently small $h$, including resonant values.
+Our comparison with \cite{BNS,plane} rests on abstracts and
+later accounts.
+We could not verify the full journal texts or the precise
+exclusion in \cite{plane}.
+
+For Dirichlet problems $-\Delta u=\lambda g(u)$ in dimensions
+one and two, Chekroun \cite[Theorem~3.2, Fig.~1]{Chek} describes
+the creation of a multiple point or a new fold by perturbing $g$.
+Effects beyond algebraic orders also enter the pinning range for
+Swift--Hohenberg fronts in the asymptotic analysis of Chapman
+and Kozyreff \cite{CK}. Andrade et al.\ \cite[Theorem~4]{AC}
+give conditions for Allen--Cahn branches to reconnect on closed
+manifolds. Lam and Scheel
+\cite[pp.~2, 5, 12, 24]{LS} study resonances at the trivial state
+for Allen--Cahn on annuli and for Swift--Hohenberg on disks and annuli.
+In their setting, distinct pairs of angular and radial indices
+give the same eigenvalue at resonance.
+In \eqref{eq:pde} we vary $p$ with its full interface jet fixed
+to prescribe branches and gaps of nonconstant lower layers in \eqref{eq:class}.
+
+\sect{Organization}
+Sections~\ref{sec:profiles}--\ref{sec:reduction} identify the two
+profiles, construct approximate solutions and reduce the full
+Neumann problem to its near-zero modes. We derive the index formula
+\eqref{eq:mainindex}.
+For $d<L<(1-\theta)M$, large $B$ and small $h$,
+Theorem~\ref{th:away} gives exactly one solution in \eqref{eq:class}
+per choice of $D$ if $\dist(0,\spec(\mathcal L_{\app_D}/h))>h^L$
+for every nonempty $D$.
+In Section~\ref{sec:scalar} we minimize an exact scalar equation in
+the amplitude. Its minimum is strictly concave in $\log h$.
+In Section~\ref{sec:control} we solve a two-point interpolation
+problem at each scale. When the points coincide, we prescribe
+the value of the normalized minimum in \eqref{eq:observed}
+and require its derivative to vanish.
+Section~\ref{sec:shell} supplies the required isolated spherical
+harmonic. Section~\ref{sec:generic} deduces recurrence of both
+regular graphs and gaps by a Baire argument.
+Sections~\ref{sec:waves}--\ref{sec:persistence} use the cubic interactions of pairs of waves to prove persistence
+and locate singular solutions. Figure~\ref{fig:route} shows where
+the two arguments separate.
+
+\input{figures/route}
+
+\sect{Conventions and notation}
+All asymptotics are for $h\downarrow0$. We write $\D=h\dd_h$ at
+fixed physical position unless other coordinates are specified,
+$\br{s}=(1+s^2)^{1/2}$, and $\fl$ for a bound $O(h^K)$ for every
+fixed $K>0$. We call such a quantity flat in $h$.
+Spatial flatness along $\Sigma$ means vanishing of all jets there.
+We use surface measure $d\sigma$, volume measure $dx$, and Hermitian
+inner products conjugate linear in the first entry. Eigenvalues are
+ordered from below, starting at one and repeated with multiplicity.
+We write $\T=\R/(2\pi\Z)$.
