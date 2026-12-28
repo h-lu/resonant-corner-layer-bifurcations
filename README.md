@@ -23,7 +23,9 @@ where $h=\varepsilon^{2/3}$, the reaction roots are $p+q$ and $p-q$, and the smo
 $$X^2=(t-c_j\delta_j)^2-\eta_j\delta_j^2,$$
 
 with $t=\log(h/H_j)$ and $(c_j,\eta_j)\in[-1,1]^2$. Each root occurs once within the specified class; indices differ by one across positive and negative amplitudes. Both fold positions within their range of control, or the minimum separation of the true near-zero eigenvalues on the disconnected branches and its location, can be prescribed, including scales smaller than every power of $H_j$.
+
 **Stable upper layer and exact unstable-layer counts.** The stable upper layer persists. Within the class of layers defined by tangential derivative and outer-region bounds, the paper computes the Morse index and nullity using the actual Neumann linearization. In a fixed-jet one-sided collar, a residual set of means gives infinitely many gaps and separated graphs, with no exact late crossings (Theorem 9.1).
+
 **Existence through resonance (Theorem 1.3).** In dimension two, on smooth closed transverse interfaces, and in dimension three for almost every torus in specified smooth families with prescribed normal Taylor data, the lower layers exist for every sufficiently small $h$. Their indices satisfy the Weyl-type leading asymptotic (1.11). Theorem 12.4 supplies lower bounds on the number of singular parameter values in dyadic windows, with improved bounds for generic perturbations.
 
 The central conclusion is that local interface jets do not determine all the resonant bifurcation behaviour. Smooth changes that are flat at the interface can control the exact small spectral and nonlinear terms.
