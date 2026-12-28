@@ -2,7 +2,7 @@
 
 **Haibo Lu — Shanghai Institute of Technology**
 
-[Read the paper (59 pages)](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25721603) · [Complete LaTeX source](manuscript.tex) · [Exact-arithmetic checks](data/README.md) · [Version checksums](SHA256SUMS)
+[Read the paper (59 pages)](paper.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25721603) · [Hexagon preprint](https://hexagonmath.org/2612.10485v1) · [Complete LaTeX source](manuscript.tex) · [Exact-arithmetic checks](data/README.md) · [Version checksums](SHA256SUMS)
 
 ## Problem and motivation
 
