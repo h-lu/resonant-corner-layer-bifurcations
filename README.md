@@ -1,3 +1,5 @@
+[![Lean CI](https://github.com/h-lu/resonant-corner-layer-bifurcations/actions/workflows/lean.yml/badge.svg?branch=lean-c798-20270102)](https://github.com/h-lu/resonant-corner-layer-bifurcations/actions/workflows/lean.yml?query=branch%3Alean-c798-20270102)
+
 # Prescribed bifurcations of resonant corner layers with fixed interface jets of the reaction roots
 
 **Haibo Lu — Shanghai Institute of Technology**
@@ -29,6 +31,10 @@ with $t=\log(h/H_j)$ and $(c_j,\eta_j)\in[-1,1]^2$. Each root occurs once within
 **Existence through resonance (Theorem 1.3).** In dimension two, on smooth closed transverse interfaces, and in dimension three for almost every torus in specified smooth families with prescribed normal Taylor data, the lower layers exist for every sufficiently small $h$. Their indices satisfy the Weyl-type leading asymptotic (1.11). Theorem 12.4 supplies lower bounds on the number of singular parameter values in dyadic windows, with improved bounds for generic perturbations.
 
 The central conclusion is that local interface jets do not determine all the resonant bifurcation behaviour. Smooth changes that are flat at the interface can control the exact small spectral and nonlinear terms.
+
+## Lean formalization
+
+**12 principal results and 29 supporting results** from the frozen 59-page paper have Lean proofs. [Exact theorem correspondence](https://github.com/h-lu/resonant-corner-layer-bifurcations/tree/lean-c798-20270102/formalization/THEOREMS.tsv) · [Proofs and source attribution](https://github.com/h-lu/resonant-corner-layer-bifurcations/tree/lean-c798-20270102/formalization). Local Lean, Con-Ron and NanoDa checks passed; the badge tracks official CI.
 
 ## Scope
 
