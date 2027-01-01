@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.PrescribeFromMode",
+  "solution_module": "Resonant.Control.Result",
+  "theorem_names": [
+    "Corner.prescribeFromMode"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

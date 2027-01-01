@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.GenericOffInterface",
+  "solution_module": "Resonant.Folds.Result",
+  "theorem_names": [
+    "Corner.genericOffInterface"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

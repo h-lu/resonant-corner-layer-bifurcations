@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.ExactReduction",
+  "solution_module": "Resonant.Reduce.Result",
+  "theorem_names": [
+    "Corner.exactReduction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

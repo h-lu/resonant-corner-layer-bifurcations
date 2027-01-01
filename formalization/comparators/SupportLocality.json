@@ -1,0 +1,17 @@
+{
+  "challenge_module": "SupportChallenge",
+  "solution_module": "Verification.SupportLocality",
+  "theorem_names": [
+    "Corner.physicalSpectrum",
+    "Corner.profileRecovery",
+    "Corner.jetLocality",
+    "Corner.compactLocality",
+    "Corner.boundedClusters",
+    "Corner.dataSeparation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

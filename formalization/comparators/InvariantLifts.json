@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.InvariantLifts",
+  "solution_module": "Resonant.FibreDone.Result",
+  "theorem_names": [
+    "Corner.invariantLifts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

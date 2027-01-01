@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.PrescribedShell",
+  "solution_module": "Resonant.Shell.Prescription",
+  "theorem_names": [
+    "Corner.prescribedShell"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

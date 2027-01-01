@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.IndexOneOutside",
+  "solution_module": "Resonant.Outside.Result",
+  "theorem_names": [
+    "Corner.indexOneOutside"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

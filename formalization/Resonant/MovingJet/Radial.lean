@@ -1,0 +1,83 @@
+module
+public import Resonant.MovingJet.Control
+
+@[expose] public noncomputable section
+namespace Corner.MovingJet
+open Set Filter MeasureTheory Topology Metric TopologicalSpace
+open scoped Classical ContDiff RealInnerProductSpace NNReal
+set_option autoImplicit false
+set_option maxHeartbeats 450000
+open Physical Nonlinear Folds Reduce Cluster
+variable {N k n m : ℕ} {B : Base N} {x y : E N} {f g φ ψ : Field N}
+    {u v w p q z : X B} {U : Family N} {a b h t μ ν r s ε : ℝ}
+    {c : Line} {I J : Set ℝ} {ξ η : E k}
+variable {β : Weight B}
+variable {A : Cluster.Spectrum β U h} {T : Frame B k} 
+variable {Z : Frame B k} {M : MatrixR k} {W : E k → X B}
+variable {y₁ y₂ b₁ : XC B} {ζ ζ' : ComplexAmp k} {K : Op B}
+variable  {e : Fin k → Field N} {φ₁ : E N → ℂ}
+    {C : ClusterChart N k} {F : ComplexGraph N k}
+variable {A₀ : ChartData B k} {L L₀ : ℝ}
+
+open Away Isolate
+variable {ι : Type} {R : Regime ι} {Λ δ τ : ι → ℝ}
+    {V W₀ Q : ι → X B} {T₀ : ι → Frame B k} {D₀ : ι → MatrixR k}
+    {P₁ : ι → Cluster.System B k} {ξ₀ : ι → E k} {A₁ : ι → ChartData B k} {S₀ : ι → Set ℝ}
+    {Y Y' : Type} [NormedAddCommGroup Y] [NormedAddCommGroup Y'] {f₁ f₂ f₃ f₄ : ι → Y}
+open Mixed Crossing
+open RankOne (boxes boxes_fst boxes_small boxes_iff boxed narrow narrow_iff narrowed narrow_var
+  shrink_fst inv_power)
+open LogBounds (ref)
+variable {F₀ : ι → Frame B k} {M₀ : ι → MatrixR k} {l : ι → Cluster.Levels k}
+  {d : ℝ}
+
+open CenterMotion
+variable {M' : ℕ} {θ H T' J' L' P A' : ℝ}
+    {ν₀ : Normal} {Y₀ : Cylinder} {L₁ : Corner.Levels} {ψ : Traveling}
+    {P₃ : Feet N 1} {e₁ : ι → Fin k → Packet 1} {n₁ m₁ : ι → ℕ}
+open LayerMatch
+variable {tor : Bool} {o j l' : ℕ} {J₀ : E k →L[ℝ] E k}
+    {E₀ : E k → ℝ} {F : E k → E k} {B₁ B₂ : ι → ℝ}
+open RayEnergy
+variable {Φ Φ' : E k → ℝ} {F' : E k → E k}
+variable {G : Source ν₀ Y₀ L₁ ψ β U P₃}
+open CenterRank
+open LevelDrift ReverseTransfer
+variable {σ : Bool}
+open EndGraph SpatialJet
+variable {F₁ : ι → ℝ → Frame B k} {M₁ : ι → ℝ → MatrixR k}
+    {Z₁ : ι → E k → E k} {p' : ℝ}
+open JetEnergy
+variable {P₀ : Cluster.System B k}
+open BlockSpeed
+variable {W₁ : ℝ → E k → E k} {Q₁ : E k → E k} {d₀ : ℝ}
+
+open RadialJet
+
+lemma deriv_radial (b : ℝ) (x y : E k) :
+    fderiv ℝ (radial b) x y =
+      (4*b*‖x‖^2) • y + (8*b*⟪x,y⟫) • x := by
+  have h := ((hasStrictFDerivAt_norm_sq x).hasFDerivAt.const_mul (4*b)).smul
+    (hasFDerivAt_id x (𝕜 := ℝ))
+  rw [show fderiv ℝ (radial b) x = _ from h.fderiv]
+  simp [add_comm]
+  ring_nf
+
+lemma deriv_zero (b : ℝ) : fderiv ℝ (radial (k := k) b) 0 = 0 := by
+  ext1 y
+  simp [deriv_radial]
+
+lemma radial_scale (b r : ℝ) (x : E k) :
+    radial b (r • x) = r^3 • radial b x := by
+  rw [radial,radial,norm_smul,mul_pow,Real.norm_eq_abs,sq_abs,smul_smul,smul_smul]
+  congr 1
+  ring
+
+lemma deriv_scale (b r : ℝ) (x : E k) :
+    fderiv ℝ (radial b) (r • x) = r^2 • fderiv ℝ (radial b) x := by
+  ext1 y
+  rw [deriv_radial,_root_.smul_apply,deriv_radial,norm_smul,mul_pow,Real.norm_eq_abs,sq_abs,
+    real_inner_smul_left,smul_add,smul_smul,smul_smul,smul_smul]
+  congr 2 <;> ring
+
+end Corner.MovingJet

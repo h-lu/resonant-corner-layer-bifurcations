@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.AwayFromResonance",
+  "solution_module": "Resonant.Away.Result",
+  "theorem_names": [
+    "Corner.awayFromResonance"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

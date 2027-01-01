@@ -1,0 +1,105 @@
+name: Lean independent verification
+on:
+  push:
+    branches: [lean-c798-20270102]
+    paths:
+      - 'formalization/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - request_id: corner270101
+            config: comparators/PrescribedShell.json
+            metadata: metadata/PrescribedShell/formalization.yaml
+          - request_id: corner270102
+            config: comparators/PlanePersistence.json
+            metadata: metadata/PlanePersistence/formalization.yaml
+          - request_id: corner270103
+            config: comparators/TorusPersistence.json
+            metadata: metadata/TorusPersistence/formalization.yaml
+          - request_id: corner270104
+            config: comparators/InvariantLifts.json
+            metadata: metadata/InvariantLifts/formalization.yaml
+          - request_id: corner270105
+            config: comparators/AwayFromResonance.json
+            metadata: metadata/AwayFromResonance/formalization.yaml
+          - request_id: corner270106
+            config: comparators/IndexOneOutside.json
+            metadata: metadata/IndexOneOutside/formalization.yaml
+          - request_id: corner270107
+            config: comparators/PrescribeFromMode.json
+            metadata: metadata/PrescribeFromMode/formalization.yaml
+          - request_id: corner270108
+            config: comparators/ArbitraryExterior.json
+            metadata: metadata/ArbitraryExterior/formalization.yaml
+          - request_id: corner270109
+            config: comparators/GenericMeans.json
+            metadata: metadata/GenericMeans/formalization.yaml
+          - request_id: corner270110
+            config: comparators/GenericOffInterface.json
+            metadata: metadata/GenericOffInterface/formalization.yaml
+          - request_id: corner270111
+            config: comparators/ExactReduction.json
+            metadata: metadata/ExactReduction/formalization.yaml
+          - request_id: corner270112
+            config: comparators/SingleMode.json
+            metadata: metadata/SingleMode/formalization.yaml
+          - request_id: corner270113
+            config: comparators/SupportRetained1.json
+            metadata: metadata/SupportRetained1/formalization.yaml
+          - request_id: corner270114
+            config: comparators/SupportRetained2.json
+            metadata: metadata/SupportRetained2/formalization.yaml
+          - request_id: corner270115
+            config: comparators/SupportRetained3.json
+            metadata: metadata/SupportRetained3/formalization.yaml
+          - request_id: corner270116
+            config: comparators/SupportRetained4.json
+            metadata: metadata/SupportRetained4/formalization.yaml
+          - request_id: corner270117
+            config: comparators/SupportRetained5.json
+            metadata: metadata/SupportRetained5/formalization.yaml
+          - request_id: corner270118
+            config: comparators/SupportRetained6.json
+            metadata: metadata/SupportRetained6/formalization.yaml
+          - request_id: corner270119
+            config: comparators/SupportRetained7.json
+            metadata: metadata/SupportRetained7/formalization.yaml
+          - request_id: corner270120
+            config: comparators/SupportRetained8.json
+            metadata: metadata/SupportRetained8/formalization.yaml
+          - request_id: corner270121
+            config: comparators/SupportLocality.json
+            metadata: metadata/SupportLocality/formalization.yaml
+          - request_id: corner270122
+            config: comparators/SupportBase.json
+            metadata: metadata/SupportBase/formalization.yaml
+          - request_id: corner270123
+            config: comparators/SupportExterior.json
+            metadata: metadata/SupportExterior/formalization.yaml
+          - request_id: corner270124
+            config: comparators/SupportFibre.json
+            metadata: metadata/SupportFibre/formalization.yaml
+          - request_id: corner270125
+            config: comparators/SupportReferences.json
+            metadata: metadata/SupportReferences/formalization.yaml
+          - request_id: corner270126
+            config: comparators/SupportPeriodic.json
+            metadata: metadata/SupportPeriodic/formalization.yaml
+    name: Verify ${{ matrix.request_id }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.request_id }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"formalization","comparator_config_path":"formalization/${{ matrix.config }}","formalization_metadata_path":"formalization/${{ matrix.metadata }}","authorization_relationship":"I have approval from a responsible author or maintainer"}'

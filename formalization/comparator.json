@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Corner.prescribedShell",
+    "Corner.planePersistence",
+    "Corner.torusPersistence",
+    "Corner.invariantLifts",
+    "Corner.awayFromResonance",
+    "Corner.indexOneOutside",
+    "Corner.prescribeFromMode",
+    "Corner.arbitraryExterior",
+    "Corner.genericMeans",
+    "Corner.genericOffInterface",
+    "Corner.exactReduction",
+    "Corner.singleMode"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SupportChallenge",
+  "solution_module": "Resonant.Continuation.Result",
+  "theorem_names": [
+    "Corner.continuation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

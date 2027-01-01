@@ -1,0 +1,14 @@
+{
+  "challenge_module": "SupportChallenge",
+  "solution_module": "Verification.SupportExterior",
+  "theorem_names": [
+    "Corner.isolateZonal",
+    "Corner.referenceSpeed",
+    "Corner.annularResponses"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.GenericMeans",
+  "solution_module": "Resonant.Means.Result",
+  "theorem_names": [
+    "Corner.genericMeans"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

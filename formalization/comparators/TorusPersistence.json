@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.TorusPersistence",
+  "solution_module": "Resonant.SpinDone.Result",
+  "theorem_names": [
+    "Corner.torusPersistence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

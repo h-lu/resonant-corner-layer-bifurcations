@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SupportChallenge",
+  "solution_module": "Resonant.Sard.Result",
+  "theorem_names": [
+    "Corner.finiteSliceSard"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

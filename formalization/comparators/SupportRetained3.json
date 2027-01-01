@@ -1,0 +1,12 @@
+{
+  "challenge_module": "SupportChallenge",
+  "solution_module": "Resonant.Moments.Result",
+  "theorem_names": [
+    "Corner.largeMoments"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

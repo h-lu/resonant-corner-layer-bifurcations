@@ -1,0 +1,49 @@
+version: v0.4
+project:
+  name: Prescribed bifurcations of resonant corner layers with fixed interface jets
+    of the reaction roots
+  description: Frozen R2 exact Lean proofs of the principal results and supporting
+    propositions in the published 59-page manuscript.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.AP
+  - math.DS
+  msc2020:
+  - 35B32
+  - 35J25
+  - 35B25
+sources:
+- title: Prescribed bifurcations of resonant corner layers with fixed interface jets
+    of the reaction roots
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/resonant-corner-layer-bifurcations/blob/e3a428cbfd2f54b9b535792aa3e2427c7f9aa3e7/paper.pdf
+  note: Exact frozen 59-page manuscript; original paper and mathematical statements
+    unchanged.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted Lean proof development; author remains responsible.
+review:
+  status: Local verification completed
+  notes: Frozen R2 statements, 12 principal and 29 supporting results passed local
+    Lean, Con-Ron and NanoDa. Hosted CI tracked separately; no registry acceptance
+    is claimed.
+alignment:
+  statements:
+  - source: Corollary 12.3
+    lean: Corner.invariantLifts
+    module: Resonant.FibreDone.Result
+    status: proved

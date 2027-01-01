@@ -1,0 +1,13 @@
+{
+  "challenge_module": "SupportChallenge",
+  "solution_module": "Resonant.Roam.Result",
+  "theorem_names": [
+    "Corner.compactReferences",
+    "Corner.movingReferences"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
