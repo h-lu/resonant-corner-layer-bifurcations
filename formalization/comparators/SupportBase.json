@@ -1,5 +1,5 @@
 {
-  "challenge_module": "SupportChallenge",
+  "challenge_module": "Standalone.SupportBase",
   "solution_module": "Verification.SupportBase",
   "theorem_names": [
     "Corner.referenceExists",

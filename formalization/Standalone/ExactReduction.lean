@@ -161,6 +161,11 @@ def Inertia (d : Data N) (h : ℝ) (u : Field N) (n z : ℕ) :=
 abbrev Line := ℝ → ℝ
 variable {N : ℕ}
 
+-- Preserve the separate Corner modules’ instance proofs when elaborating this single file.
+section
+local instance Matched._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+local instance alpha._proof_1 : Nat.AtLeastTwo (2 + 1) := Nat.instAtLeastTwoHAddOfNat 2
+
 /-- The class of entire classical profiles in (2.2), before selecting either sign. -/
 def Matched (V : Line) :=
   ContDiff ℝ 2 V ∧ (∀ s, -iteratedDeriv 2 V s + (V s)^2 = s^2) ∧
@@ -251,6 +256,8 @@ def boundaryTerm (d : Data N) (χ : Line) (h : ℝ) (z n : E N) (s : ℝ) :=
   let γ := Real.sqrt (2 * |d.q z|)
   (-ε) * χ s * (fderiv ℝ d.m z n / γ) * Real.exp (-γ*s/ε)
 
+end
+
 /-- The three regions of (3.1), with the sign of the outward boundary correction.
 The first remainder is differentiated tangentially at fixed physical r. -/
 def Composite (v : Normal) (d : Data N) (D : Set (E N)) (U : Family N)
@@ -281,6 +288,9 @@ variable {k : ℕ}
 def synth (e : Fin k → Field N) (x : E k) : Field N :=
   fun y => ∑ i, x i * e i y
 
+section
+local instance analyze._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+
 def analyze (d : Data N) (e : Fin k → Field N) (f : Field N) : E k :=
   WithLp.toLp 2 (fun i => Pairing d (e i) f)
 
@@ -294,6 +304,8 @@ def SpectralFrame (d : Data N) (h : ℝ) (U : Field N) (S : Set ℝ) (e : Fin k 
 
 /-- f is the square continued by the two tangents at ±b. -/
 def clippedSquare (b t : ℝ) := if |t| ≤ b then t^2 else 2*b*|t|-b^2
+
+end
 
 def modified (d : Data N) (h b : ℝ) (U : Family N) (w : Field N) :=
   residual d U h + clippedSquare b ∘ w

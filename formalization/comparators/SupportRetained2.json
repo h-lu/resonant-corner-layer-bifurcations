@@ -1,5 +1,5 @@
 {
-  "challenge_module": "SupportChallenge",
+  "challenge_module": "Standalone.SupportRetained2",
   "solution_module": "Resonant.LineSpectrum",
   "theorem_names": [
     "Corner.lineSpectrum"

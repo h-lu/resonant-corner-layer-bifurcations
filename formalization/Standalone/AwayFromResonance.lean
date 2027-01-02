@@ -170,6 +170,11 @@ def Regular (d : Data N) (h : ℝ) (u : Field N) := ¬ Level d h u 0
 abbrev Line := ℝ → ℝ
 variable {N : ℕ}
 
+-- Preserve the separate Corner modules’ instance proofs when elaborating this single file.
+section
+local instance Matched._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+local instance alpha._proof_1 : Nat.AtLeastTwo (2 + 1) := Nat.instAtLeastTwoHAddOfNat 2
+
 /-- The class of entire classical profiles in (2.2), before selecting either sign. -/
 def Matched (V : Line) :=
   ContDiff ℝ 2 V ∧ (∀ s, -iteratedDeriv 2 V s + (V s)^2 = s^2) ∧
@@ -260,6 +265,8 @@ def boundaryTerm (d : Data N) (χ : Line) (h : ℝ) (z n : E N) (s : ℝ) :=
   let γ := Real.sqrt (2 * |d.q z|)
   (-ε) * χ s * (fderiv ℝ d.m z n / γ) * Real.exp (-γ*s/ε)
 
+end
+
 /-- The three regions of (3.1), with the sign of the outward boundary correction.
 The first remainder is differentiated tangentially at fixed physical r. -/
 def Composite (v : Normal) (d : Data N) (D : Set (E N)) (U : Family N)
@@ -302,6 +309,9 @@ def Nonresonant (d : Data N) (R : Set (E N) → Family N) (L h : ℝ) :=
 
 def outsideLength (S : Set ℝ) (H : ℝ) := volume.real (Ioo 0 H \ S)
 
+section
+local instance Changes._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+
 def AllLabels (d : Data N) (B : ℝ) (M : ℕ) (θ h : ℝ) :=
   (∀ D, Label d D → ∃ u, Layer d D B M θ h u ∧
     ∀ w, Layer d D B M θ h w → Same d u w) ∧
@@ -309,6 +319,8 @@ def AllLabels (d : Data N) (B : ℝ) (M : ℕ) (θ h : ℝ) :=
   (Set.image (fun u : Field N => d.closed.domRestrict u)
     {u | Member d B M θ h u}).encard =
     (2 : ℕ∞) ^ Nat.card (ConnectedComponents d.surface)
+
+end
 
 def GoodSet (d : Data N) (R : Set (E N) → Family N) :=
   ∃ S : Set ℝ, IsOpen S ∧ S ⊆ Ioi 0 ∧ Flat (outsideLength S) ∧

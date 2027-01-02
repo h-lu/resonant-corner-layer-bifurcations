@@ -1,5 +1,5 @@
 {
-  "challenge_module": "SupportChallenge",
+  "challenge_module": "Standalone.SupportPeriodic",
   "solution_module": "Verification.SupportPeriodic",
   "theorem_names": [
     "Corner.curveModes",

@@ -1,5 +1,5 @@
 {
-  "challenge_module": "SupportChallenge",
+  "challenge_module": "Standalone.SupportFibre",
   "solution_module": "Resonant.Optic.Result",
   "theorem_names": [
     "Corner.lowComparison"

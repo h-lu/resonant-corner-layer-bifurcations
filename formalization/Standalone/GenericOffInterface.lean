@@ -145,16 +145,27 @@ def Fold (d : Data N) (h : ℝ) (u : Field N) :=
 abbrev Line := ℝ → ℝ
 variable {N : ℕ}
 
+-- Preserve the separate Corner modules’ instance proofs when elaborating this single file.
+section
+local instance Matched._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+
 def A (V w : Line) (s : ℝ) := -iteratedDeriv 2 w s + 2 * V s * w s
+
+end
 
 /-- Positive-radius closed test ball compactly inside Ω off the whole interface. -/
 def TestBall (d : Data N) (K : Set (E N)) :=
   (∃ x, ∃ r > (0 : ℝ), K = Metric.closedBall x r) ∧ K ⊆ d.Ω \ d.surface
 
+section
+local instance Changes._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+
 /-- (12.2) in the relative space of smooth functions on the closure. -/
 def Changes (d : Data N) (K : Set (E N)) : Set (Field N) :=
   {g | Smooth d.closed g ∧ EqOn g 0 (d.closed \ K) ∧
     ∀ x ∈ d.closed, ∀ y ∈ K, |g x| < |d.q y|/2}
+
+end
 
 def Singular (d : Data N) (h : ℝ) (u : Field N) :=
   Solves d h u ∧ Level d h u 0

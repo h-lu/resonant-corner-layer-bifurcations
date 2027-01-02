@@ -1,5 +1,5 @@
 {
-  "challenge_module": "SupportChallenge",
+  "challenge_module": "Standalone.SupportRetained4",
   "solution_module": "Resonant.Continuation.Result",
   "theorem_names": [
     "Corner.continuation"

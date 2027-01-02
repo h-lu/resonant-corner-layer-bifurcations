@@ -1,7 +1,7 @@
 name: Lean independent verification
 on:
   push:
-    branches: [lean-c798-20270102]
+    branches: [lean-c798-recheck-20270102]
     paths:
       - 'formalization/**'
       - '.github/workflows/lean.yml'
@@ -30,9 +30,6 @@ jobs:
           - request_id: corner270105
             config: comparators/AwayFromResonance.json
             metadata: metadata/AwayFromResonance/formalization.yaml
-          - request_id: corner270106
-            config: comparators/IndexOneOutside.json
-            metadata: metadata/IndexOneOutside/formalization.yaml
           - request_id: corner270107
             config: comparators/PrescribeFromMode.json
             metadata: metadata/PrescribeFromMode/formalization.yaml

@@ -207,6 +207,11 @@ def Fold (d : Data N) (h : ℝ) (u : Field N) :=
 abbrev Line := ℝ → ℝ
 variable {N : ℕ}
 
+-- Preserve the separate Corner modules’ instance proofs when elaborating this single file.
+section
+local instance Matched._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+local instance alpha._proof_1 : Nat.AtLeastTwo (2 + 1) := Nat.instAtLeastTwoHAddOfNat 2
+
 /-- The class of entire classical profiles in (2.2), before selecting either sign. -/
 def Matched (V : Line) :=
   ContDiff ℝ 2 V ∧ (∀ s, -iteratedDeriv 2 V s + (V s)^2 = s^2) ∧
@@ -296,6 +301,8 @@ def boundaryTerm (d : Data N) (χ : Line) (h : ℝ) (z n : E N) (s : ℝ) :=
   let ε := h^(3/2 : ℝ)
   let γ := Real.sqrt (2 * |d.q z|)
   (-ε) * χ s * (fderiv ℝ d.m z n / γ) * Real.exp (-γ*s/ε)
+
+end
 
 /-- The three regions of (3.1), with the sign of the outward boundary correction.
 The first remainder is differentiated tangentially at fixed physical r. -/

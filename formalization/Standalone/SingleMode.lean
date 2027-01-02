@@ -201,6 +201,11 @@ def Fold (d : Data N) (h : ℝ) (u : Field N) :=
 abbrev Line := ℝ → ℝ
 variable {N : ℕ}
 
+-- Preserve the separate Corner modules’ instance proofs when elaborating this single file.
+section
+local instance Matched._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+local instance alpha._proof_1 : Nat.AtLeastTwo (2 + 1) := Nat.instAtLeastTwoHAddOfNat 2
+
 /-- The class of entire classical profiles in (2.2), before selecting either sign. -/
 def Matched (V : Line) :=
   ContDiff ℝ 2 V ∧ (∀ s, -iteratedDeriv 2 V s + (V s)^2 = s^2) ∧
@@ -290,6 +295,8 @@ def boundaryTerm (d : Data N) (χ : Line) (h : ℝ) (z n : E N) (s : ℝ) :=
   let ε := h^(3/2 : ℝ)
   let γ := Real.sqrt (2 * |d.q z|)
   (-ε) * χ s * (fderiv ℝ d.m z n / γ) * Real.exp (-γ*s/ε)
+
+end
 
 /-- The three regions of (3.1), with the sign of the outward boundary correction.
 The first remainder is differentiated tangentially at fixed physical r. -/
@@ -438,6 +445,9 @@ def ContinueMode (d : Data N) (U : Family N) (H t : ℝ) (χ : RealChart N) :=
   (∀ y ∈ d.closed, ContDiffAt ℝ ∞ (Function.uncurry χ.ψ) (t,y)) ∧
   Mode d h (U h) (χ.b t) (χ.ψ t) ∧ Count d h (U h) {χ.b t} 1 ∧ 0 < χ.M₃ d t
 
+section
+local instance RootEstimates._proof_2 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+
 /-- (6.3) and the squared separation identity (6.10), both in physical
 normalizations. No division by Y is used at a singularity. -/
 def RootEstimates (d : Data N) (H t L e : ℝ) (χ : ScalarChart N) :=
@@ -477,6 +487,8 @@ def ScalarWindow (d : Data N) (D : Set (E N)) (U : Family N)
     |iteratedDeriv 2 χ.m t + (deriv χ.b 0)^2/2| ≤ e ∧
     ContDiffAt ℝ ∞ χ.s t ∧ 0 < χ.s t ∧ |χ.s t - 1| ≤ e ∧
     |iteratedDeriv 2 χ.normalized t + (deriv χ.b 0)^2/2| ≤ e
+
+end
 
 /-- The fixed-data portion of Theorem 6.1 and Lemma 6.2. The error
 sequence is common to all t, both signs and every root. -/
@@ -520,6 +532,10 @@ def DiskAt (μ : ℝ → ℂ → ℂ) (m : Line) (t r : ℝ) :=
     AnalyticAt ℂ (μ t) Y ∧ ContDiffAt ℝ ∞ (fun u => μ u Y) t ∧
     μ t (star Y) = star (μ t Y)
 
+section
+local instance AnalyticBounds._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+local instance SplitScale._proof_1 : Nat.AtLeastTwo (15 + 1) := Nat.instAtLeastTwoHAddOfNat 15
+
 /-- (6.10a,b), including the removable singularities of both quotients.
 At a positive minimum evaluate D on the negative real axis. -/
 def SplitScale (μ : ℝ → ℂ → ℂ) (m s : Line) (t r : ℝ) :=
@@ -532,6 +548,8 @@ def SplitScale (μ : ℝ → ℂ → ℂ) (m s : Line) (t r : ℝ) :=
       let y : ℂ := Real.sqrt (-m t)
       (μ t y - μ t (-y))^2 = ((-16*m t/s t : ℝ) : ℂ))
 
+end
+
 /-- Real data only. No slots for a complex continuation, a perturbed level
 or the scale. The mean, the gap function q and the reference may all vary. -/
 structure RealPath (N : ℕ) where
@@ -540,6 +558,10 @@ structure RealPath (N : ℕ) where
   graph : ℝ → RealChart N
 
 def timeBox (H p : ℝ) := Icc (-(H^p)) (H^p)
+
+section
+local instance RealRectangle._proof_2 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+local instance RealRectangle._proof_3 : Nat.AtLeastTwo (2 + 1) := Nat.instAtLeastTwoHAddOfNat 2
 
 /-- The real rank-one rectangle used before the holomorphic construction.
 The quantitative margins follow by shortening the initial window. The
@@ -616,6 +638,8 @@ def SpectralPaths {ι : Type} (H : ℕ → ℝ) (L T p b : ℝ) (f : ℕ → ι 
     FirstBound (timeBox (H i) p ×ˢ Metric.closedBall (0 : ℂ) ((H i)^b/2))
       (fun a z => iteratedDeriv k (fun t => iteratedDeriv l (F i j a t) z.2) z.1)
       (C*(H i)^(-C))
+
+end
 
 /-- The fixed chart itself satisfies the real preconditions. Every admissible
 direction through that chart uses its very same s, μ, lifted field and

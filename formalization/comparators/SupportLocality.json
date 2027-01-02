@@ -1,5 +1,5 @@
 {
-  "challenge_module": "SupportChallenge",
+  "challenge_module": "Standalone.SupportLocality",
   "solution_module": "Verification.SupportLocality",
   "theorem_names": [
     "Corner.physicalSpectrum",

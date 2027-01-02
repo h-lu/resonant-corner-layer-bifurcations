@@ -219,6 +219,10 @@ def Fold (d : Data N) (h : ℝ) (u : Field N) :=
 abbrev Line := ℝ → ℝ
 variable {N : ℕ}
 
+-- Preserve the separate Corner modules’ instance proofs when elaborating this single file.
+section
+local instance Matched._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+
 /-- The class of entire classical profiles in (2.2), before selecting either sign. -/
 def Matched (V : Line) :=
   ContDiff ℝ 2 V ∧ (∀ s, -iteratedDeriv 2 V s + (V s)^2 = s^2) ∧
@@ -311,6 +315,8 @@ def boundaryTerm (d : Data N) (χ : Line) (h : ℝ) (z n : E N) (s : ℝ) :=
   let γ := Real.sqrt (2 * |d.q z|)
   (-ε) * χ s * (fderiv ℝ d.m z n / γ) * Real.exp (-γ*s/ε)
 
+end
+
 /-- The three regions of (3.1), with the sign of the outward boundary correction.
 The first remainder is differentiated tangentially at fixed physical r. -/
 def Composite (v : Normal) (d : Data N) (D : Set (E N)) (U : Family N)
@@ -368,6 +374,10 @@ structure Windows where
   power : ℝ
   M : ℕ
   B : ℝ
+
+section
+local instance Windows.valid._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+local instance IsolatedTrue._proof_1 : Nat.AtLeastTwo (2 + 1) := Nat.instAtLeastTwoHAddOfNat 2
 
 def Windows.valid (w : Windows) :=
   Down w.H ∧ StrictAnti w.H ∧ 0 < w.power ∧ 2 ≤ w.M ∧ 0 < w.B ∧
@@ -471,6 +481,8 @@ def IsolatedTrue (d : Data N) (w : Windows) (p : Code → Field N)
 
 def shell (N : ℕ) : Data N :=
   ⟨{x | 1/2 < ‖x‖ ∧ ‖x‖ < 3/2}, 0, fun x => ‖x‖-1, 1/5⟩
+
+end
 
 def sphere (N : ℕ) := {x : E N | ‖x‖ = 1}
 
@@ -611,6 +623,11 @@ def Typical (d : Data N) (D : Set (E N)) (U : Family N) (H : ℕ → ℝ) (L r�
 def PolynomialGrowth (u : Line) :=
   ∃ C > 0, ∃ k : ℕ, ∀ s : ℝ, |u s| ≤ C*(1+|s|)^k
 
+section
+local instance Moment._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+local instance LowestRadial._proof_1 : Nat.AtLeastTwo (2 + 1) := Nat.instAtLeastTwoHAddOfNat 2
+local instance SeedOK._proof_1 : Nat.AtLeastTwo (3 + 1) := Nat.instAtLeastTwoHAddOfNat 3
+
 def Moment (v : Normal) (k : ℕ) (I : ℝ) :=
   I ≠ 0 ∧ ∃ Y : Line, ContDiff ℝ ∞ Y ∧ PolynomialGrowth Y ∧
     (∀ s, A v.lower Y s = s^k) ∧ Integrable (fun s => (v.φ s)^2 * Y s) ∧
@@ -619,7 +636,11 @@ def Moment (v : Normal) (k : ℕ) (I : ℝ) :=
 def pole (N : ℕ) : E N := WithLp.toLp 2 (fun i : Fin N => if i.val = N-1 then 1 else 0)
 
 def quadrupole (x : E N) : ℝ :=
-  let ξ := inner ℝ (pole N) x / ‖x‖
+  let ξ := @inner ℝ (E N)
+    (@InnerProductSpace.toInner ℝ (E N) _
+      (@PiLp.seminormedAddCommGroup 2 (Fin N) (fun _ => ℝ) _ _
+        (fun _ => NormedAddCommGroup.toSeminormedAddCommGroup)) _)
+    (pole N) x / ‖x‖
   ((N : ℝ)*ξ^2-1)/((N-1 : ℕ) : ℝ)
 
 def seed (N k : ℕ) (I : ℝ) (χ : Line) (x : E N) : ℝ :=
@@ -652,6 +673,8 @@ def SphericalExtension (v : Normal) (d : Data N) (k : ℕ) (I : ℝ) (χ : Line)
       (∀ r ∈ Ioo 0 d.r₀, Typical d D U H L r) ∧
       ∀ V, Near d d.p V → ∀ r ∈ Ioo 0 d.r₀, ∃ s : ℕ → ℕ,
         ControlData v d D U H L r V v.a s (fun j => offset N (l (s j))))
+
+end
 
 def lift (U : Family N) (h : ℝ) (w : Field N) : Field N := U h + h • w
 

@@ -150,6 +150,11 @@ def Count (d : Data N) (h : ℝ) (u : Field N) (S : Set ℝ) (n : ℕ) :=
 abbrev Line := ℝ → ℝ
 variable {N : ℕ}
 
+-- Preserve the separate Corner modules’ instance proofs when elaborating this single file.
+section
+local instance Matched._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+local instance alpha._proof_1 : Nat.AtLeastTwo (2 + 1) := Nat.instAtLeastTwoHAddOfNat 2
+
 /-- The class of entire classical profiles in (2.2), before selecting either sign. -/
 def Matched (V : Line) :=
   ContDiff ℝ 2 V ∧ (∀ s, -iteratedDeriv 2 V s + (V s)^2 = s^2) ∧
@@ -268,8 +273,19 @@ def Reference (v : Normal) (d : Data N) (D : Set (E N)) (U : Family N) :=
 def References (v : Normal) (d : Data N) (R : Set (E N) → Family N) :=
   ∀ D, Label d D → Reference v d D (R D)
 
+section
+-- Use precisely the instances in the Euclidean volume construction.
+local instance omega._proof_1 (d : ℕ) : type_of% (@Lap._proof_1 d) :=
+  beta% (fun (X : Type) [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [h : FiniteDimensional ℝ X] => h) (E d)
+local instance omega._proof_2 (d : ℕ) : type_of% (@Pairing._proof_1 d) :=
+  beta% (fun (X : Type) [NormedAddCommGroup X] [MeasurableSpace X]
+    [h : BorelSpace X] => h) (E d)
+
 /-- The Euclidean volume of the unit d-ball. -/
 def omega (d : ℕ) := volume.real (Metric.ball (0 : E d) 1)
+
+end
 
 /-- Mathlib uses diameter^d in the coverings. Restore the normalization ω_d/2^d. -/
 def area (N : ℕ) : Measure (E N) :=
@@ -279,6 +295,8 @@ def leading (v : Normal) (d : Data N) (D : Set (E N)) (h : ℝ) :=
   let m := N-1
   omega m * v.a ^ ((m : ℝ)/2) / (2*Real.pi*h)^m *
     ∫ y in D, (d.κ y) ^ ((m : ℝ)/3) ∂area N
+
+end
 
 def Weyl (v : Normal) (d : Data N) (D : Set (E N)) (u : Family N) :=
   ∃ C > 0, ∀ᶠ h in 𝓝[>] (0 : ℝ), ∃ n : ℕ, Count d h (u h) (Iio 0) n ∧
@@ -298,6 +316,9 @@ structure Revolution where
   normal : ℝ → ℝ → E 2
   qjet : ℕ → ℝ → ℝ → ℝ
   pjet : ℕ → ℝ → ℝ → ℝ
+
+section
+local instance period._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
 
 def period := 2 * Real.pi
 
@@ -350,6 +371,8 @@ def quotient (k j : ℕ) (x : E (k+j)) : E k :=
   WithLp.toLp 2 (fun i : Fin k =>
     if i.val = k-1 then Real.sqrt (∑ l : Fin (j+1), (coord x (k-1+l.val))^2)
     else coord x i.val)
+
+end
 
 def rotated (d : Data N) (j : ℕ) (r : ℝ) : Data (N+j) :=
   ⟨(quotient N j) ⁻¹' d.Ω, d.p ∘ quotient N j, d.q ∘ quotient N j, r⟩

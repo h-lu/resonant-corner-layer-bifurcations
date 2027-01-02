@@ -207,6 +207,10 @@ def Fold (d : Data N) (h : ℝ) (u : Field N) :=
 abbrev Line := ℝ → ℝ
 variable {N : ℕ}
 
+-- Preserve the separate Corner modules’ instance proofs when elaborating this single file.
+section
+local instance Matched._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+
 /-- The class of entire classical profiles in (2.2), before selecting either sign. -/
 def Matched (V : Line) :=
   ContDiff ℝ 2 V ∧ (∀ s, -iteratedDeriv 2 V s + (V s)^2 = s^2) ∧
@@ -217,6 +221,8 @@ def A (V w : Line) (s : ℝ) := -iteratedDeriv 2 w s + 2 * V s * w s
 def LineMode (V : Line) (b : ℝ) (w : Line) :=
   ContDiff ℝ 2 w ∧ Integrable (fun s => (w s)^2) ∧ (∫ s, (w s)^2) = 1 ∧
     ∀ s, A V w s = b * w s
+
+end
 
 def First (V : Line) (b : ℝ) :=
   (∃ w, LineMode V b w) ∧ ∀ c w, LineMode V c w → b ≤ c
@@ -264,6 +270,10 @@ structure Windows where
   power : ℝ
   M : ℕ
   B : ℝ
+
+section
+local instance Windows.valid._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+local instance IsolatedTrue._proof_1 : Nat.AtLeastTwo (2 + 1) := Nat.instAtLeastTwoHAddOfNat 2
 
 def Windows.valid (w : Windows) :=
   Down w.H ∧ StrictAnti w.H ∧ 0 < w.power ∧ 2 ≤ w.M ∧ 0 < w.B ∧
@@ -359,6 +369,8 @@ def Prescribed (d : Data N) (D : Set (E N)) (w : Windows) (p : Code → Field N)
 
 def shell (N : ℕ) : Data N :=
   ⟨{x | 1/2 < ‖x‖ ∧ ‖x‖ < 3/2}, 0, fun x => ‖x‖-1, 1/5⟩
+
+end
 
 def sphere (N : ℕ) := {x : E N | ‖x‖ = 1}
 

@@ -201,6 +201,11 @@ def Fold (d : Data N) (h : ℝ) (u : Field N) :=
 abbrev Line := ℝ → ℝ
 variable {N : ℕ}
 
+-- Preserve the separate Corner modules’ instance proofs when elaborating this single file.
+section
+local instance Matched._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+local instance alpha._proof_1 : Nat.AtLeastTwo (2 + 1) := Nat.instAtLeastTwoHAddOfNat 2
+
 /-- The class of entire classical profiles in (2.2), before selecting either sign. -/
 def Matched (V : Line) :=
   ContDiff ℝ 2 V ∧ (∀ s, -iteratedDeriv 2 V s + (V s)^2 = s^2) ∧
@@ -319,8 +324,19 @@ def Reference (v : Normal) (d : Data N) (D : Set (E N)) (U : Family N) :=
 def References (v : Normal) (d : Data N) (R : Set (E N) → Family N) :=
   ∀ D, Label d D → Reference v d D (R D)
 
+section
+-- Use precisely the instances in the Euclidean volume construction.
+local instance omega._proof_1 (d : ℕ) : type_of% (@Lap._proof_1 d) :=
+  beta% (fun (X : Type) [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [h : FiniteDimensional ℝ X] => h) (E d)
+local instance omega._proof_2 (d : ℕ) : type_of% (@Pairing._proof_1 d) :=
+  beta% (fun (X : Type) [NormedAddCommGroup X] [MeasurableSpace X]
+    [h : BorelSpace X] => h) (E d)
+
 /-- The Euclidean volume of the unit d-ball. -/
 def omega (d : ℕ) := volume.real (Metric.ball (0 : E d) 1)
+
+end
 
 /-- Mathlib uses diameter^d in the coverings. Restore the normalization ω_d/2^d. -/
 def area (N : ℕ) : Measure (E N) :=
@@ -331,6 +347,8 @@ def leading (v : Normal) (d : Data N) (D : Set (E N)) (h : ℝ) :=
   omega m * v.a ^ ((m : ℝ)/2) / (2*Real.pi*h)^m *
     ∫ y in D, (d.κ y) ^ ((m : ℝ)/3) ∂area N
 
+end
+
 def Weyl (v : Normal) (d : Data N) (D : Set (E N)) (u : Family N) :=
   ∃ C > 0, ∀ᶠ h in 𝓝[>] (0 : ℝ), ∃ n : ℕ, Count d h (u h) (Iio 0) n ∧
     |(n : ℝ) - leading v d D h| ≤ C * h ^ (1 - ((N-1 : ℕ) : ℝ))
@@ -338,6 +356,9 @@ def Weyl (v : Normal) (d : Data N) (D : Set (E N)) (u : Family N) :=
 /-- Positive-radius closed test ball compactly inside Ω off the whole interface. -/
 def TestBall (d : Data N) (K : Set (E N)) :=
   (∃ x, ∃ r > (0 : ℝ), K = Metric.closedBall x r) ∧ K ⊆ d.Ω \ d.surface
+
+section
+local instance Changes._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
 
 /-- (12.2) in the relative space of smooth functions on the closure. -/
 def Changes (d : Data N) (K : Set (E N)) : Set (Field N) :=
@@ -356,6 +377,8 @@ def SimpleFolds (d : Data N) :=
 
 def singularSet (d : Data N) (B : ℝ) (M : ℕ) (θ H : ℝ) :=
   {h ∈ Icc H (2*H) | ∃ u, Layer d d.surface B M θ h u ∧ Level d h u 0}
+
+end
 
 /-- Distinct h, with ∞ for infinite sets. The lower limit is from positive H. -/
 def many (d : Data N) (B : ℝ) (M : ℕ) (θ c : ℝ) :=
@@ -402,6 +425,9 @@ structure Revolution where
   qjet : ℕ → ℝ → ℝ → ℝ
   pjet : ℕ → ℝ → ℝ → ℝ
 
+section
+local instance period._proof_1 : Nat.AtLeastTwo (1 + 1) := Nat.instAtLeastTwoHAddOfNat 1
+
 def period := 2 * Real.pi
 
 def SmoothPeriodic {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -427,6 +453,8 @@ def TorusFamily (f : Revolution) :=
 def revPoint (f : Revolution) (ρ t φ r : ℝ) : E 3 :=
   let a := f.γ ρ t 0 + r*f.normal ρ t 0
   !₂[a*Real.cos φ, a*Real.sin φ, f.γ ρ t 1 + r*f.normal ρ t 1]
+
+end
 
 /-- Rigid placement is free in the physical problem. -/
 abbrev Placement := E 3 ≃ᵃⁱ[ℝ] E 3

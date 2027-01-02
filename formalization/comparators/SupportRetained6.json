@@ -1,5 +1,5 @@
 {
-  "challenge_module": "SupportChallenge",
+  "challenge_module": "Standalone.SupportRetained6",
   "solution_module": "Resonant.Cubic.Result",
   "theorem_names": [
     "Corner.cubicSign"

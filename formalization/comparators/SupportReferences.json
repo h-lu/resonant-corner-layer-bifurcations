@@ -1,5 +1,5 @@
 {
-  "challenge_module": "SupportChallenge",
+  "challenge_module": "Standalone.SupportReferences",
   "solution_module": "Resonant.Roam.Result",
   "theorem_names": [
     "Corner.compactReferences",
