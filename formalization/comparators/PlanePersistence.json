@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.PlanePersistence",
+  "solution_module": "Resonant.PlaneIndex.Result",
+  "theorem_names": [
+    "Corner.planePersistence"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

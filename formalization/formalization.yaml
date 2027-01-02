@@ -1,0 +1,209 @@
+version: v0.4
+project:
+  name: Prescribed bifurcations of resonant corner layers with fixed interface jets
+    of the reaction roots
+  description: Frozen R2 exact Lean proofs of the principal results and supporting
+    propositions in the published 59-page manuscript.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+repository:
+  role: substantive-development
+classification:
+  arxiv:
+  - math.AP
+  - math.DS
+  msc2020:
+  - 35B32
+  - 35J25
+  - 35B25
+sources:
+- title: Prescribed bifurcations of resonant corner layers with fixed interface jets
+    of the reaction roots
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/resonant-corner-layer-bifurcations/blob/e3a428cbfd2f54b9b535792aa3e2427c7f9aa3e7/paper.pdf
+  note: Exact frozen 59-page manuscript; original paper and mathematical statements
+    unchanged.
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted Lean proof development; author remains responsible.
+review:
+  status: Local verification completed
+  notes: Frozen R2 statements, 12 principal and 29 supporting results passed local
+    Lean, Con-Ron and NanoDa. Hosted CI tracked separately; no registry acceptance
+    is claimed.
+alignment:
+  statements:
+  - source: Theorem 1.2
+    lean: Corner.prescribedShell
+    module: Solution
+    status: proved
+  - source: Theorem 1.3 | Theorem 12.4
+    lean: Corner.planePersistence
+    module: Solution
+    status: proved
+  - source: Theorem 1.3 | Corollary 12.2 | Theorem 12.4
+    lean: Corner.torusPersistence
+    module: Solution
+    status: proved
+  - source: Corollary 12.3
+    lean: Corner.invariantLifts
+    module: Solution
+    status: proved
+  - source: Theorem 5.1
+    lean: Corner.awayFromResonance
+    module: Solution
+    status: proved
+  - source: Corollary 5.2
+    lean: Corner.indexOneOutside
+    module: Solution
+    status: proved
+  - source: Theorem 7.1 | Corollary 7.5
+    lean: Corner.prescribeFromMode
+    module: Solution
+    status: proved
+  - source: Corollary 8.3 | Theorem 9.1
+    lean: Corner.arbitraryExterior
+    module: Solution
+    status: proved
+  - source: Theorem 9.1
+    lean: Corner.genericMeans
+    module: Solution
+    status: proved
+  - source: Lemma 12.6
+    lean: Corner.genericOffInterface
+    module: Solution
+    status: proved
+  - source: Theorem 5.3
+    lean: Corner.exactReduction
+    module: Solution
+    status: proved
+  - source: Theorem 6.1 | Lemma 6.2
+    lean: Corner.singleMode
+    module: Solution
+    status: proved
+  - source: Lemma 2.1
+    lean: Corner.normalProfiles
+    module: Support
+    status: proved
+  - source: Lemma 2.1 | Lemma 2.2
+    lean: Corner.lineSpectrum
+    module: Support
+    status: proved
+  - source: Proposition 4.1 | Theorem 5.3
+    lean: Corner.physicalSpectrum
+    module: Support
+    status: proved
+  - source: Proposition 3.1
+    lean: Corner.referenceExists
+    module: Support
+    status: proved
+  - source: Lemma 8.1
+    lean: Corner.largeMoments
+    module: Support
+    status: proved
+  - source: Lemma 8.1 | Lemma 8.2 | Corollary 8.3
+    lean: Corner.isolateZonal
+    module: Support
+    status: proved
+  - source: Lemma 2.2
+    lean: Corner.normalInversion
+    module: Support
+    status: proved
+  - source: Proposition 3.2
+    lean: Corner.profileRecovery
+    module: Support
+    status: proved
+  - source: Proposition 4.1
+    lean: Corner.lowComparison
+    module: Support
+    status: proved
+  - source: Lemma 4.2
+    lean: Corner.referenceSpeed
+    module: Support
+    status: proved
+  - source: Proposition 4.3
+    lean: Corner.jetLocality
+    module: Support
+    status: proved
+  - source: Lemma 9.2
+    lean: Corner.continuation
+    module: Support
+    status: proved
+  - source: Lemma 9.3
+    lean: Corner.finiteSliceSard
+    module: Support
+    status: proved
+  - source: Lemma 10.2
+    lean: Corner.cubicSign
+    module: Support
+    status: proved
+  - source: Proposition 3.1 | Proposition 3.2 | Proposition 4.3
+    lean: Corner.compactReferences
+    module: Support
+    status: proved
+  - source: Proposition 3.1 | Proposition 3.2 | Proposition 4.3
+    lean: Corner.movingReferences
+    module: Support
+    status: proved
+  - source: Proposition 4.3
+    lean: Corner.compactLocality
+    module: Support
+    status: proved
+  - source: Lemma 5.4
+    lean: Corner.boundedClusters
+    module: Support
+    status: proved
+  - source: Lemma 6.2 | Construction 7.2 | Lemma 7.3 | Proposition 7.4
+    lean: Corner.annularResponses
+    module: Support
+    status: proved
+  - source: Lemma 10.1
+    lean: Corner.curveModes
+    module: Support
+    status: proved
+  - source: Lemma 10.1 | Lemma 11.1 | Lemma 11.2 | Lemma 11.3
+    lean: Corner.torusModes
+    module: Support
+    status: proved
+  - source: Lemma 12.1
+    lean: Corner.twoPairDegree
+    module: Support
+    status: proved
+  - source: Lemma 10.1 | Lemma 12.1
+    lean: Corner.cylinderSpectrum
+    module: Support
+    status: proved
+  - source: Lemma 12.1
+    lean: Corner.curveTransfer
+    module: Support
+    status: proved
+  - source: Lemma 12.1
+    lean: Corner.torusTransfer
+    module: Support
+    status: proved
+  - source: Lemma 12.5
+    lean: Corner.curveEndpoints
+    module: Support
+    status: proved
+  - source: Lemma 12.5
+    lean: Corner.torusEndpoints
+    module: Support
+    status: proved
+  - source: Lemma 6.2
+    lean: Corner.separationVariation
+    module: Support
+    status: proved
+  - source: Lemma 6.2
+    lean: Corner.dataSeparation
+    module: Support
+    status: proved

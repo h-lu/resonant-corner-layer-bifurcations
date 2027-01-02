@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.SupportRetained7",
+  "solution_module": "Resonant.Degree",
+  "theorem_names": [
+    "Corner.twoPairDegree"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

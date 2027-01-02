@@ -1,0 +1,40 @@
+{
+  "challenge_module": "SupportChallenge",
+  "solution_module": "Support",
+  "theorem_names": [
+    "Corner.normalProfiles",
+    "Corner.lineSpectrum",
+    "Corner.physicalSpectrum",
+    "Corner.referenceExists",
+    "Corner.largeMoments",
+    "Corner.isolateZonal",
+    "Corner.normalInversion",
+    "Corner.profileRecovery",
+    "Corner.lowComparison",
+    "Corner.referenceSpeed",
+    "Corner.jetLocality",
+    "Corner.continuation",
+    "Corner.finiteSliceSard",
+    "Corner.cubicSign",
+    "Corner.compactReferences",
+    "Corner.movingReferences",
+    "Corner.compactLocality",
+    "Corner.boundedClusters",
+    "Corner.annularResponses",
+    "Corner.curveModes",
+    "Corner.torusModes",
+    "Corner.twoPairDegree",
+    "Corner.cylinderSpectrum",
+    "Corner.curveTransfer",
+    "Corner.torusTransfer",
+    "Corner.curveEndpoints",
+    "Corner.torusEndpoints",
+    "Corner.separationVariation",
+    "Corner.dataSeparation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.SupportRetained6",
+  "solution_module": "Resonant.Cubic.Result",
+  "theorem_names": [
+    "Corner.cubicSign"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

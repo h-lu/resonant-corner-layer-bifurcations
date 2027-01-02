@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.SupportRetained8",
+  "solution_module": "Resonant.Variation.Result",
+  "theorem_names": [
+    "Corner.separationVariation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

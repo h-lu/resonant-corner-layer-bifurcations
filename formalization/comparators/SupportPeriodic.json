@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Standalone.SupportPeriodic",
+  "solution_module": "Verification.SupportPeriodic",
+  "theorem_names": [
+    "Corner.curveModes",
+    "Corner.torusModes",
+    "Corner.curveTransfer",
+    "Corner.torusTransfer",
+    "Corner.curveEndpoints",
+    "Corner.torusEndpoints"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

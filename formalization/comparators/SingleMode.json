@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.SingleMode",
+  "solution_module": "Resonant.Directional.Result",
+  "theorem_names": [
+    "Corner.singleMode"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

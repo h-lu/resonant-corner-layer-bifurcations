@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.SupportFibre",
+  "solution_module": "Resonant.Optic.Result",
+  "theorem_names": [
+    "Corner.lowComparison"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Standalone.ArbitraryExterior",
+  "solution_module": "Resonant.Shell.Extension",
+  "theorem_names": [
+    "Corner.arbitraryExterior"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
